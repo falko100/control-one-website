@@ -42,8 +42,17 @@ import Footer from '../../components/Footer.astro';
   (function () {
     var van = new URLSearchParams(window.location.search).get('van');
     var events = { contact: 'contact_submit', demo: 'demo_submit' };
-    if (van && events[van] && typeof window.gtag === 'function') {
+    if (!van || !events[van]) return;
+
+    // Twee kanalen, met opzet. gtag() stuurt rechtstreeks naar GA4, maar zet een
+    // argumentenlijst in de dataLayer zonder `event`-sleutel, waar Tag Manager niet
+    // op kan triggeren. De push eronder is wel het formaat dat Tag Manager nodig
+    // heeft, zodat daar een Google Ads-conversie aan te hangen is.
+    // Let op: hang hier in Tag Manager geen GA4-event-tag aan, anders telt GA4 dubbel.
+    if (typeof window.gtag === 'function') {
       window.gtag('event', events[van]);
     }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: events[van], formulier: van });
   })();
 </script>

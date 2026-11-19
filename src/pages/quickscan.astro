@@ -749,7 +749,20 @@ const breadcrumbSchema = {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(data).toString(),
       });
+      // Twee kanalen, met opzet. gtag() stuurt rechtstreeks naar GA4, maar zet een
+      // argumentenlijst in de dataLayer zonder `event`-sleutel, waar Tag Manager
+      // niet op kan triggeren. De push eronder is wel het formaat dat Tag Manager
+      // nodig heeft, zodat daar een Google Ads-conversie aan te hangen is.
+      // Let op: hang hier in Tag Manager geen GA4-event-tag aan, anders telt GA4 dubbel.
       if (typeof (window as any).gtag === 'function') (window as any).gtag('event', 'quickscan_submit');
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      (window as any).dataLayer.push({
+        event: 'quickscan_submit',
+        formulier: 'quickscan',
+        norm: data.norm,
+        advies_abonnement: data.advies_abonnement,
+        advies_route: data.advies_route,
+      });
     } catch (_) { /* download alsnog vrijgeven */ }
     form.classList.add('hidden');
     document.getElementById('qs-downloads')!.classList.remove('hidden');
