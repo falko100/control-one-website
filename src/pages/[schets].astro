@@ -1,0 +1,19 @@
+---
+// Schetspagina's: alleen in de lokale dev-server, nooit in de productiebuild.
+// In productie geeft getStaticPaths niets terug, dus bestaan deze URL's daar niet.
+// Nieuwe schets: component in src/schetsen/ en hieronder een regel erbij.
+import SchetsNormpagina from '../schetsen/SchetsNormpagina.astro';
+import SchetsIso9001 from '../schetsen/SchetsIso9001.astro';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [
+    { params: { schets: 'schets-normpagina' } },
+    { params: { schets: 'schets-iso-9001' } },
+  ];
+}
+const { schets } = Astro.params;
+---
+
+{schets === 'schets-normpagina' && <SchetsNormpagina />}
+{schets === 'schets-iso-9001' && <SchetsIso9001 />}
