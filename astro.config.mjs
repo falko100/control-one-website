@@ -10,6 +10,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => ![
         'https://control-one.nl/hero1/',
+        'https://control-one.nl/schets-homepage/',
         'https://control-one.nl/test-fotos/',
         'https://control-one.nl/test-propositie/',
         'https://control-one.nl/verwerkersovereenkomst/afdrukken/',

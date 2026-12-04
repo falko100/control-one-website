@@ -1,0 +1,603 @@
+---
+// SCHETS van de nieuwe homepage, op basis van het homepage-advies van 4 december 2026.
+// Niet gelinkt, noindex en buiten de sitemap. Plekken waar nog echte inhoud nodig is
+// zijn gemarkeerd met de klasse `nog-aanleveren`.
+import { maat } from '../lib/schermafbeelding';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+
+const coachShot = '/screenshots/portal-coach.png';
+
+const normen = [
+  { naam: 'ISO 27001', sub: 'Informatiebeveiliging', href: '/iso-27001' },
+  { naam: 'ISO 9001', sub: 'Kwaliteit', href: '/iso-9001' },
+  { naam: 'ISO 14001', sub: 'Milieu', href: '/iso-14001' },
+  { naam: 'ISO 45001', sub: 'Arbo en veiligheid', href: '/iso-45001' },
+  { naam: 'NEN 7510', sub: 'Zorg', href: '/nen-7510' },
+  { naam: 'NIS2', sub: 'Cyberbeveiligingswet', href: '/nis2' },
+  { naam: 'ISO 42001', sub: 'AI', href: '/iso-42001' },
+];
+
+const logos = [
+  ['Bidfood', 'Bidfood.png'], ['Unica', 'unica_1_Wzps3Y.png'], ['Moore DRV', 'Logo_Moore_DRV.png'],
+  ['inQdo', 'Logo-inQdo-nieuw.png'], ['Waterschap Rivierenland', 'waterschap-rivierenland-logo1.png'],
+  ['Hofberger', 'hofberger-logo-langwerpig-1920w-1920w.png'], ['Omines', 'OminesLogoBlue.png'],
+  ['Innvolve', 'logo_innvolve@2x.png'], ['Caredate', 'Caredate.png'], ['AVROTROS', '1280px-AVROTROS_logo_2020.svg_.png'],
+];
+
+// Vier stations voor de hero; de volledige route met zeven stations staat in sectie 4.
+const heroRoute = [
+  { titel: 'Quickscan', sub: 'Je weet waar je staat', wie: 'jij' },
+  { titel: 'Coach en documenten', sub: 'Stap voor stap invullen', wie: 'jij' },
+  { titel: 'Interne audit', sub: 'Oefenen voor de echte', wie: 'jij' },
+  { titel: 'Externe audit', sub: 'De certificeerder toetst', wie: 'extern' },
+];
+
+const situaties = [
+  {
+    kop: 'We beginnen met ISO',
+    tekst: 'Een klant, een aanbesteding of de wet vraagt erom, en je weet nog niet waar je moet beginnen.',
+    actie: 'Doe de gratis quickscan', href: '/quickscan', volgt: false,
+  },
+  {
+    kop: 'We zijn begonnen en zitten vast',
+    tekst: 'Er liggen documenten, misschien was er een consultant, maar het overzicht is weg en het schiet niet op.',
+    actie: 'Stel je vraag aan een ISO-expert', href: '/contact', volgt: false,
+  },
+  {
+    kop: 'We zijn al gecertificeerd',
+    tekst: 'Je systeem leeft in Word, Excel en SharePoint, en elke audit kost weken voorbereiding.',
+    actie: 'Zo werkt overstappen', href: '#na-het-certificaat', volgt: true,
+  },
+];
+
+// Overgenomen uit het bestaande blok "Vragen die we vaak horen" (InteractiveShowcase).
+const herkenning = [
+  { vraag: 'Waar begin ik concreet?', context: 'Iedereen zegt dat ISO belangrijk is, maar niemand wijst de eerste stap aan.' },
+  { vraag: 'Ik heb geen tijd om een heel handboek te schrijven.', context: 'Beleid, procedures en registers moeten er vóór de audit liggen. Waar haal je de basis vandaan?' },
+  { vraag: 'Ik wil niet voor elk stukje ISO een andere tool.', context: 'Risico\'s in Excel, documenten in een map, audits in Word. Zo raak je het overzicht kwijt.' },
+  { vraag: 'Een consultant met een dagtarief past niet.', context: 'Je wilt het zelf snappen en zelf doen, in je eigen tempo, zonder afhankelijk te zijn.' },
+];
+
+// Ingekort uit de zeven fases van /certificeringsproces, in gewone taal.
+const route = [
+  { titel: 'Kiezen en meten', sub: 'Norm kiezen, quickscan als nulmeting', wie: 'jij' },
+  { titel: 'Invullen met de coach', sub: 'Stap voor stap, documenten staan klaar', wie: 'jij' },
+  { titel: 'Jezelf toetsen', sub: 'Interne audit en directiebespreking', wie: 'jij' },
+  { titel: 'Certificeerder kiezen', sub: 'Offertes vergelijken', wie: 'extern' },
+  { titel: 'Audit op papier', sub: 'Is je systeem compleet?', wie: 'extern' },
+  { titel: 'Audit in de praktijk', sub: 'Daarna volgt het certificaat', wie: 'extern' },
+  { titel: 'Bijhouden', sub: 'Elk jaar een controle', wie: 'jij' },
+];
+
+const wieDoetWat = [
+  { wie: 'Jij', kleur: 'jij', punten: ['Vult aan wat uniek is voor jouw organisatie', 'Verdeelt taken in je team', 'Voert de interne audit uit'] },
+  { wie: 'Control One', kleur: 'co', punten: ['Zet de stappen in de goede volgorde', 'Levert documenten, uitleg en voorbeelden', 'Denkt mee via de chat als je vastloopt'] },
+  { wie: 'De certificeerder', kleur: 'extern', punten: ['Toetst onafhankelijk', 'Geeft het certificaat af', 'Komt elk jaar terug voor een controle'] },
+];
+
+const annotaties = [
+  'Uitleg in gewone taal: waarom deze stap ertoe doet',
+  'Je ziet vooraf hoeveel tijd een stap kost',
+  'Wat de auditor hier straks wil zien',
+];
+
+const klaar = [
+  { kop: 'De coach zegt wat je vandaag doet', tekst: 'Geen lege omgeving, maar een vaste volgorde. Je ziet altijd wat af is en wat nog moet.' },
+  { kop: 'De documenten staan er al', tekst: 'Handboek, beleid en procedures zijn voorbereid. Jij vult aan wat bij jouw organisatie hoort.' },
+  { kop: 'Uitleg bij elke stap', tekst: 'Wat vraagt de norm, waarom, en wat betekent dat voor jou. Zonder dat je de norm uit je hoofd kent.' },
+  { kop: 'Een ISO-expert in de chat', tekst: 'Een mens, geen chatbot. Voor de vraag waar je anders een middag op vastloopt.' },
+];
+
+const vergelijking = [
+  {
+    naam: 'ISO-consultant', nadruk: false,
+    rijen: [
+      ['Wie doet het werk', 'De consultant, jij levert aan'],
+      ['Kosten', 'Dagtarief, vooraf lastig te overzien'],
+      ['Waar blijft de kennis', 'Vertrekt met de consultant'],
+      ['Documenten', 'Voor jou geschreven'],
+      ['Na het certificaat', 'Opnieuw inhuren'],
+    ],
+  },
+  {
+    naam: 'Zelf, met Word en Excel', nadruk: false,
+    rijen: [
+      ['Wie doet het werk', 'Jij, zonder leidraad'],
+      ['Kosten', 'Geen licentie, wel veel eigen uren'],
+      ['Waar blijft de kennis', 'Bij één persoon'],
+      ['Documenten', 'Zelf schrijven'],
+      ['Na het certificaat', 'Losse bestanden bijhouden'],
+    ],
+  },
+  {
+    naam: 'Control One', nadruk: true,
+    rijen: [
+      ['Wie doet het werk', 'Jij, met coach en expert'],
+      ['Kosten', 'Vast bedrag per maand, vooraf bekend'],
+      ['Waar blijft de kennis', 'In je eigen team'],
+      ['Documenten', 'Staan klaar, jij vult aan'],
+      ['Na het certificaat', 'Hetzelfde systeem, het hele jaar'],
+    ],
+  },
+];
+
+const losseBestanden = ['risico\'s.xlsx', 'handboek.docx', 'auditrapport.docx', 'acties in de mail', 'map op SharePoint', 'maatregelen.xlsx'];
+const verbanden = [
+  ['Een risico', 'krijgt een maatregel met eigenaar'],
+  ['Een auditbevinding', 'wordt een actie met datum'],
+  ['Een document', 'heeft een versie en een goedkeuring'],
+  ['Een tweede norm', 'gebruikt wat er al ligt'],
+];
+const cyclus = [
+  { jaar: 'Jaar 0', titel: 'Certificaat' },
+  { jaar: 'Jaar 1', titel: 'Controle' },
+  { jaar: 'Jaar 2', titel: 'Controle' },
+  { jaar: 'Jaar 3', titel: 'Opnieuw toetsen' },
+];
+
+const faq = [
+  ['Certificeert Control One mijn organisatie?', 'Nee. Wij begeleiden, een onafhankelijke certificeerder toetst en geeft het certificaat af. Dat is een eis: wie je begeleidt mag niet ook certificeren. Niemand kan een certificaat garanderen, wel kun je goed voorbereid de audit in.'],
+  ['Heb ik nog een consultant nodig?', 'Meestal niet. De coach, de voorbereide documenten en de ISO-expert in de chat zijn bedoeld om het zelf te kunnen. Wil je het toch samen doen, dan kan dat tegen een vaste prijs.'],
+  ['Moet ik alle documenten zelf schrijven?', 'Nee. Handboek, beleid en procedures staan klaar. Je vult aan wat specifiek is voor jouw organisatie.'],
+  ['Hoeveel tijd kost het?', 'Dat hangt af van je organisatie en van wat er al ligt. De quickscan geeft je in een paar minuten een inschatting van de doorlooptijd en het aantal uren per week.'],
+  ['Wat kost het?', 'Vanaf € 149 per maand, of € 134 per maand bij jaarbetaling. De kosten van de certificeerder komen daar los bij en betaal je aan de certificeerder.'],
+  ['Kan ik mijn bestaande documenten meenemen?', 'Ja. Werk je al met een managementsysteem, dan neem je je bestaande documenten mee en gebruik je de coach om te zien wat nog ontbreekt.'],
+];
+---
+
+<Layout
+  title="Schets nieuwe homepage | Control One"
+  description="Interne schets van de nieuwe homepage."
+  noindex={true}
+>
+  <div class="schets-balk">
+    <span><strong>Schets.</strong> Nieuwe opbouw van de homepage, nog niet live.<span class="hidden sm:inline"> Oranje kaders zijn plekken waar echte inhoud nodig is.</span></span>
+    <button type="button" id="schets-toggle" aria-pressed="true">Toelichting verbergen</button>
+  </div>
+  <Header />
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="relative" style="background: linear-gradient(160deg, #3468b8 0%, #4080cc 50%, #5090d8 100%);">
+      <div class="max-w-7xl mx-auto px-6 pt-28 sm:pt-32 pb-12">
+        <p class="schets-label op-blauw">1 · Hero · beantwoordt: wat is dit en kan ik het zelf?</p>
+        <div class="grid lg:grid-cols-[6fr_5fr] gap-10 lg:gap-14 items-center">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-accent-400 mb-4">ISO-software voor het mkb</p>
+            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-white leading-[1.05]">
+              Zelf naar je ISO-certificaat,
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-accent-400 to-primary-300">zonder bij nul te beginnen.</span>
+            </h1>
+            <p class="mt-6 text-lg text-white/90 leading-relaxed max-w-xl">
+              Het managementsysteem staat al klaar. De coach vertelt per stap wat de norm vraagt, jij vult aan wat uniek is, en een ISO-expert denkt mee als je vastloopt.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="https://app.control-one.nl/register" class="inline-flex items-center whitespace-nowrap px-7 py-3.5 text-base font-semibold text-primary-950 bg-white hover:bg-primary-50 rounded-full transition-all shadow-xl shadow-black/25">
+                Gratis starten &middot; 14 dagen
+              </a>
+              <a href="/quickscan" class="inline-flex items-center whitespace-nowrap px-6 py-3.5 text-base font-semibold text-white border border-white/50 hover:bg-white/10 rounded-full transition-colors">
+                Doe de gratis quickscan
+              </a>
+            </div>
+            <p class="mt-4 text-sm text-white/80 max-w-xl">
+              Vanaf € 134 per maand. Je doet het werk zelf, een onafhankelijke certificeerder toetst.
+            </p>
+          </div>
+
+          <!-- Route in plaats van een dashboard -->
+          <div class="rounded-2xl bg-white shadow-[0_30px_80px_rgba(0,0,0,0.3)] ring-1 ring-white/20 p-6 sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-500 mb-5">Jouw route</p>
+            <ol class="route-kort">
+              {heroRoute.map((s, i) => (
+                <li class:list={['route-stap', s.wie === 'extern' && 'is-extern']}>
+                  <span class="bol">{i + 1}</span>
+                  <div>
+                    <p class="font-semibold text-primary-950 leading-snug">{s.titel}</p>
+                    <p class="text-sm text-primary-900/60">{s.sub}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div class="mt-6 pt-5 border-t border-primary-100 flex flex-wrap gap-x-5 gap-y-2 text-xs text-primary-900/70">
+              <span class="inline-flex items-center gap-2"><i class="legenda jij"></i>Jij, in Control One</span>
+              <span class="inline-flex items-center gap-2"><i class="legenda extern"></i>Externe certificeerder</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bewijs direct onder de belofte -->
+        <div class="mt-14">
+          <p class="text-center text-xs font-semibold uppercase tracking-widest text-white/80 mb-6">Vertrouwd door organisaties in heel Nederland en België</p>
+          <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+            {logos.map(([naam, bestand]) => (
+              <img src={'/logos/clients/' + bestand} alt={naam} class="logo-wit h-7 sm:h-8 w-auto object-contain max-w-[120px]" loading="lazy" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DRIE SITUATIES -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">2 · Waar sta je nu? · nieuw · geen poort, wel een eigen vervolgstap per situatie</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-primary-950 tracking-tight">Waar sta je nu?</h2>
+        <div class="mt-8 grid md:grid-cols-3 gap-5">
+          {situaties.map((s) => (
+            <a href={s.href} class="group flex flex-col rounded-2xl border border-primary-100 bg-primary-50/40 hover:bg-primary-50 hover:border-primary-300 p-6 transition-colors">
+              <h3 class="text-lg font-bold text-primary-950">{s.kop}</h3>
+              <p class="mt-2 text-primary-900/70 leading-relaxed flex-1">{s.tekst}</p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-600 group-hover:text-primary-700">
+                {s.actie}
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+              {s.volgt && <span class="schets-noot mt-3">Krijgt een eigen pagina /overstappen</span>}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HERKENNING -->
+    <section class="py-20 bg-primary-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">3 · Herkenning · hergebruik: "Vragen die we vaak horen", van plek 8 naar hier</p>
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Herken je dit?</h2>
+          <p class="mt-4 text-lg text-primary-900/65 leading-relaxed">Dit horen we het vaakst van organisaties die aan ISO beginnen.</p>
+        </div>
+        <div class="mt-10 grid sm:grid-cols-2 gap-5">
+          {herkenning.map((h) => (
+            <figure class="rounded-2xl bg-white border border-primary-100 p-6">
+              <blockquote class="text-xl font-semibold text-primary-950 leading-snug">&ldquo;{h.vraag}&rdquo;</blockquote>
+              <figcaption class="mt-3 text-primary-900/65 leading-relaxed">{h.context}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mt-10 text-lg font-semibold text-primary-950 max-w-2xl">Het kan ook anders: zelf, met een vaste volgorde, voorbereide documenten en iemand aan wie je het kunt vragen.</p>
+      </div>
+    </section>
+
+    <!-- 4. ROUTE -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">4 · Route · hergebruik: stappenplan, tijdlijn en /certificeringsproces · beantwoordt: hoe word ik gecertificeerd?</p>
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Zo kom je van nul naar de audit</h2>
+          <p class="mt-4 text-lg text-primary-900/65 leading-relaxed">Zeven stappen. Vier doe je zelf in Control One, drie doet een onafhankelijke certificeerder.</p>
+        </div>
+
+        <ol class="route-lang mt-12">
+          {route.map((s, i) => (
+            <li class:list={['route-station', s.wie === 'extern' && 'is-extern']}>
+              <span class="bol">{i + 1}</span>
+              <div>
+                <p class="font-semibold text-primary-950 leading-snug">{s.titel}</p>
+                <p class="text-sm text-primary-900/60 leading-snug mt-1">{s.sub}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-900/70">
+          <span class="inline-flex items-center gap-2"><i class="legenda jij"></i>Jij, in Control One</span>
+          <span class="inline-flex items-center gap-2"><i class="legenda extern"></i>Externe certificeerder</span>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-5">
+          {wieDoetWat.map((w) => (
+            <div class:list={['rounded-2xl border p-6', w.kleur === 'co' ? 'bg-primary-900 border-primary-900 text-white' : 'bg-white border-primary-100']}>
+              <h3 class:list={['text-lg font-bold', w.kleur === 'co' ? 'text-white' : 'text-primary-950']}>{w.wie}</h3>
+              <ul class="mt-4 space-y-2.5">
+                {w.punten.map((p) => (
+                  <li class:list={['flex gap-2.5 leading-snug', w.kleur === 'co' ? 'text-white/85' : 'text-primary-900/70']}>
+                    <svg class:list={['w-5 h-5 shrink-0 mt-0.5', w.kleur === 'co' ? 'text-accent-400' : 'text-primary-500']} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-sm text-primary-900/60"><a href="/certificeringsproces" class="font-semibold text-primary-600 hover:underline">Lees het hele certificeringsproces</a>, inclusief hoe je een certificeerder kiest.</p>
+      </div>
+    </section>
+
+    <!-- 5. WAT ER KLAARSTAAT -->
+    <section class="py-20 bg-primary-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">5 · Wat er klaarstaat · vervangt bento, sjablonen, "Waarom" en "Compleet pakket" · één leesbare uitsnede in plaats van twaalf schermen</p>
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Wat er al voor je klaarstaat</h2>
+          <p class="mt-4 text-lg text-primary-900/65 leading-relaxed">De meeste ISO-software is een lege omgeving. Hier begin je met een systeem dat al is ingericht. Zo ziet één stap eruit.</p>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-[3fr_2fr] gap-8 lg:gap-12 items-start">
+          <div class="rounded-2xl overflow-hidden bg-white ring-1 ring-primary-200 shadow-xl">
+            <div class="flex items-center gap-2 px-3 py-2 bg-slate-100 border-b border-slate-200">
+              <span class="w-2 h-2 rounded-full bg-red-400/70"></span><span class="w-2 h-2 rounded-full bg-amber-400/70"></span><span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+              <span class="ml-2 text-[11px] text-slate-500 truncate">De coach, stap "Belanghebbenden en hun eisen"</span>
+            </div>
+            <div class="uitsnede">
+              <img src={coachShot} {...maat(coachShot)} alt="Eén stap uit de implementatiecoach: uitleg waarom de stap belangrijk is, de geschatte tijd en wat de auditor wil zien" loading="lazy" data-lightbox />
+            </div>
+          </div>
+          <div>
+            <ol class="space-y-4">
+              {annotaties.map((a, i) => (
+                <li class="flex gap-3 items-start">
+                  <span class="w-7 h-7 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+                  <span class="text-primary-950 font-medium leading-snug pt-0.5">{a}</span>
+                </li>
+              ))}
+            </ol>
+            <div class="mt-6 rounded-2xl bg-white border border-primary-100 p-5">
+              <p class="font-semibold text-primary-950">Vastgelopen?</p>
+              <p class="mt-1 text-primary-900/70 leading-relaxed">Vraag het in de chat aan een ISO-expert. Een mens, geen chatbot.</p>
+              <div class="nog-aanleveren mt-4">Naam, foto en reactietijd van de ISO-expert</div>
+            </div>
+            <p class="mt-4 text-sm text-primary-900/60">Klik op de afbeelding om het hele scherm te zien.</p>
+          </div>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {klaar.map((k) => (
+            <div class="rounded-2xl bg-white border border-primary-100 p-5">
+              <h3 class="font-bold text-primary-950 leading-snug">{k.kop}</h3>
+              <p class="mt-2 text-sm text-primary-900/65 leading-relaxed">{k.tekst}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold">
+          <a href="/demo" class="inline-flex items-center min-h-11 text-primary-600 hover:underline">Bekijk de rondleiding zonder account</a>
+          <a href="/features" class="inline-flex items-center min-h-11 text-primary-600 hover:underline">Alle functies op een rij</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KLANTVERHALEN -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">6 · Bewijs · van plek 11 naar hier · alleen verifieerbare verhalen</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight max-w-2xl">Organisaties die het zelf deden</h2>
+        <div class="mt-10 grid lg:grid-cols-[3fr_2fr] gap-6">
+          <figure class="rounded-2xl bg-primary-900 text-white p-7 sm:p-9">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent-400">ISO 27001 &middot; in vier maanden &middot; zonder consultant</p>
+            <blockquote class="mt-4 text-xl sm:text-2xl font-medium leading-snug">
+              &ldquo;Wat ik niet verwacht had: dat we het volledig zelf konden doen. Vier maanden, geen externe consultant, en een auditor die complimenten gaf over ons dossier.&rdquo;
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-4">
+              <img src="/team/portrait-daan-loohuis.jpg" alt="Daan Loohuis" class="w-12 h-12 rounded-full object-cover" loading="lazy" />
+              <span><span class="block font-semibold">Daan Loohuis</span><span class="block text-sm text-white/70">Eigenaar, De Digitale Basis</span></span>
+            </figcaption>
+          </figure>
+          <div class="grid gap-6">
+            <div class="nog-aanleveren groot">Tweede klantverhaal, met echte naam, foto en resultaat. Bij voorkeur een andere norm dan 27001.</div>
+            <div class="nog-aanleveren groot">Derde klantverhaal: een organisatie die al gecertificeerd was en is overgestapt.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VERGELIJKING -->
+    <section class="py-20 bg-primary-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">7 · Alternatieven · herschrijft "Control One vs. de rest": nu met de consultant erin</p>
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Consultant, zelf uitzoeken of Control One</h2>
+          <p class="mt-4 text-lg text-primary-900/65 leading-relaxed">Drie routes naar hetzelfde certificaat. Het verschil zit in wie het werk doet en waar de kennis blijft.</p>
+        </div>
+        <div class="mt-10 grid md:grid-cols-3 gap-5 items-start">
+          {vergelijking.map((v) => (
+            <div class:list={['rounded-2xl p-6 border', v.nadruk ? 'order-first md:order-none bg-white border-primary-600 ring-2 ring-primary-600/20 shadow-lg' : 'bg-white border-primary-100']}>
+              <h3 class:list={['text-lg font-bold', v.nadruk ? 'text-primary-600' : 'text-primary-950']}>{v.naam}</h3>
+              <dl class="mt-4 divide-y divide-primary-100">
+                {v.rijen.map(([label, waarde]) => (
+                  <div class="py-3">
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-primary-900/50">{label}</dt>
+                    <dd class:list={['mt-1 leading-snug', v.nadruk ? 'font-semibold text-primary-950' : 'text-primary-900/75']}>{waarde}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <div class="nog-aanleveren mt-6">Bedragen toevoegen zodra ze te onderbouwen zijn, bijvoorbeeld wat een consultanttraject gemiddeld kost.</div>
+        <p class="mt-6 text-primary-900/70 max-w-2xl">Toch liever samen? Onze eigen ISO-consultants helpen op de momenten dat het telt, tegen een vaste prijs. <a href="/consultancy" class="font-semibold text-primary-600 hover:underline">Bekijk de mogelijkheden</a></p>
+      </div>
+    </section>
+
+    <!-- 8. NA HET CERTIFICAAT -->
+    <section id="na-het-certificaat" class="py-20 bg-white scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">8 · Na het certificaat en meerdere normen · nieuw voor wie al gecertificeerd is · hergebruik: cyclus van /certificeringsproces en het multi-normblok</p>
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Ook na het certificaat, voor elke norm</h2>
+          <p class="mt-4 text-lg text-primary-900/65 leading-relaxed">Een certificaat is geen eindpunt. Elk jaar komt de certificeerder terug. Dan wil je niet weken zoeken in losse bestanden.</p>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-[1fr_auto_1fr] gap-6 items-center">
+          <div class="rounded-2xl border border-dashed border-primary-300 bg-primary-50/40 p-6">
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-900/50 mb-4">Nu: losse bestanden</p>
+            <div class="flex flex-wrap gap-3">
+              {losseBestanden.map((b, i) => (
+                <span class="los-bestand" style={'transform: rotate(' + [-3, 2, -1, 3, -2, 1][i] + 'deg)'}>{b}</span>
+              ))}
+            </div>
+          </div>
+          <svg class="w-8 h-8 text-primary-400 mx-auto rotate-90 lg:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          <div class="rounded-2xl border border-primary-600 bg-white p-6 shadow-lg">
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-600 mb-4">Straks: één systeem</p>
+            <ul class="divide-y divide-primary-100">
+              {verbanden.map(([a, b]) => (
+                <li class="py-2.5 flex flex-wrap gap-x-2 leading-snug"><span class="font-semibold text-primary-950">{a}</span><span class="text-primary-900/70">{b}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-12 grid lg:grid-cols-2 gap-10">
+          <div>
+            <h3 class="text-xl font-bold text-primary-950">De cyclus van drie jaar</h3>
+            <ol class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {cyclus.map((c, i) => (
+                <li class:list={['rounded-xl p-4 border', i === 0 || i === 3 ? 'bg-primary-900 border-primary-900 text-white' : 'bg-primary-50 border-primary-100 text-primary-950']}>
+                  <p class:list={['text-xs font-bold uppercase tracking-widest', i === 0 || i === 3 ? 'text-accent-400' : 'text-primary-500']}>{c.jaar}</p>
+                  <p class="mt-1 font-semibold leading-snug">{c.titel}</p>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-4 text-primary-900/70 leading-relaxed">Auditplanning, documenten en acties blijven het hele jaar actueel, zodat de controle geen project wordt.</p>
+            <div class="nog-aanleveren mt-4">Overstappen: wat je kunt importeren en hoe lang het duurt. Eerst vaststellen wat de import feitelijk kan.</div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-primary-950">Eén systeem voor al je normen</h3>
+            <p class="mt-3 text-primary-900/70 leading-relaxed">Een tweede norm erbij zonder dubbel werk: gedeelde documenten en één risicoregister.</p>
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {normen.map((n) => (
+                <a href={n.href} class="rounded-xl border border-primary-100 hover:border-primary-400 hover:bg-primary-50 p-3 transition-colors">
+                  <span class="block font-bold text-primary-950">{n.naam}</span>
+                  <span class="block text-xs text-primary-900/60">{n.sub}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PRIJS EN BEGINNEN -->
+    <section class="py-20 bg-primary-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <p class="schets-label">9 · Prijs en eerste stap · nieuw op de homepage · eerlijke proefvoorwaarden bij de knop</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight max-w-2xl">Wat het kost en hoe je begint</h2>
+        <div class="mt-10 grid lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-white border border-primary-100 p-7 sm:p-8 flex flex-col">
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-500">Abonnement</p>
+            <p class="mt-3 text-primary-950"><span class="text-4xl font-bold tracking-tight">€ 134</span> <span class="text-primary-900/60">per maand bij jaarbetaling</span></p>
+            <p class="mt-1 text-sm text-primary-900/60">Of € 149 per maand. Coach, documenten, kennisbank en ISO-expert in de chat inbegrepen.</p>
+            <ul class="mt-5 space-y-2 text-primary-900/75 flex-1">
+              <li class="flex gap-2.5"><span class="text-primary-500 font-bold">1</span><span>14 dagen gratis proberen</span></li>
+              <li class="flex gap-2.5"><span class="text-primary-500 font-bold">2</span><span>Je activeert met € 0,01 via iDEAL of creditcard</span></li>
+              <li class="flex gap-2.5"><span class="text-primary-500 font-bold">3</span><span>Opzeggen binnen de proefperiode kost niets</span></li>
+            </ul>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <a href="https://app.control-one.nl/register" class="inline-flex items-center whitespace-nowrap px-6 py-3 text-base font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-full transition-colors">Gratis starten &middot; 14 dagen</a>
+              <a href="/pricing" class="inline-flex items-center min-h-11 text-sm font-semibold text-primary-600 hover:underline">Alle pakketten</a>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-primary-900 text-white p-7 sm:p-8 flex flex-col">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent-400">Nog niet zeker?</p>
+            <h3 class="mt-3 text-2xl font-bold leading-snug">Weet in een paar minuten waar je staat</h3>
+            <p class="mt-3 text-white/80 leading-relaxed flex-1">Twaalf vragen. Je krijgt direct een advies met route, doorlooptijd en het aantal uren per week. Geen account nodig.</p>
+            <div class="mt-6">
+              <a href="/quickscan" class="inline-flex items-center whitespace-nowrap px-6 py-3 text-base font-semibold text-primary-950 bg-white hover:bg-primary-50 rounded-full transition-colors">Doe de gratis quickscan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-6">
+        <p class="schets-label">10 · Veelgestelde vragen · maakt zichtbaar wat nu alleen in de structured data staat</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Veelgestelde vragen</h2>
+        <div class="mt-8 divide-y divide-primary-100 border-y border-primary-100">
+          {faq.map(([v, a]) => (
+            <details class="group py-4">
+              <summary class="flex items-start justify-between gap-4 cursor-pointer list-none font-semibold text-primary-950">
+                <span>{v}</span>
+                <span class="shrink-0 w-6 h-6 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center text-lg leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-primary-900/70 leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="mt-6 text-sm"><a href="/faq" class="font-semibold text-primary-600 hover:underline">Alle veelgestelde vragen</a></p>
+      </div>
+    </section>
+
+    <CTA />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* Schetshulpmiddelen */
+  /* Onderaan vastgezet, zodat hij de vaste header bovenaan niet afdekt. */
+  .schets-balk {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem;
+    padding: 0.5rem 1rem; font-size: 0.8125rem; line-height: 1.4; text-align: center;
+    background: #fef3c7; color: #78350f; border-top: 1px solid #f59e0b;
+  }
+  .schets-balk button {
+    font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap;
+  }
+  .schets-label {
+    display: inline-block; margin-bottom: 1.25rem; padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4;
+    color: #92400e; background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 0.5rem;
+  }
+  .schets-label.op-blauw { color: #fff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.5); }
+  .schets-noot { font-size: 0.6875rem; font-weight: 600; color: #92400e; }
+  .nog-aanleveren {
+    padding: 0.75rem 1rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.45;
+    color: #92400e; background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 0.75rem;
+  }
+  .nog-aanleveren.groot { display: flex; align-items: center; min-height: 8rem; padding: 1.5rem; font-size: 0.9375rem; }
+  :global(body.zonder-toelichting) .schets-label,
+  :global(body.zonder-toelichting) .schets-noot { display: none; }
+
+  .logo-wit { filter: brightness(0) invert(1); opacity: 0.9; }
+
+  /* Route, kort (hero): verticale lijn met bollen */
+  .route-kort { display: flex; flex-direction: column; }
+  .route-stap { position: relative; display: flex; gap: 0.875rem; padding-bottom: 1.25rem; }
+  .route-stap:last-child { padding-bottom: 0; }
+  .route-stap::before { content: ""; position: absolute; left: 0.9375rem; top: 2rem; bottom: 0; width: 2px; background: #bfe3fe; }
+  .route-stap:last-child::before { display: none; }
+  .bol {
+    position: relative; z-index: 1; flex: none; width: 2rem; height: 2rem; border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700;
+    background: #196bd7; color: #fff;
+  }
+  .is-extern .bol { background: #fff; color: #0e2470; box-shadow: inset 0 0 0 2px #0e2470; }
+  .legenda { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: #196bd7; }
+  .legenda.extern { background: #fff; box-shadow: inset 0 0 0 2px #0e2470; }
+
+  /* Route, lang (sectie 4): verticaal op mobiel, zeven kolommen op desktop */
+  .route-lang { display: flex; flex-direction: column; }
+  .route-station { position: relative; display: flex; gap: 0.875rem; padding-bottom: 1.5rem; }
+  .route-station:last-child { padding-bottom: 0; }
+  .route-station::before { content: ""; position: absolute; left: 0.9375rem; top: 2rem; bottom: 0; width: 2px; background: #bfe3fe; }
+  .route-station:last-child::before { display: none; }
+  @media (min-width: 1024px) {
+    .route-lang { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem; }
+    .route-station { flex-direction: column; gap: 0.75rem; padding-bottom: 0; }
+    .route-station::before { left: 2rem; right: -1rem; top: 0.9375rem; bottom: auto; width: auto; height: 2px; }
+  }
+
+  /* Leesbare uitsnede van de coachstap: alleen het inhoudsvlak, niet het hele scherm */
+  .uitsnede { position: relative; overflow: hidden; aspect-ratio: 912 / 744; }
+  .uitsnede img { position: absolute; max-width: none; width: 210.5%; height: auto; left: -89.5%; top: -12.9%; cursor: zoom-in; }
+
+  .los-bestand {
+    display: inline-block; padding: 0.375rem 0.75rem; font-size: 0.8125rem; font-weight: 500;
+    color: #0e2470; background: #fff; border: 1px solid #bfe3fe; border-radius: 0.5rem; box-shadow: 0 1px 2px rgba(14, 36, 112, 0.08);
+  }
+  details summary::-webkit-details-marker { display: none; }
+</style>
+
+<script>
+  // Toelichting (de oranje labels) aan of uit, zodat de schets ook "schoon" te bekijken is.
+  const knop = document.getElementById('schets-toggle');
+  knop?.addEventListener('click', () => {
+    const uit = document.body.classList.toggle('zonder-toelichting');
+    knop.textContent = uit ? 'Toelichting tonen' : 'Toelichting verbergen';
+    knop.setAttribute('aria-pressed', String(!uit));
+  });
+</script>
