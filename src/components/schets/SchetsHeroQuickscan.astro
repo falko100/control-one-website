@@ -1,0 +1,113 @@
+---
+// De quickscan als hero-visual: dezelfde twaalf vragen als op /quickscan, direct
+// door te klikken. Na de laatste vraag gaan de antwoorden via sessionStorage naar
+// /quickscan, dat meteen het persoonlijke resultaat toont (met het leadformulier).
+import { vragen } from '../../data/quickscanVragen';
+const totaal = vragen.length;
+---
+
+<div id="hq" class="relative rounded-2xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 bg-white">
+  <div class="px-5 sm:px-7 pt-5 pb-4 bg-primary-50/70 border-b border-primary-100">
+    <div class="flex items-center justify-between gap-3">
+      <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary-500">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        Gratis quickscan &middot; 2 minuten
+      </p>
+      <p class="text-[11px] font-semibold text-primary-900/50 whitespace-nowrap">Vraag <span id="hq-nr">1</span> van {totaal}</p>
+    </div>
+    <div class="mt-3 h-1.5 rounded-full bg-primary-100 overflow-hidden">
+      <div id="hq-balk" class="h-full rounded-full transition-all duration-500" style="width:4%;background:linear-gradient(90deg,#196bd7,#01a2e8)"></div>
+    </div>
+  </div>
+
+  <div class="px-5 sm:px-7 py-5 lg:min-h-[430px]">
+    {vragen.map((v, i) => (
+      <div class="hq-panel" data-step={i} data-qid={v.id} style={i === 0 ? '' : 'display:none'}>
+        <p class="text-lg sm:text-xl font-bold text-primary-950 leading-snug">{v.vraag}</p>
+        <p class="mt-1 text-xs text-primary-900/55">{v.toelichting}</p>
+        <div class:list={['mt-4 grid gap-2', v.opties.length > 4 ? 'grid-cols-2' : 'grid-cols-1']}>
+          {v.opties.map((o) => (
+            <button type="button" class="hq-optie group text-left flex items-start gap-2.5 rounded-xl border-2 border-primary-100 px-3.5 py-2.5 hover:border-primary-400 hover:bg-primary-50/60 transition-all cursor-pointer" data-key={o.key} data-label={o.label}>
+              <span class="hq-radio mt-0.5 w-4 h-4 rounded-full border-2 border-primary-300 shrink-0 flex items-center justify-center transition-colors">
+                <span class="hq-dot w-2 h-2 rounded-full bg-primary-600 opacity-0 transition-opacity"></span>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold text-primary-950 leading-snug">{o.label}</span>
+                {o.sub && <span class:list={['text-[11px] text-primary-900/55 leading-snug mt-0.5', v.opties.length > 4 ? 'hidden sm:block' : 'block']}>{o.sub}</span>}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="px-5 sm:px-7 py-3.5 border-t border-primary-100 flex items-center justify-between gap-3">
+    <button type="button" id="hq-vorige" class="invisible inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-primary-600 hover:text-primary-800 cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      Vorige
+    </button>
+    <p id="hq-voet" class="text-[11px] text-primary-900/50 text-right">Geen account nodig &middot; direct je persoonlijke advies</p>
+    <button type="button" id="hq-resultaat" class="hidden items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-full shadow-lg shadow-primary-600/25 cursor-pointer">
+      Bekijk mijn resultaat
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const root = document.getElementById('hq');
+  if (root) {
+    const panels = [...root.querySelectorAll<HTMLElement>('.hq-panel')];
+    const totaal = panels.length;
+    const antwoorden: Record<string, string> = {};
+    const labels: Record<string, string> = {};
+    const nr = document.getElementById('hq-nr')!;
+    const balk = document.getElementById('hq-balk') as HTMLElement;
+    const vorige = document.getElementById('hq-vorige')!;
+    const voet = document.getElementById('hq-voet')!;
+    const resultaat = document.getElementById('hq-resultaat')!;
+    let stap = 0;
+
+    function toon(i: number) {
+      stap = i;
+      panels.forEach((p, idx) => { p.style.display = idx === i ? '' : 'none'; });
+      nr.textContent = String(i + 1);
+      balk.style.width = Math.max(4, Math.round((Object.keys(antwoorden).length / totaal) * 100)) + '%';
+      vorige.classList.toggle('invisible', i === 0);
+      const klaar = i === totaal - 1 && !!antwoorden[panels[i].dataset.qid!];
+      resultaat.classList.toggle('hidden', !klaar);
+      resultaat.classList.toggle('inline-flex', klaar);
+      voet.classList.toggle('hidden', klaar);
+    }
+
+    panels.forEach((panel, i) => {
+      const qid = panel.dataset.qid!;
+      panel.querySelectorAll<HTMLButtonElement>('.hq-optie').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          panel.querySelectorAll('.hq-optie').forEach((o) => {
+            o.classList.remove('border-primary-600', 'bg-primary-50');
+            o.querySelector('.hq-dot')?.classList.add('opacity-0');
+            o.querySelector('.hq-radio')?.classList.remove('border-primary-600');
+          });
+          opt.classList.add('border-primary-600', 'bg-primary-50');
+          opt.querySelector('.hq-dot')?.classList.remove('opacity-0');
+          opt.querySelector('.hq-radio')?.classList.add('border-primary-600');
+          antwoorden[qid] = opt.dataset.key!;
+          labels[qid] = opt.dataset.label!;
+          // Automatisch door naar de volgende vraag, zodat je echt kunt doorklikken.
+          setTimeout(() => toon(i < totaal - 1 ? i + 1 : i), 220);
+        });
+      });
+    });
+
+    vorige.addEventListener('click', () => { if (stap > 0) toon(stap - 1); });
+
+    resultaat.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem('qs-hero', JSON.stringify({ antwoorden, labels }));
+      } catch { /* zonder opslag start /quickscan gewoon vooraan */ }
+      window.location.href = '/quickscan';
+    });
+  }
+</script>

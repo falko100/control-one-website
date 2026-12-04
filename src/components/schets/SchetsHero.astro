@@ -1,4 +1,5 @@
 ---
+import SchetsHeroQuickscan from './SchetsHeroQuickscan.astro';
 
 
 // Dezelfde hero voor de homepage en de normpagina's. Zonder props toont hij de
@@ -11,6 +12,7 @@ interface Props {
   kop1?: string;
   kop2?: string;
   ondertitel?: string;
+  visual?: 'coach' | 'quickscan';
   intro?: string;
   microcopy?: string;
   normen?: string[];
@@ -48,6 +50,7 @@ const {
   kop1 = 'Zelf naar je ISO-certificaat',
   kop2 = 'zonder bij nul te beginnen',
   ondertitel,
+  visual = 'coach',
   intro = 'Je managementsysteem staat al klaar. Onze coach vertelt per stap wat je doet, de documenten zijn voorbereid en een ISO-expert denkt mee als je vastloopt.',
   microcopy = '',
   normen = [],
@@ -126,8 +129,9 @@ const vertrouwen = [
         )}
       </div>
 
-      <!-- De coach in plaats van het dashboard: leesbaar op heroformaat, en hij laat
-           zien wat Control One voor je doet. Met drie signalen ernaast. -->
+      {visual === 'quickscan' ? (
+        <div class="relative min-w-0"><SchetsHeroQuickscan /></div>
+      ) : (
       <div class="relative pr-0 lg:pr-24">
         <div class="rounded-2xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 bg-white">
           <div class="flex items-center gap-2 px-3 py-2 bg-slate-100 border-b border-slate-200">
@@ -184,6 +188,7 @@ const vertrouwen = [
           ))}
         </div>
       </div>
+      )}
     </div>
 
     <!-- Vertrouwensstrip -->
