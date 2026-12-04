@@ -40,16 +40,19 @@ const situaties = [
     kop: 'We beginnen met ISO',
     tekst: 'Een klant, een aanbesteding of de wet vraagt erom, en je weet nog niet waar je moet beginnen.',
     actie: 'Doe de gratis quickscan', href: '/quickscan', volgt: false,
+    icoon: 'M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5',
   },
   {
     kop: 'We zijn begonnen en zitten vast',
     tekst: 'Er liggen documenten, misschien was er een consultant, maar het overzicht is weg en het schiet niet op.',
     actie: 'Stel je vraag aan een ISO-expert', href: '/contact', volgt: false,
+    icoon: 'M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z',
   },
   {
     kop: 'We zijn al gecertificeerd',
     tekst: 'Je systeem leeft in Word, Excel en SharePoint, en elke audit kost weken voorbereiding.',
     actie: 'Zo werkt overstappen', href: '#na-het-certificaat', volgt: true,
+    icoon: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
   },
 ];
 
@@ -62,14 +65,22 @@ const herkenning = [
 ];
 
 // Ingekort uit de zeven fases van /certificeringsproces, in gewone taal.
+// `extra` is wat Control One aanlevert (eigen stations) of wat jij meeneemt (certificeerder).
 const route = [
-  { titel: 'Kiezen en meten', sub: 'Norm kiezen, quickscan als nulmeting', wie: 'jij' },
-  { titel: 'Invullen met de coach', sub: 'Stap voor stap, documenten staan klaar', wie: 'jij' },
-  { titel: 'Jezelf toetsen', sub: 'Interne audit en directiebespreking', wie: 'jij' },
-  { titel: 'Certificeerder kiezen', sub: 'Offertes vergelijken', wie: 'extern' },
-  { titel: 'Audit op papier', sub: 'Is je systeem compleet?', wie: 'extern' },
-  { titel: 'Audit in de praktijk', sub: 'Daarna volgt het certificaat', wie: 'extern' },
-  { titel: 'Bijhouden', sub: 'Elk jaar een controle', wie: 'jij' },
+  { nr: 1, titel: 'Kiezen en meten', sub: 'Norm kiezen, quickscan als nulmeting', extra: 'Quickscan en planning' },
+  { nr: 2, titel: 'Invullen met de coach', sub: 'Stap voor stap, documenten staan klaar', extra: 'Coach, documenten en uitleg' },
+  { nr: 3, titel: 'Jezelf toetsen', sub: 'Interne audit en directiebespreking', extra: 'Auditmodule en bevindingen' },
+  { nr: 4, titel: 'Certificeerder kiezen', sub: 'Offertes vergelijken', extra: 'Je scope en aantal medewerkers' },
+  { nr: 5, titel: 'Audit op papier', sub: 'Is je systeem compleet?', extra: 'Toegang tot je dossier' },
+  { nr: 6, titel: 'Audit in de praktijk', sub: 'Daarna volgt het certificaat', extra: 'Bewijs dat je doet wat er staat' },
+  { nr: 7, titel: 'Bijhouden', sub: 'Elk jaar een controle', extra: 'Taken en auditplanning' },
+];
+
+// De route in drie zones: wie is er aan zet.
+const zones = [
+  { naam: 'Jij, in Control One', wie: 'jij', stations: route.slice(0, 3) },
+  { naam: 'De certificeerder', wie: 'extern', stations: route.slice(3, 6) },
+  { naam: 'Jij, in Control One', wie: 'jij', stations: route.slice(6) },
 ];
 
 const wieDoetWat = [
@@ -78,10 +89,12 @@ const wieDoetWat = [
   { wie: 'De certificeerder', kleur: 'extern', punten: ['Toetst onafhankelijk', 'Geeft het certificaat af', 'Komt elk jaar terug voor een controle'] },
 ];
 
+// In de volgorde waarin ze op het scherm staan. `x` en `y` zijn de plek van de
+// genummerde punt op de uitsnede, in procenten.
 const annotaties = [
-  'Uitleg in gewone taal: waarom deze stap ertoe doet',
-  'Je ziet vooraf hoeveel tijd een stap kost',
-  'Wat de auditor hier straks wil zien',
+  { tekst: 'Je ziet vooraf hoeveel tijd een stap kost', x: 49, y: 25.4 },
+  { tekst: 'Uitleg in gewone taal: waarom deze stap ertoe doet', x: 38.5, y: 44.1 },
+  { tekst: 'Wat de auditor hier straks wil zien', x: 3.7, y: 89.9 },
 ];
 
 const klaar = [
@@ -124,12 +137,19 @@ const vergelijking = [
   },
 ];
 
-const losseBestanden = ['risico\'s.xlsx', 'handboek.docx', 'auditrapport.docx', 'acties in de mail', 'map op SharePoint', 'maatregelen.xlsx'];
-const verbanden = [
-  ['Een risico', 'krijgt een maatregel met eigenaar'],
-  ['Een auditbevinding', 'wordt een actie met datum'],
-  ['Een document', 'heeft een versie en een goedkeuring'],
-  ['Een tweede norm', 'gebruikt wat er al ligt'],
+const losseBestanden = [
+  { naam: 'risico\'s.xlsx', type: 'xls', label: 'XLS' },
+  { naam: 'handboek_v7_definitief.docx', type: 'doc', label: 'DOC' },
+  { naam: 'acties in de mail', type: 'mail', label: 'MAIL' },
+  { naam: 'auditrapport.docx', type: 'doc', label: 'DOC' },
+  { naam: 'map op SharePoint', type: 'map', label: 'MAP' },
+  { naam: 'maatregelen.xlsx', type: 'xls', label: 'XLS' },
+];
+// Wat in één dossier aan elkaar hangt: elke keten leest van links naar rechts.
+const ketens = [
+  ['Risico', 'Maatregel', 'Eigenaar'],
+  ['Auditbevinding', 'Actie', 'Datum'],
+  ['Document', 'Versie', 'Goedkeuring'],
 ];
 const cyclus = [
   { jaar: 'Jaar 0', titel: 'Certificaat' },
@@ -189,17 +209,36 @@ const faq = [
 
           <!-- Route in plaats van een dashboard -->
           <div class="rounded-2xl bg-white shadow-[0_30px_80px_rgba(0,0,0,0.3)] ring-1 ring-white/20 p-6 sm:p-8">
-            <p class="text-xs font-bold uppercase tracking-widest text-primary-500 mb-5">Jouw route</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-500 mb-6">Jouw route naar het certificaat</p>
             <ol class="route-kort">
               {heroRoute.map((s, i) => (
                 <li class:list={['route-stap', s.wie === 'extern' && 'is-extern']}>
                   <span class="bol">{i + 1}</span>
-                  <div>
-                    <p class="font-semibold text-primary-950 leading-snug">{s.titel}</p>
+                  <div class="flex-1 min-w-0">
+                    <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-primary-950 leading-snug">
+                      {s.titel}
+                      {i === 0 && <span class="hier">Je begint hier</span>}
+                    </p>
                     <p class="text-sm text-primary-900/60">{s.sub}</p>
+                    {i === 1 && (
+                      <div class="stap-voorbeeld">
+                        <p class="stap-voorbeeld-kop">Bijvoorbeeld deze stap</p>
+                        <p class="font-semibold text-primary-950 leading-snug">Belanghebbenden en hun eisen</p>
+                        <p class="text-xs text-primary-900/65 mt-0.5">Geschatte tijd 3 tot 5 uur, met uitleg wat de auditor wil zien</p>
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}
+              <li class="route-stap is-doel">
+                <span class="bol">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <div>
+                  <p class="font-bold text-primary-950 leading-snug">ISO-certificaat</p>
+                  <p class="text-sm text-primary-900/60">Drie jaar geldig, met elk jaar een controle</p>
+                </div>
+              </li>
             </ol>
             <div class="mt-6 pt-5 border-t border-primary-100 flex flex-wrap gap-x-5 gap-y-2 text-xs text-primary-900/70">
               <span class="inline-flex items-center gap-2"><i class="legenda jij"></i>Jij, in Control One</span>
@@ -228,6 +267,9 @@ const faq = [
         <div class="mt-8 grid md:grid-cols-3 gap-5">
           {situaties.map((s) => (
             <a href={s.href} class="group flex flex-col rounded-2xl border border-primary-100 bg-primary-50/40 hover:bg-primary-50 hover:border-primary-300 p-6 transition-colors">
+              <span class="w-11 h-11 rounded-xl bg-white border border-primary-200 text-primary-600 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={s.icoon}/></svg>
+              </span>
               <h3 class="text-lg font-bold text-primary-950">{s.kop}</h3>
               <p class="mt-2 text-primary-900/70 leading-relaxed flex-1">{s.tekst}</p>
               <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-600 group-hover:text-primary-700">
@@ -270,20 +312,30 @@ const faq = [
           <p class="mt-4 text-lg text-primary-900/65 leading-relaxed">Zeven stappen. Vier doe je zelf in Control One, drie doet een onafhankelijke certificeerder.</p>
         </div>
 
-        <ol class="route-lang mt-12">
-          {route.map((s, i) => (
-            <li class:list={['route-station', s.wie === 'extern' && 'is-extern']}>
-              <span class="bol">{i + 1}</span>
-              <div>
-                <p class="font-semibold text-primary-950 leading-snug">{s.titel}</p>
-                <p class="text-sm text-primary-900/60 leading-snug mt-1">{s.sub}</p>
-              </div>
-            </li>
+        <div class="zones mt-12">
+          {zones.map((z, zi) => (
+            <div class:list={['zone', z.wie === 'extern' ? 'zone-extern' : 'zone-jij']} style={'--n:' + z.stations.length}>
+              <p class="zone-kop"><i class:list={['legenda', z.wie === 'extern' ? 'extern' : 'jij']}></i>{z.naam}</p>
+              <ol class="zone-stations">
+                {z.stations.map((st) => (
+                  <li class:list={['station', z.wie === 'extern' && 'is-extern']}>
+                    <span class="bol">{st.nr}</span>
+                    <div class="min-w-0">
+                      <p class="font-semibold text-primary-950 leading-snug">{st.titel}</p>
+                      <p class="text-sm text-primary-900/60 leading-snug mt-1">{st.sub}</p>
+                      <p class="station-extra"><span>{z.wie === 'extern' ? 'Jij neemt mee' : 'Van Control One'}</span>{st.extra}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {zi === zones.length - 1 && (
+                <p class="zone-lus">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                  Elk jaar opnieuw
+                </p>
+              )}
+            </div>
           ))}
-        </ol>
-        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-900/70">
-          <span class="inline-flex items-center gap-2"><i class="legenda jij"></i>Jij, in Control One</span>
-          <span class="inline-flex items-center gap-2"><i class="legenda extern"></i>Externe certificeerder</span>
         </div>
 
         <div class="mt-14 grid md:grid-cols-3 gap-5">
@@ -322,6 +374,9 @@ const faq = [
             </div>
             <div class="uitsnede">
               <img src={coachShot} {...maat(coachShot)} alt="Eén stap uit de implementatiecoach: uitleg waarom de stap belangrijk is, de geschatte tijd en wat de auditor wil zien" loading="lazy" data-lightbox />
+              {annotaties.map((a, i) => (
+                <span class="pin" style={'left:' + a.x + '%;top:' + a.y + '%'} aria-hidden="true">{i + 1}</span>
+              ))}
             </div>
           </div>
           <div>
@@ -329,7 +384,7 @@ const faq = [
               {annotaties.map((a, i) => (
                 <li class="flex gap-3 items-start">
                   <span class="w-7 h-7 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">{i + 1}</span>
-                  <span class="text-primary-950 font-medium leading-snug pt-0.5">{a}</span>
+                  <span class="text-primary-950 font-medium leading-snug pt-0.5">{a.tekst}</span>
                 </li>
               ))}
             </ol>
@@ -418,30 +473,43 @@ const faq = [
           <p class="mt-4 text-lg text-primary-900/65 leading-relaxed">Een certificaat is geen eindpunt. Elk jaar komt de certificeerder terug. Dan wil je niet weken zoeken in losse bestanden.</p>
         </div>
 
-        <div class="mt-10 grid lg:grid-cols-[1fr_auto_1fr] gap-6 items-center">
-          <div class="rounded-2xl border border-dashed border-primary-300 bg-primary-50/40 p-6">
-            <p class="text-xs font-bold uppercase tracking-widest text-primary-900/50 mb-4">Nu: losse bestanden</p>
-            <div class="flex flex-wrap gap-3">
+        <div class="van-naar mt-10">
+          <div class="rounded-2xl border border-dashed border-primary-300 bg-primary-50/40 p-6 flex flex-col">
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-900/50 mb-5">Nu: losse bestanden</p>
+            <div class="flex flex-wrap gap-x-3 gap-y-4 content-start flex-1">
               {losseBestanden.map((b, i) => (
-                <span class="los-bestand" style={'transform: rotate(' + [-3, 2, -1, 3, -2, 1][i] + 'deg)'}>{b}</span>
+                <span class="los-bestand" style={'transform: rotate(' + [-3, 2, -1.5, 3, -2, 1.5][i] + 'deg)'}>
+                  <i class:list={['type', 'type-' + b.type]}>{b.label}</i>{b.naam}
+                </span>
               ))}
             </div>
+            <p class="mt-6 text-sm italic text-primary-900/60">&ldquo;Wie heeft de laatste versie?&rdquo;</p>
           </div>
-          <svg class="w-8 h-8 text-primary-400 mx-auto rotate-90 lg:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          <div class="rounded-2xl border border-primary-600 bg-white p-6 shadow-lg">
-            <p class="text-xs font-bold uppercase tracking-widest text-primary-600 mb-4">Straks: één systeem</p>
-            <ul class="divide-y divide-primary-100">
-              {verbanden.map(([a, b]) => (
-                <li class="py-2.5 flex flex-wrap gap-x-2 leading-snug"><span class="font-semibold text-primary-950">{a}</span><span class="text-primary-900/70">{b}</span></li>
+          <span class="van-naar-pijl" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </span>
+          <div class="rounded-2xl border border-primary-600 bg-white p-6 shadow-lg flex flex-col">
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-600 mb-5">Straks: één dossier</p>
+            <ul class="space-y-4 flex-1">
+              {ketens.map((k) => (
+                <li class="keten">
+                  {k.map((schakel, i) => (
+                    <span class="inline-flex items-center gap-2">
+                      {i > 0 && <svg class="w-4 h-4 shrink-0 text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>}
+                      <span class:list={['schakel', i === 0 && 'eerste']}>{schakel}</span>
+                    </span>
+                  ))}
+                </li>
               ))}
             </ul>
+            <p class="mt-6 text-sm text-primary-900/70">Alles hangt aan elkaar, dus de auditor ziet in één keer het hele verhaal.</p>
           </div>
         </div>
 
         <div class="mt-12 grid lg:grid-cols-2 gap-10">
           <div>
             <h3 class="text-xl font-bold text-primary-950">De cyclus van drie jaar</h3>
-            <ol class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <ol class="cyclus mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {cyclus.map((c, i) => (
                 <li class:list={['rounded-xl p-4 border', i === 0 || i === 3 ? 'bg-primary-900 border-primary-900 text-white' : 'bg-primary-50 border-primary-100 text-primary-950']}>
                   <p class:list={['text-xs font-bold uppercase tracking-widest', i === 0 || i === 3 ? 'text-accent-400' : 'text-primary-500']}>{c.jaar}</p>
@@ -449,13 +517,17 @@ const faq = [
                 </li>
               ))}
             </ol>
+            <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+              Na jaar 3 begint de cyclus opnieuw
+            </p>
             <p class="mt-4 text-primary-900/70 leading-relaxed">Auditplanning, documenten en acties blijven het hele jaar actueel, zodat de controle geen project wordt.</p>
             <div class="nog-aanleveren mt-4">Overstappen: wat je kunt importeren en hoe lang het duurt. Eerst vaststellen wat de import feitelijk kan.</div>
           </div>
           <div>
             <h3 class="text-xl font-bold text-primary-950">Eén systeem voor al je normen</h3>
             <p class="mt-3 text-primary-900/70 leading-relaxed">Een tweede norm erbij zonder dubbel werk: gedeelde documenten en één risicoregister.</p>
-            <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-3">
               {normen.map((n) => (
                 <a href={n.href} class="rounded-xl border border-primary-100 hover:border-primary-400 hover:bg-primary-50 p-3 transition-colors">
                   <span class="block font-bold text-primary-950">{n.naam}</span>
@@ -569,25 +641,90 @@ const faq = [
   .legenda { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: #196bd7; }
   .legenda.extern { background: #fff; box-shadow: inset 0 0 0 2px #0e2470; }
 
-  /* Route, lang (sectie 4): verticaal op mobiel, zeven kolommen op desktop */
-  .route-lang { display: flex; flex-direction: column; }
-  .route-station { position: relative; display: flex; gap: 0.875rem; padding-bottom: 1.5rem; }
-  .route-station:last-child { padding-bottom: 0; }
-  .route-station::before { content: ""; position: absolute; left: 0.9375rem; top: 2rem; bottom: 0; width: 2px; background: #bfe3fe; }
-  .route-station:last-child::before { display: none; }
+  .route-stap.is-doel .bol { background: #0e2470; color: #fff; }
+  .hier {
+    padding: 0.125rem 0.5rem; border-radius: 9999px; white-space: nowrap;
+    font-size: 0.6875rem; font-weight: 700; color: #0e2470; background: #6fd0f0;
+  }
+  .stap-voorbeeld {
+    margin-top: 0.625rem; padding: 0.625rem 0.75rem; border-radius: 0.75rem;
+    background: #eff8ff; border: 1px solid #bfe3fe; font-size: 0.875rem;
+  }
+  .stap-voorbeeld-kop { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2d8dda; margin-bottom: 0.125rem; }
+
+  /* Route, lang (sectie 4): drie zones die laten zien wie aan zet is.
+     Verticaal op mobiel, naast elkaar vanaf desktop. */
+  .zones { display: grid; gap: 1.5rem; }
+  .zone { position: relative; border-radius: 1rem; padding: 1.25rem; }
+  .zone-jij { background: #eff8ff; border: 1px solid #bfe3fe; }
+  .zone-extern { background: #fff; border: 1.5px dashed #0e2470; }
+  .zone-kop {
+    display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.125rem;
+    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0e2470;
+  }
+  /* Pijl tussen de zones: wijst omlaag op mobiel, naar rechts op desktop */
+  .zone + .zone::after {
+    content: ""; position: absolute; left: 1.875rem; top: -1.0625rem; width: 0.625rem; height: 0.625rem;
+    border-right: 2px solid #196bd7; border-bottom: 2px solid #196bd7; transform: rotate(45deg);
+  }
+  .zone-stations { display: flex; flex-direction: column; }
+  .station { position: relative; display: flex; gap: 0.875rem; padding-bottom: 1.25rem; }
+  .station:last-child { padding-bottom: 0; }
+  .station::before { content: ""; position: absolute; left: 0.9375rem; top: 2rem; bottom: 0; width: 2px; background: #bfe3fe; }
+  .station.is-extern::before { background: repeating-linear-gradient(to bottom, #0e2470 0 4px, transparent 4px 8px); opacity: 0.35; }
+  .station:last-child::before { display: none; }
+  .station-extra { margin-top: 0.5rem; font-size: 0.75rem; line-height: 1.35; color: #0e2470; }
+  .station-extra span { display: block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2d8dda; }
+  .zone-lus { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; color: #196bd7; }
   @media (min-width: 1024px) {
-    .route-lang { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem; }
-    .route-station { flex-direction: column; gap: 0.75rem; padding-bottom: 0; }
-    .route-station::before { left: 2rem; right: -1rem; top: 0.9375rem; bottom: auto; width: auto; height: 2px; }
+    .zones { grid-template-columns: 3fr 3fr 1.25fr; gap: 1.5rem; align-items: stretch; }
+    .zone + .zone::after { left: -1.125rem; top: 50%; margin-top: -0.3125rem; transform: rotate(-45deg); }
+    .zone-stations { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1rem; }
+    .station { flex-direction: column; gap: 0.75rem; padding-bottom: 0; }
+    .station::before { left: 2rem; right: -1rem; top: 0.9375rem; bottom: auto; width: auto; height: 2px; }
+    .station.is-extern::before { background: repeating-linear-gradient(to right, #0e2470 0 4px, transparent 4px 8px); }
   }
 
   /* Leesbare uitsnede van de coachstap: alleen het inhoudsvlak, niet het hele scherm */
   .uitsnede { position: relative; overflow: hidden; aspect-ratio: 912 / 744; }
   .uitsnede img { position: absolute; max-width: none; width: 210.5%; height: auto; left: -89.5%; top: -12.9%; cursor: zoom-in; }
+  /* Genummerde punten op de plek waar de annotatie over gaat */
+  .pin {
+    position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+    width: 1.25rem; height: 1.25rem; border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.6875rem; font-weight: 700;
+    background: #196bd7; color: #fff; box-shadow: 0 0 0 3px rgba(25, 107, 215, 0.25), 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+  @media (min-width: 640px) { .pin { width: 1.625rem; height: 1.625rem; font-size: 0.8125rem; box-shadow: 0 0 0 4px rgba(25, 107, 215, 0.25), 0 2px 6px rgba(0, 0, 0, 0.25); } }
 
+  /* Van losse bestanden naar één dossier */
+  .van-naar { display: grid; gap: 1rem; }
+  .van-naar-pijl {
+    justify-self: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; transform: rotate(90deg);
+    display: flex; align-items: center; justify-content: center; background: #196bd7; color: #fff;
+  }
+  @media (min-width: 1024px) {
+    .van-naar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 1.25rem; }
+    .van-naar-pijl { align-self: center; transform: none; }
+  }
   .los-bestand {
-    display: inline-block; padding: 0.375rem 0.75rem; font-size: 0.8125rem; font-weight: 500;
-    color: #0e2470; background: #fff; border: 1px solid #bfe3fe; border-radius: 0.5rem; box-shadow: 0 1px 2px rgba(14, 36, 112, 0.08);
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4375rem 0.75rem; font-size: 0.8125rem; font-weight: 500;
+    color: #0e2470; background: #fff; border: 1px solid #bfe3fe; border-radius: 0.5rem; box-shadow: 0 2px 4px rgba(14, 36, 112, 0.1);
+  }
+  .type { font-style: normal; font-size: 0.5625rem; font-weight: 800; letter-spacing: 0.04em; padding: 0.125rem 0.3125rem; border-radius: 0.25rem; color: #fff; }
+  .type-xls { background: #15803d; }
+  .type-doc { background: #1d4ed8; }
+  .type-mail { background: #b45309; }
+  .type-map { background: #475569; }
+  .keten { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.5rem; }
+  .schakel { padding: 0.375rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; color: #0e2470; background: #eff8ff; border: 1px solid #bfe3fe; }
+  .schakel.eerste { color: #fff; background: #0e2470; border-color: #0e2470; }
+
+  /* Cyclus: een lijn die de jaren verbindt (alleen als ze op één rij staan) */
+  .cyclus { position: relative; }
+  @media (min-width: 640px) {
+    .cyclus::before { content: ""; position: absolute; left: 1rem; right: 1rem; top: 50%; height: 2px; background: #bfe3fe; }
+    .cyclus > li { position: relative; }
   }
   details summary::-webkit-details-marker { display: none; }
 </style>
