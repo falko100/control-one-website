@@ -38,15 +38,15 @@ const pad = (k: string) => (k === '9001' ? '/schets-normpagina/' : `/schets-norm
 // "Inbegrepen in je pakket": de echte templates uit de portal (normTemplates.json,
 // gegenereerd uit de admin-MCP), plus de portalfuncties per norm.
 const t = (normTemplates as Record<string, any>)[norm];
+// Op onderwerp ingedeeld (zie normTemplates.json, veld groepen), plus de portalfuncties.
+const volgorde = ['Handboek en beleid', "Risico's en planning", 'Toezicht en wetgeving', 'AI-systemen', 'Mensen en bewustzijn', 'Werkwijzen en procedures', 'Toegang en techniek', 'Fysieke beveiliging', 'Leveranciers en klanten', 'Incidenten en continuïteit', 'Interne audit en verbetering'];
 const groepen = [
-  { titel: 'Handboek en beleid', tekst: 'De basis van je systeem.', items: [...t.handboek, ...t.beleid] },
-  { titel: 'Procedures en werkwijzen', tekst: 'Hoe je het werk vastlegt, per onderdeel.', items: t.procedures },
-  { titel: 'Interne audit', tekst: 'Zelf controleren voordat de auditor komt.', items: t.audit },
+  ...[...(t.groepen as { titel: string; tekst: string; items: string[] }[])].sort((x, y) => volgorde.indexOf(x.titel) - volgorde.indexOf(y.titel)),
   { titel: 'In de portal', tekst: 'Waar je met alles werkt.', items: n.portal, portal: true },
 ].filter((g) => g.items.length);
 const inbegrepen = t.totaal > 0 ? {
   kop1: 'Dit zit er allemaal in.', kop2: 'Inbegrepen in je pakket.',
-  intro: `${t.totaal} vooringevulde documenten voor ${n.naam}, klaar om aan te passen. En de portal waarin je ermee werkt.`,
+  intro: `Alle documenten die je voor ${n.naam} nodig hebt, per onderwerp. En de portal waarin je ermee werkt.`,
   groepen,
 } : null;
 ---
@@ -121,15 +121,15 @@ const inbegrepen = t.totaal > 0 ? {
       {!live && <p class="schets-label">9 · Prijs en vergelijking · bestaand homepageblok met CTA naar de prijzen · vraag: wat kost het, en waarom niet Excel of een losse tool?</p>}
     </SchetsVergelijkingPrijs>
 
-    <!-- 10. FAQ -->
-    <SchetsNormFaq naam={n.naam} faq={n.faq}>
-      {!live && <p class="schets-label">10 · FAQ · vragen over {n.naam} in gewone taal</p>}
-    </SchetsNormFaq>
-
-    <!-- 11. VOLLEDIGE LIJST, ingeklapt -->
-    {inbegrepen && <SchetsNormInbegrepen {...inbegrepen} ingeklapt>
-      {!live && <p class="schets-label">11 · Inbegrepen · de echte {n.naam}-templates uit de portal plus de portalfuncties · standaard ingeklapt, voor wie het precies wil weten</p>}
+    <!-- 10. VOLLEDIGE LIJST, per onderwerp -->
+    {inbegrepen && <SchetsNormInbegrepen {...inbegrepen}>
+      {!live && <p class="schets-label">10 · Inbegrepen · de echte {n.naam}-templates uit de portal plus de portalfuncties · per onderwerp een uitklapbare regel, de eerste staat open</p>}
     </SchetsNormInbegrepen>}
+
+    <!-- 11. FAQ, helemaal onderaan vlak voor de CTA -->
+    <SchetsNormFaq naam={n.naam} faq={n.faq}>
+      {!live && <p class="schets-label">11 · FAQ · helemaal onderaan, vlak voor de CTA · vragen over {n.naam} in gewone taal</p>}
+    </SchetsNormFaq>
 
     <CTA kop={`Begin vandaag<br />met ${n.naam}`} tekst={n.slotTekst ?? `Een helder platform dat je stap voor stap begeleidt, van de eerste stap tot je ${n.naam}-certificaat.`} eerstePunt="Je weet direct waar je staat" />
   </main>

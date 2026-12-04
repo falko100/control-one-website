@@ -45,6 +45,81 @@
    "Gedragscode voor interne auditors",
    "Vaardigheden en kennisvereisten voor kwaliteitsauditors",
    "Interne audit"
+  ],
+  "groepen": [
+   {
+    "titel": "Handboek en beleid",
+    "tekst": "De basis van je systeem.",
+    "items": [
+     "ISO 9001 Handboek",
+     "Kwaliteitsbeleid"
+    ]
+   },
+   {
+    "titel": "Werkwijzen en procedures",
+    "tekst": "Hoe je het dagelijkse werk vastlegt.",
+    "items": [
+     "Communicatie",
+     "Eisen voor producten en diensten",
+     "Gedocumenteerde informatie",
+     "Leiderschap en betrokkenheid",
+     "Ontwerp en ontwikkeling",
+     "Operationele planning en beheersing",
+     "Procesbeschrijving",
+     "Productie- en dienstverlening",
+     "Vrijgave van producten en diensten"
+    ]
+   },
+   {
+    "titel": "Interne audit en verbetering",
+    "tekst": "Zelf controleren, en blijven verbeteren.",
+    "items": [
+     "Auditeren stap voor stap",
+     "Beheersing van niet-conforme outputs",
+     "Continue verbetering",
+     "Directiebeoordeling",
+     "Gedragscode voor interne auditors",
+     "Interne audit",
+     "Monitoring, meting, analyse en evaluatie",
+     "Niet-conformiteit en corrigerende actie",
+     "Vaardigheden en kennisvereisten voor kwaliteitsauditors",
+     "Verbetering: algemeen"
+    ]
+   },
+   {
+    "titel": "Leveranciers en klanten",
+    "tekst": "Afspraken met de partijen om je heen.",
+    "items": [
+     "Beheersing van externe aanbieders"
+    ]
+   },
+   {
+    "titel": "Mensen en bewustzijn",
+    "tekst": "Rollen, kennis en training van je team.",
+    "items": [
+     "Bewustzijn",
+     "Competentie",
+     "Kennisregister",
+     "Kwaliteitscultuur en ethisch gedrag",
+     "Middelen",
+     "Rollen, verantwoordelijkheden en bevoegdheden"
+    ]
+   },
+   {
+    "titel": "Risico's en planning",
+    "tekst": "Context, doelen en wat er mis kan gaan.",
+    "items": [
+     "Acties om kansen na te streven",
+     "Acties om risico's aan te pakken",
+     "Acties voor risico's en kansen",
+     "Belanghebbenden en hun verwachtingen",
+     "Context van de organisatie",
+     "Kwaliteitsdoelstellingen en planning",
+     "Kwaliteitsmanagementsysteem en de processen",
+     "Planning van wijzigingen",
+     "Toepassingsgebied van het kwaliteitsmanagementsysteem"
+    ]
+   }
   ]
  },
  "27001": {
@@ -174,14 +249,202 @@
    "Webfiltering",
    "Werken in beveiligde ruimtes",
    "Werken op afstand",
-   "Wijzigingsbeheer"
+   "Wijzigingsbeheer",
+   "Bescherming van informatiesystemen tijdens audit en testen"
   ],
   "audit": [
    "Auditeren Stap-voor-Stap",
    "Gedragscode voor Interne Auditors",
    "Vaardigheden en kennisvereisten voor ISMS Auditoren",
-   "Bescherming van informatiesystemen tijdens audit en testen",
    "Interne Audit"
+  ],
+  "groepen": [
+   {
+    "titel": "Handboek en beleid",
+    "tekst": "De basis van je systeem.",
+    "items": [
+     "ISO 27001 Handboek",
+     "Beleid voor Informatiebeveiliging",
+     "Beleid voor Informatiebeveiliging (maatregel A5.1)",
+     "Naleving van beleidslijnen en normen voor informatiebeveiliging",
+     "Risicobeleid"
+    ]
+   },
+   {
+    "titel": "Toezicht en wetgeving",
+    "tekst": "Wat de wet van je vraagt en hoe je je verantwoordt.",
+    "items": [
+     "Contact met autoriteiten",
+     "Identificatie van wettelijke, statutaire, regelgevende en contractuele vereisten"
+    ]
+   },
+   {
+    "titel": "Fysieke beveiliging",
+    "tekst": "Gebouwen, ruimtes en apparatuur.",
+    "items": [
+     "Bescherming tegen fysieke en omgevingsbedreigingen",
+     "Beveiligen van kantoren, kamers en faciliteiten",
+     "Beveiliging van Bekabeling",
+     "Clear desk, clear screen",
+     "Eindgebruikers apparatuur",
+     "Fysieke beveiligingsmonitoring",
+     "Fysieke beveiligingszone",
+     "Fysieke toegangscontroles",
+     "Onderhoud van Apparatuur",
+     "Ondersteunende Voorzieningen",
+     "Opslagmedia",
+     "Plaatsing en Beveiliging van Apparatuur",
+     "Veilige Verwijdering of Hergebruik van Apparatuur",
+     "Werken in beveiligde ruimtes"
+    ]
+   },
+   {
+    "titel": "Werkwijzen en procedures",
+    "tekst": "Hoe je het dagelijkse werk vastlegt.",
+    "items": [
+     "Communicatie",
+     "Gedocumenteerde bedieningsprocedures",
+     "Gedocumenteerde Informatie",
+     "Informatiebeveiliging in projectmanagement",
+     "Installatie van software op operationele systemen",
+     "Leiderschap en Betrokkenheid",
+     "Operationele planning en beheersing",
+     "Scheiding van ontwikkel-, test- en productieomgevingen"
+    ]
+   },
+   {
+    "titel": "Interne audit en verbetering",
+    "tekst": "Zelf controleren, en blijven verbeteren.",
+    "items": [
+     "Afwijkingen en Corrigerende Maatregelen",
+     "Auditeren Stap-voor-Stap",
+     "Bescherming van informatiesystemen tijdens audit en testen",
+     "Continue Verbetering",
+     "Directiebeoordeling",
+     "Gedragscode voor Interne Auditors",
+     "Interne Audit",
+     "Monitoren, Meten, Analyseren en Evalueren",
+     "Monitoring, beoordeling en wijzigingsbeheer van leveranciersdiensten",
+     "Onafhankelijke beoordeling van informatiebeveiliging",
+     "Vaardigheden en kennisvereisten voor ISMS Auditoren"
+    ]
+   },
+   {
+    "titel": "Incidenten en continuïteit",
+    "tekst": "Als er iets misgaat: melden, oplossen en doordraaien.",
+    "items": [
+     "Beoordeling en besluit over informatiebeveiligingsgebeurtenissen",
+     "ICT-gereedheid voor bedrijfscontinuïteit",
+     "Informatiebeveiliging tijdens verstoring",
+     "Leren van informatiebeveiligingsincidenten",
+     "Planning en voorbereiding van informatiebeveiligingsincidenten",
+     "Preventie van datalekken",
+     "Rapportage van informatiebeveiligingsgebeurtenissen",
+     "Reactie op informatiebeveiligingsincidenten",
+     "Redundantie van Informatieverwerkings faciliteiten",
+     "Verzameling van bewijs"
+    ]
+   },
+   {
+    "titel": "Leveranciers en klanten",
+    "tekst": "Afspraken met de partijen om je heen.",
+    "items": [
+     "Aanpak informatiebeveiliging binnen leveranciersovereenkomsten",
+     "Beheer van informatiebeveiliging in de ICT-toeleveringsketen",
+     "Informatiebeveiliging bij het gebruik van cloud diensten",
+     "Informatiebeveiliging in leveranciersrelaties",
+     "Uitbestede ontwikkeling",
+     "Vertrouwelijkheids- of geheimhoudingsovereenkomsten"
+    ]
+   },
+   {
+    "titel": "Mensen en bewustzijn",
+    "tekst": "Rollen, kennis en training van je team.",
+    "items": [
+     "Arbeidsvoorwaarden",
+     "Beheersverantwoordelijkheden",
+     "Beveiliging van Bedrijfsmiddelen buiten de Locatie",
+     "Bewustwording, opleiding en training op het gebied van informatiebeveiliging",
+     "Bewustzijn",
+     "Competentie",
+     "Contact met speciale belangengroepen",
+     "Disciplinair proces",
+     "Functiescheiding",
+     "Middelen",
+     "Rollen en verantwoordelijkheden op het gebied van informatiebeveiliging",
+     "Rollen, Verantwoordelijkheden en Bevoegdheden",
+     "Screening",
+     "Verantwoordelijkheden na beëindiging of verandering van dienstverband",
+     "Werken op afstand"
+    ]
+   },
+   {
+    "titel": "Toegang en techniek",
+    "tekst": "Accounts, systemen, data en beveiliging.",
+    "items": [
+     "Aanvaardbaar gebruik van informatie en andere bijbehorende assets",
+     "Authenticatie-informatie",
+     "Bedreigingsinformatie",
+     "Beheer van technische kwetsbaarheden",
+     "Beperking van toegang tot informatie",
+     "Bescherming tegen malware",
+     "Beveiligde authenticatie",
+     "Beveiliging van netwerkdiensten",
+     "Beveiligingstesten in ontwikkeling en acceptatie",
+     "Beveiligingsvereisten voor applicaties",
+     "Bewaking van activiteiten",
+     "Capaciteitsbeheer",
+     "Classificatie van informatie",
+     "Configuratiebeheer",
+     "Gebruik van cryptografie",
+     "Gebruik van geprivilegieerde hulpprogramma's",
+     "Gegevensbescherming",
+     "Gegevensmaskering",
+     "Identiteitsbeheer",
+     "Informatie back-up",
+     "Informatie verwijderen",
+     "Informatieoverdracht",
+     "Intellectuele eigendomsrechten",
+     "Inventarisatie van informatie en andere bijbehorende assets",
+     "Kloksynchronisatie",
+     "Labelen van informatie",
+     "Loggen",
+     "Netwerkbeveiliging",
+     "Privacy en bescherming van Persoonsgegevens",
+     "Segregatie in netwerken",
+     "Speciale toegangsrechten",
+     "Teruggave van assets",
+     "Testinformatie",
+     "Toegang tot broncode",
+     "Toegangsbeveiliging",
+     "Toegangsrechten",
+     "Veilig programmeren",
+     "Veilige ontwikkelingslevenscyclus",
+     "Veilige systeemarchitectuur en engineering principes",
+     "Webfiltering"
+    ]
+   },
+   {
+    "titel": "Risico's en planning",
+    "tekst": "Context, doelen en wat er mis kan gaan.",
+    "items": [
+     "Beheer van managementsysteem Documentatie",
+     "Beheer van managementsysteem Registraties",
+     "Beheersen van Risico’s en Kansen Procedure",
+     "Het toepassingsgebied van het ISMS vaststellen",
+     "Identificeren van Informatie Beveiliging Context",
+     "Informatiebeveiligingsdoelstellingen en planning",
+     "Informatiebeveiligingsrisico's behandelen",
+     "Inzicht verkrijgen in de behoeften en verwachtingen van belanghebbenden",
+     "Inzicht verkrijgen in de Organisatie en haar Context",
+     "Maatregelen om risico's te beperken en kansen te benutten",
+     "Managementsysteem voor Informatiebeveiliging",
+     "PESTLE Analyse",
+     "Risicobeoordeling van informatiebeveiliging",
+     "SWOT Analyse",
+     "Wijzigingsbeheer"
+    ]
+   }
   ]
  },
  "14001": {
@@ -218,6 +481,70 @@
   ],
   "audit": [
    "Procedure interne audit milieumanagementsysteem"
+  ],
+  "groepen": [
+   {
+    "titel": "Handboek en beleid",
+    "tekst": "De basis van je systeem.",
+    "items": [
+     "Milieubeleid",
+     "Scopeverklaring milieumanagementsysteem"
+    ]
+   },
+   {
+    "titel": "Werkwijzen en procedures",
+    "tekst": "Hoe je het dagelijkse werk vastlegt.",
+    "items": [
+     "Communicatieplan milieu",
+     "Leiderschap en betrokkenheid van de directie",
+     "Procedure beheer van gedocumenteerde informatie",
+     "Procedure operationele beheersing milieu"
+    ]
+   },
+   {
+    "titel": "Interne audit en verbetering",
+    "tekst": "Zelf controleren, en blijven verbeteren.",
+    "items": [
+     "Monitoren, meten, analyseren en evalueren van milieuprestaties",
+     "Procedure afwijkingen en corrigerende maatregelen",
+     "Procedure beoordeling van naleving",
+     "Procedure continue verbetering van de milieuprestaties",
+     "Procedure directiebeoordeling milieumanagementsysteem",
+     "Procedure interne audit milieumanagementsysteem",
+     "Register nalevingsverplichtingen",
+     "Verbeteren van het milieumanagementsysteem: uitgangspunten"
+    ]
+   },
+   {
+    "titel": "Incidenten en continuïteit",
+    "tekst": "Als er iets misgaat: melden, oplossen en doordraaien.",
+    "items": [
+     "Procedure noodsituaties met milieugevolgen"
+    ]
+   },
+   {
+    "titel": "Mensen en bewustzijn",
+    "tekst": "Rollen, kennis en training van je team.",
+    "items": [
+     "Middelen voor het milieumanagementsysteem",
+     "Procedure competentie en opleiding milieu",
+     "Programma milieubewustzijn",
+     "Rollen, verantwoordelijkheden en bevoegdheden binnen het milieumanagementsysteem"
+    ]
+   },
+   {
+    "titel": "Risico's en planning",
+    "tekst": "Context, doelen en wat er mis kan gaan.",
+    "items": [
+     "Analyse belanghebbenden en hun verwachtingen",
+     "Contextanalyse milieumanagementsysteem",
+     "Milieudoelstellingen en actieplannen",
+     "Opzet en samenhang van het milieumanagementsysteem",
+     "Planning van milieuacties",
+     "Procedure milieuaspecten en -effecten",
+     "Risico's en kansen in het milieumanagementsysteem"
+    ]
+   }
   ]
  },
  "45001": {
@@ -225,7 +552,8 @@
   "handboek": [],
   "beleid": [],
   "procedures": [],
-  "audit": []
+  "audit": [],
+  "groepen": []
  },
  "7510": {
   "totaal": 132,
@@ -360,14 +688,208 @@
    "Werken in beveiligde ruimtes",
    "Werken op afstand",
    "Wettelijke, statutaire, regelgevende en contractuele vereisten",
-   "Wijzigingsbeheer"
+   "Wijzigingsbeheer",
+   "Bescherming van informatiesystemen tijdens audit en testen"
   ],
   "audit": [
    "Auditeren stap voor stap",
    "Gedragscode voor interne auditors",
    "Vaardigheden en kennisvereisten voor ISMS-auditors in de zorg",
-   "Bescherming van informatiesystemen tijdens audit en testen",
    "Interne audit"
+  ],
+  "groepen": [
+   {
+    "titel": "Handboek en beleid",
+    "tekst": "De basis van je systeem.",
+    "items": [
+     "NEN 7510 Handboek",
+     "Beleid voor informatiebeveiliging",
+     "Informatiebeveiligingsbeleid",
+     "Naleving van beleid en normen voor informatiebeveiliging",
+     "Risicobeleid"
+    ]
+   },
+   {
+    "titel": "Toezicht en wetgeving",
+    "tekst": "Wat de wet van je vraagt en hoe je je verantwoordt.",
+    "items": [
+     "Contact met autoriteiten",
+     "Wettelijke, statutaire, regelgevende en contractuele vereisten"
+    ]
+   },
+   {
+    "titel": "Fysieke beveiliging",
+    "tekst": "Gebouwen, ruimtes en apparatuur.",
+    "items": [
+     "Bescherming tegen fysieke en omgevingsbedreigingen",
+     "Beveiligen van kantoren, kamers en faciliteiten",
+     "Beveiliging van bekabeling",
+     "Beveiliging van medische apparatuur en medische informatiesystemen",
+     "Clear desk en clear screen",
+     "Eindgebruikersapparatuur",
+     "Fysieke beveiligingsmonitoring",
+     "Fysieke beveiligingszones",
+     "Fysieke toegangscontroles",
+     "Onderhoud van apparatuur",
+     "Ondersteunende voorzieningen",
+     "Opslagmedia",
+     "Plaatsing en beveiliging van apparatuur",
+     "Veilige verwijdering of hergebruik van apparatuur",
+     "Werken in beveiligde ruimtes"
+    ]
+   },
+   {
+    "titel": "Werkwijzen en procedures",
+    "tekst": "Hoe je het dagelijkse werk vastlegt.",
+    "items": [
+     "Communicatie",
+     "Gedocumenteerde bedieningsprocedures",
+     "Gedocumenteerde informatie",
+     "Informatiebeveiliging in projectmanagement",
+     "Installatie van software op operationele systemen",
+     "Leiderschap en betrokkenheid",
+     "Operationele planning en beheersing",
+     "Scheiding van ontwikkel-, test- en productieomgevingen"
+    ]
+   },
+   {
+    "titel": "Interne audit en verbetering",
+    "tekst": "Zelf controleren, en blijven verbeteren.",
+    "items": [
+     "Afwijkingen en corrigerende maatregelen",
+     "Auditeren stap voor stap",
+     "Bescherming van informatiesystemen tijdens audit en testen",
+     "Continue verbetering",
+     "Directiebeoordeling",
+     "Gedragscode voor interne auditors",
+     "Interne audit",
+     "Monitoren, meten, analyseren en evalueren",
+     "Monitoring, beoordeling en wijzigingsbeheer van leveranciersdiensten",
+     "Onafhankelijke beoordeling van informatiebeveiliging",
+     "Vaardigheden en kennisvereisten voor ISMS-auditors in de zorg"
+    ]
+   },
+   {
+    "titel": "Incidenten en continuïteit",
+    "tekst": "Als er iets misgaat: melden, oplossen en doordraaien.",
+    "items": [
+     "Beoordeling en besluit over informatiebeveiligingsgebeurtenissen",
+     "Continuïteit van zorgkritische systemen",
+     "ICT-gereedheid voor bedrijfscontinuïteit",
+     "Informatiebeveiliging tijdens verstoring",
+     "Leren van informatiebeveiligingsincidenten",
+     "Melding van datalekken en zorgspecifieke incidenten",
+     "Noodtoegang tot het patiëntdossier",
+     "Planning en voorbereiding van informatiebeveiligingsincidenten",
+     "Preventie van datalekken",
+     "Rapportage van informatiebeveiligingsgebeurtenissen",
+     "Reactie op informatiebeveiligingsincidenten",
+     "Redundantie van informatieverwerkingsfaciliteiten",
+     "Verzameling van bewijs"
+    ]
+   },
+   {
+    "titel": "Leveranciers en klanten",
+    "tekst": "Afspraken met de partijen om je heen.",
+    "items": [
+     "Aanpak informatiebeveiliging binnen leveranciersovereenkomsten",
+     "Beheer van informatiebeveiliging in de ICT-toeleveringsketen",
+     "Informatiebeveiliging bij het gebruik van clouddiensten",
+     "Informatiebeveiliging in leveranciersrelaties",
+     "Uitbestede ontwikkeling",
+     "Vertrouwelijkheids- of geheimhoudingsovereenkomsten"
+    ]
+   },
+   {
+    "titel": "Mensen en bewustzijn",
+    "tekst": "Rollen, kennis en training van je team.",
+    "items": [
+     "Arbeidsvoorwaarden",
+     "Beheersverantwoordelijkheden",
+     "Beroepsgeheim en geheimhouding",
+     "Beveiliging van bedrijfsmiddelen buiten de locatie",
+     "Bewustwording, opleiding en training informatiebeveiliging",
+     "Bewustzijn",
+     "Competentie",
+     "Contact met speciale belangengroepen",
+     "Disciplinair proces",
+     "Functiescheiding",
+     "Middelen",
+     "Rollen en verantwoordelijkheden informatiebeveiliging",
+     "Rollen, verantwoordelijkheden en bevoegdheden",
+     "Screening",
+     "Verantwoordelijkheden na beeindiging of verandering van dienstverband",
+     "Werken op afstand"
+    ]
+   },
+   {
+    "titel": "Toegang en techniek",
+    "tekst": "Accounts, systemen, data en beveiliging.",
+    "items": [
+     "Aanvaardbaar gebruik van informatie en assets",
+     "Authenticatie-informatie",
+     "Bedreigingsinformatie",
+     "Beheer van technische kwetsbaarheden",
+     "Beperking van toegang tot informatie",
+     "Bescherming tegen malware",
+     "Beveiligde authenticatie",
+     "Beveiliging van netwerkdiensten",
+     "Beveiligingstesten in ontwikkeling en acceptatie",
+     "Beveiligingsvereisten voor applicaties",
+     "Bewaking van activiteiten",
+     "Capaciteitsbeheer",
+     "Classificatie van informatie",
+     "Configuratiebeheer",
+     "Controle en beoordeling van logging",
+     "Gebruik van cryptografie",
+     "Gebruik van geprivilegieerde hulpprogramma's",
+     "Gegevensbescherming",
+     "Gegevensmaskering",
+     "Identiteitsbeheer",
+     "Informatie back-up",
+     "Informatie verwijderen",
+     "Informatieoverdracht",
+     "Intellectuele eigendomsrechten",
+     "Inventarisatie van informatie en andere assets",
+     "Inzage van de patiënt in logging en dossier",
+     "Kloksynchronisatie",
+     "Labelen van informatie",
+     "Loggen",
+     "Logging van toegang tot patiëntgegevens",
+     "Netwerkbeveiliging",
+     "Privacy en bescherming van persoonsgegevens",
+     "Pseudonimisering en anonimisering van patiëntgegevens",
+     "Secundair gebruik van patiëntgegevens",
+     "Segregatie in netwerken",
+     "Speciale toegangsrechten",
+     "Teruggave van assets",
+     "Testinformatie",
+     "Toegang tot broncode",
+     "Toegang tot patiëntgegevens op basis van behandelrelatie",
+     "Toegangsbeveiliging",
+     "Toegangsrechten",
+     "Veilig programmeren",
+     "Veilige elektronische uitwisseling van patiëntgegevens",
+     "Veilige ontwikkelingslevenscyclus",
+     "Veilige systeemarchitectuur en engineering",
+     "Webfiltering"
+    ]
+   },
+   {
+    "titel": "Risico's en planning",
+    "tekst": "Context, doelen en wat er mis kan gaan.",
+    "items": [
+     "Behoeften en verwachtingen van belanghebbenden",
+     "Context van de organisatie",
+     "Informatiebeveiligingsdoelstellingen en planning",
+     "Informatiebeveiligingsrisico's behandelen",
+     "Managementsysteem voor informatiebeveiliging",
+     "Risico's en kansen",
+     "Risicobeoordeling van informatiebeveiliging",
+     "Toepassingsgebied van het ISMS",
+     "Wijzigingsbeheer"
+    ]
+   }
   ]
  },
  "nis2": {
@@ -475,6 +997,158 @@
    "Gedragscode voor interne auditors",
    "Vaardigheden en kennisvereisten voor NIS2-auditors",
    "Interne audit"
+  ],
+  "groepen": [
+   {
+    "titel": "Handboek en beleid",
+    "tekst": "De basis van je systeem.",
+    "items": [
+     "NIS2 Handboek",
+     "Beleid voor informatiebeveiliging",
+     "Beleid voor leveranciersrelaties",
+     "Beoordeling en actualisatie van het beleid",
+     "Cryptografiebeleid",
+     "Toegangsbeleid",
+     "Risicobeleid"
+    ]
+   },
+   {
+    "titel": "Toezicht en wetgeving",
+    "tekst": "Wat de wet van je vraagt en hoe je je verantwoordt.",
+    "items": [
+     "Aansprakelijkheid en verantwoording",
+     "Actueel houden van registratiegegevens",
+     "All-hazards-benadering en evenredigheid",
+     "Bepaling van het entiteitstype",
+     "De tien categorieen maatregelen",
+     "Goedkeuring en toezicht door het bestuursorgaan",
+     "Grensoverschrijdende gevolgen",
+     "Handhavingsmaatregelen en boetes",
+     "Kennis en training van bestuurders",
+     "Meldketen richting CSIRT en toezichthouder",
+     "Naleving van wettelijke en contractuele eisen",
+     "Omvangcriterium en uitzonderingen",
+     "Procedure registratie bij het NCSC",
+     "Rapportage aan het bestuursorgaan",
+     "Sectoren en diensten (bijlage I en II)",
+     "Toezicht op belangrijke entiteiten",
+     "Toezicht op essentiele entiteiten",
+     "Tussentijds verslag, voortgangsverslag en eindverslag",
+     "Voorbereiding op een toezichtsonderzoek"
+    ]
+   },
+   {
+    "titel": "Werkwijzen en procedures",
+    "tekst": "Hoe je het dagelijkse werk vastlegt.",
+    "items": [
+     "Aanvaardbaar gebruik en teruggave",
+     "Beveiligde spraak-, video- en tekstcommunicatie",
+     "Crisiscommunicatie",
+     "Noodcommunicatievoorzieningen"
+    ]
+   },
+   {
+    "titel": "Interne audit en verbetering",
+    "tekst": "Zelf controleren, en blijven verbeteren.",
+    "items": [
+     "Auditeren stap voor stap",
+     "Corrigerende maatregelen bij tekortkomingen",
+     "Corrigerende maatregelen en verbetering",
+     "Detectie en monitoring",
+     "Directiebeoordeling",
+     "Gedragscode voor interne auditors",
+     "Interne audit",
+     "Meten en monitoren van doeltreffendheid",
+     "Monitoring en herbeoordeling van leveranciers",
+     "Vaardigheden en kennisvereisten voor NIS2-auditors"
+    ]
+   },
+   {
+    "titel": "Incidenten en continuïteit",
+    "tekst": "Als er iets misgaat: melden, oplossen en doordraaien.",
+    "items": [
+     "Back-up en herstel",
+     "Beoordeling en classificatie van gebeurtenissen",
+     "Continuiteitsplanning voor kritieke diensten",
+     "Crisisbeheer en besluitvorming",
+     "Gecoordineerde kwetsbaarhedenmelding",
+     "Incidentbeheerproces en verantwoordelijkheden",
+     "Incidentmelding binnen 72 uur",
+     "Informeren van afnemers en het publiek",
+     "Lering uit incidenten",
+     "Meldcultuur en veilig melden",
+     "Reactie op incidenten",
+     "Redundantie van informatieverwerkende faciliteiten",
+     "Significante incidenten en meldcriteria",
+     "Testen van continuiteit en herstel",
+     "Uitwijkvoorzieningen en hersteltijden",
+     "Verzamelen en bewaren van bewijsmateriaal",
+     "Vroegtijdige waarschuwing binnen 24 uur"
+    ]
+   },
+   {
+    "titel": "Leveranciers en klanten",
+    "tekst": "Afspraken met de partijen om je heen.",
+    "items": [
+     "Beeindiging van dienstverlening en exit",
+     "Beheersing in de ICT-toeleveringsketen",
+     "Beveiliging bij clouddiensten",
+     "Beveiliging in de toeleveringsketen",
+     "Beveiligingseisen bij verwerving",
+     "Beveiligingseisen in overeenkomsten"
+    ]
+   },
+   {
+    "titel": "Mensen en bewustzijn",
+    "tekst": "Rollen, kennis en training van je team.",
+    "items": [
+     "Arbeidsvoorwaarden en geheimhouding",
+     "Beeindiging en functiewijziging",
+     "Beoordeling van effectiviteit van training",
+     "Bewustwordingsprogramma",
+     "Disciplinaire procedure",
+     "Inventarisatie van bedrijfsmiddelen",
+     "Opleiding per rol",
+     "Rollen en verantwoordelijkheden",
+     "Screening voor indiensttreding"
+    ]
+   },
+   {
+    "titel": "Toegang en techniek",
+    "tekst": "Accounts, systemen, data en beveiliging.",
+    "items": [
+     "Authenticatie-informatie",
+     "Basisregels voor cyberhygiene",
+     "Beheer van geprivilegieerde toegangsrechten",
+     "Beheer van technische kwetsbaarheden",
+     "Beoordeling van cryptografische sterkte",
+     "Beveiligde ontwikkel- en testomgevingen",
+     "Beveiliging van eindpunten",
+     "Beveiligingstests en acceptatie",
+     "Classificatie van informatie",
+     "Identiteits- en accountbeheer",
+     "Multifactorauthenticatie",
+     "Netwerkbeveiliging en segmentatie",
+     "Patchbeheer en wijzigingsbeheer",
+     "Phishingweerbaarheid en oefeningen",
+     "Sleutelbeheer",
+     "Testgegevens",
+     "Veilige ontwikkeling",
+     "Versleuteling van gegevens in rust",
+     "Versleuteling van gegevens in transport"
+    ]
+   },
+   {
+    "titel": "Risico's en planning",
+    "tekst": "Context, doelen en wat er mis kan gaan.",
+    "items": [
+     "Doelstellingen en meetbare doelen",
+     "Gecoordineerde risicobeoordelingen op sectorniveau",
+     "Risicobehandeling en restrisico",
+     "Risicobeoordelingsmethodiek",
+     "Vaststelling en herbeoordeling van het toepassingsgebied"
+    ]
+   }
   ]
  },
  "42001": {
@@ -526,6 +1200,102 @@
    "Gedragscode voor interne auditors",
    "Vaardigheden en kennisvereisten voor AI-auditors",
    "Interne-auditprocedure AI-managementsysteem"
+  ],
+  "groepen": [
+   {
+    "titel": "Handboek en beleid",
+    "tekst": "De basis van je systeem.",
+    "items": [
+     "Handboek AI-managementsysteem",
+     "AI-beleid",
+     "Beleid middelen voor AI-systemen",
+     "Databeleid voor AI-systemen",
+     "Gebruiksbeleid AI-systemen",
+     "Leveranciersbeleid AI",
+     "Transparantie- en informatiebeleid AI",
+     "Verklaring van betrokkenheid van de directie bij AI",
+     "Risicobeleid"
+    ]
+   },
+   {
+    "titel": "Toezicht en wetgeving",
+    "tekst": "Wat de wet van je vraagt en hoe je je verantwoordt.",
+    "items": [
+     "Procedure externe rapportage over AI"
+    ]
+   },
+   {
+    "titel": "AI-systemen",
+    "tekst": "Ontwerp, ingebruikname en beheer van je AI.",
+    "items": [
+     "Doelstellingen voor verantwoorde AI-ontwikkeling",
+     "Procedure impactbeoordeling van AI-systemen",
+     "Procedure ingebruikname van AI-systemen",
+     "Procedure register van AI-systemen",
+     "Procedure verantwoord ontwerp en ontwikkeling van AI-systemen",
+     "Procedure verificatie en validatie van AI-systemen",
+     "Procedure werking, monitoring en logging van AI-systemen",
+     "Technische documentatie van AI-systemen"
+    ]
+   },
+   {
+    "titel": "Werkwijzen en procedures",
+    "tekst": "Hoe je het dagelijkse werk vastlegt.",
+    "items": [
+     "Communicatieplan AI",
+     "Operationele planning en beheersing van AI",
+     "Procedure beheer van gedocumenteerde informatie"
+    ]
+   },
+   {
+    "titel": "Interne audit en verbetering",
+    "tekst": "Zelf controleren, en blijven verbeteren.",
+    "items": [
+     "Auditeren stap voor stap",
+     "Gedragscode voor interne auditors",
+     "Interne-auditprocedure AI-managementsysteem",
+     "Monitoring en meting van het AI-managementsysteem",
+     "Procedure afwijkingen en corrigerende maatregelen",
+     "Procedure continue verbetering",
+     "Procedure directiebeoordeling AI-managementsysteem",
+     "Vaardigheden en kennisvereisten voor AI-auditors"
+    ]
+   },
+   {
+    "titel": "Incidenten en continuïteit",
+    "tekst": "Als er iets misgaat: melden, oplossen en doordraaien.",
+    "items": [
+     "Meldregeling zorgen over AI",
+     "Procedure AI-incidentbeheer"
+    ]
+   },
+   {
+    "titel": "Leveranciers en klanten",
+    "tekst": "Afspraken met de partijen om je heen.",
+    "items": [
+     "Afspraken met klanten over AI"
+    ]
+   },
+   {
+    "titel": "Mensen en bewustzijn",
+    "tekst": "Rollen, kennis en training van je team.",
+    "items": [
+     "Competentie en AI-geletterdheid",
+     "Rollen en verantwoordelijkheden voor AI"
+    ]
+   },
+   {
+    "titel": "Risico's en planning",
+    "tekst": "Context, doelen en wat er mis kan gaan.",
+    "items": [
+     "AI-doelstellingen en plan van aanpak",
+     "Analyse van belanghebbenden bij AI",
+     "Contextanalyse AI-managementsysteem",
+     "Procedure AI-risicobeoordeling en risicobehandeling",
+     "Procedure wijzigingen in het AI-managementsysteem",
+     "Toepassingsgebied AI-managementsysteem"
+    ]
+   }
   ]
  }
 }
