@@ -1,5 +1,5 @@
 ---
-const steps = [
+const standaardStappen = [
   {
     number: '01',
     title: 'Kies je norm',
@@ -98,19 +98,39 @@ const steps = [
     tagBorder: '#fde68a',
   },
 ];
+
+// Zonder props het stappenplan van de homepage. Een normpagina geeft haar eigen
+// stappen, kop en onderregel mee; kleuren en iconen volgen de standaard per positie.
+interface Props {
+  stappen?: { title: string; href: string; description: string; tags: { label: string; href: string }[]; fase?: string }[];
+  kicker?: string;
+  kop1?: string;
+  kop2?: string;
+  intro?: string;
+  strip?: string[];
+}
+const p = Astro.props;
+const steps = p.stappen
+  ? p.stappen.map((st, i) => ({ ...standaardStappen[i % standaardStappen.length], ...st }))
+  : standaardStappen;
+const kicker = p.kicker ?? 'Hoe het werkt';
+const kop1 = p.kop1 ?? 'Jouw organisatie,';
+const kop2 = p.kop2 ?? 'ons stappenplan';
+const intro = p.intro ?? 'Control One structureert het volledige ISO-traject, zodat je altijd weet waar je staat en wat de volgende stap is.';
+const strip = p.strip ?? ['Gemiddeld 3 tot 5 maanden tot auditklaar', 'Geen consultant nodig'];
 ---
 
-<section id="hoe-het-werkt" class="py-24" style="background: linear-gradient(135deg, #2d5fa8 0%, #2554a0 60%, #2d5fa8 100%);">
+<section id="hoe-het-werkt" class="py-24 overflow-x-clip" style="background: linear-gradient(135deg, #2d5fa8 0%, #2554a0 60%, #2d5fa8 100%);">
   <div class="max-w-6xl mx-auto px-6">
 
     <!-- Section header -->
     <div class="max-w-2xl mx-auto text-center mb-14">
-      <p class="text-sm font-semibold uppercase tracking-widest text-accent-400 mb-3">Hoe het werkt</p>
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent-400 mb-3">{kicker}</p>
       <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-        Jouw organisatie,<br />ons stappenplan
+        {kop1}<br />{kop2}
       </h2>
       <p class="mt-4 text-lg text-white/90 leading-relaxed">
-        Control One structureert het volledige ISO-traject, zodat je altijd weet waar je staat en wat de volgende stap is.
+        {intro}
       </p>
     </div>
 
@@ -143,7 +163,7 @@ const steps = [
                     <Fragment set:html={step.icon} />
                   </div>
                   <div>
-                    <p class="text-[11px] font-bold uppercase tracking-widest text-accent-400">Stap {step.number}</p>
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-accent-400">Stap {step.number}{step.fase && <span class="text-white/60 normal-case tracking-normal font-semibold"> &middot; {step.fase}</span>}</p>
                     <h3 class="text-lg font-bold text-white leading-snug group-hover:text-accent-400 transition-colors inline-flex items-center gap-1.5">
                       {step.title}
                       <svg class="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
@@ -174,12 +194,12 @@ const steps = [
     <div class="mt-12 pt-8 border-t border-white/20 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-sm text-white/55">
       <div class="flex items-center gap-2">
         <svg class="w-4 h-4 text-blue-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Gemiddeld 3 tot 5 maanden tot auditklaar
+        {strip[0]}
       </div>
       <div class="hidden sm:block w-1 h-1 rounded-full bg-white/30"></div>
       <div class="flex items-center gap-2">
         <svg class="w-4 h-4 text-blue-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Geen consultant nodig
+        {strip[1]}
       </div>
       <div class="hidden sm:block w-1 h-1 rounded-full bg-white/30"></div>
       <a href="/demo" class="flex items-center gap-1.5 font-semibold text-white hover:text-blue-200 transition-colors">
