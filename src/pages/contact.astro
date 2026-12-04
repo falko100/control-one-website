@@ -211,6 +211,7 @@ const contactOptions = [
                     <option>Vraag over functies</option>
                     <option>Prijzen & abonnementen</option>
                     <option>Technische ondersteuning</option>
+                    <option>Beta AI-koppeling (MCP)</option>
                     <option>Partnership</option>
                     <option>Anders</option>
                   </select>
@@ -303,3 +304,13 @@ const contactOptions = [
   </main>
   <Footer />
 </Layout>
+
+<script is:inline>
+  // ?onderwerp=mcp (vanaf /mcp) kiest meteen het juiste onderwerp.
+  (function () {
+    var o = new URLSearchParams(window.location.search).get('onderwerp');
+    var keuze = { mcp: 'Beta AI-koppeling (MCP)' }[o];
+    var veld = document.getElementById('subject');
+    if (keuze && veld) veld.value = keuze;
+  })();
+</script>

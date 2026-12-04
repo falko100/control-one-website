@@ -99,6 +99,7 @@ const veilig = [
 ];
 
 const faq = [
+  ['Is de Control One MCP voor iedereen beschikbaar?', 'De Control One MCP is op dit moment in beta. We zetten de koppeling op aanvraag aan voor je organisatie. Vraag het aan via het contactformulier, dan nemen we contact met je op.'],
   ['Wat is MCP?', 'MCP staat voor Model Context Protocol. Het is een open standaard waarmee AI-assistenten veilig met andere software samenwerken. Met de Control One MCP kan je assistent je ISO-systeem raadplegen en er wijzigingen in doen.'],
   ['Welke AI-assistenten kan ik koppelen?', 'Claude, ChatGPT, Gemini en Copilot, en elke andere assistent die MCP ondersteunt. Iedereen in je team kan zijn eigen assistent gebruiken, en iedereen werkt in hetzelfde ISO-systeem.'],
   ['Wat mag de assistent in Control One?', 'Lezen en schrijven, binnen de rechten van degene die de koppeling maakt. De assistent kan bijvoorbeeld documenten bijwerken, risico\'s vastleggen en taken aanmaken. Wat jij niet mag, kan de assistent ook niet.'],
@@ -125,7 +126,7 @@ const breadcrumbSchema = {
 
 <Layout
   title="Control One MCP: koppel je AI-assistent aan je ISO-systeem | Control One"
-  description="Koppel Claude, ChatGPT, Gemini of Copilot via MCP aan Control One. Je AI-assistent leest en werkt in je eigen ISO-systeem: documenten, risico's, taken en audits, binnen jouw rechten."
+  description="Nu in beta: koppel Claude, ChatGPT, Gemini of Copilot via MCP aan Control One. Je AI-assistent leest en werkt in je eigen ISO-systeem: documenten, risico's, taken en audits, binnen jouw rechten."
   jsonLd={[breadcrumbSchema, faqSchema]}
 >
   <Header />
@@ -341,9 +342,10 @@ const breadcrumbSchema = {
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div data-reveal="0">
             <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-4">Aan de slag</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-primary-950 leading-[1.1]">In drie stappen <span class="text-transparent bg-clip-text" style={verloop}>gekoppeld.</span></h2>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-primary-950 leading-[1.1]">In vier stappen <span class="text-transparent bg-clip-text" style={verloop}>gekoppeld.</span></h2>
             <ol class="mt-8 space-y-5">
               {[
+                ['Vraag de beta aan', 'De Control One MCP is in beta. Vraag hem aan, dan zetten wij de koppeling aan voor je organisatie.'],
                 ['Voeg Control One toe aan je assistent', 'Open de instellingen voor koppelingen (connectors) in Claude, ChatGPT, Gemini of Copilot en voeg Control One toe.'],
                 ['Log in en geef toestemming', 'Je logt in met je eigen Control One-account en bevestigt welke toegang de assistent krijgt.'],
                 ['Stel je eerste vraag', 'Bijvoorbeeld: "Wat staat er deze week open voor ISO?" Het antwoord komt uit jouw Control One.'],
@@ -357,7 +359,8 @@ const breadcrumbSchema = {
                 </li>
               ))}
             </ol>
-            <p class="mt-8 text-sm text-primary-900/55">Hulp nodig bij het koppelen? Vraag het de ISO-expert in de chat in de portal.</p>
+            <a href="/contact?onderwerp=mcp" class="mt-8 inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white rounded-xl shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-px" style="background: linear-gradient(135deg, #2d5fa8, #2554a0);">Beta aanvragen <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+            <p class="mt-5 text-sm text-primary-900/55">Hulp nodig bij het koppelen? Vraag het de ISO-expert in de chat in de portal.</p>
           </div>
 
           <!-- toestemmingsscherm -->
