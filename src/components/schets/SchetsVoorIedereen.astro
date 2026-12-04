@@ -1,0 +1,181 @@
+---
+// Schetsversie van WhyControlOne ("ISO voor iedereen, van starten tot doorgroeien").
+// Doet nu wat de kop belooft: per situatie wat Control One doet. Zelfde bento-stijl.
+// Verouderde claims (28 stappen, 4 fasen, 120+ sjablonen, 100% gedekt, geen creditcard)
+// zijn eruit. Het live component is niet aangepast.
+const verloop = 'background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);';
+const vink = 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z';
+const keten = [
+  { label: "Risico's", kleur: 'from-rose-400 to-rose-600', href: '/risicoanalyse', rel: 'afgedekt met', icoon: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z' },
+  { label: 'Maatregelen', kleur: 'from-emerald-400 to-emerald-600', href: '/maatregelen', rel: 'vastgelegd in', icoon: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z' },
+  { label: 'Documenten', kleur: 'from-sky-400 to-sky-600', href: '/documenten', rel: 'getoetst in', icoon: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z' },
+  { label: 'Audits', kleur: 'from-violet-400 to-violet-600', href: '/audits', rel: 'leiden tot', icoon: 'M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 013.375 3.375M9 15l2.25 2.25L15 12' },
+  { label: 'Verbeteracties', kleur: 'from-amber-400 to-orange-500', href: '/maatregelen', rel: 'besproken in', icoon: 'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99' },
+  { label: 'Directiebeoordeling', kleur: 'from-accent-400 to-primary-500', href: '/directiebeoordeling', rel: '', icoon: 'M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6.75' },
+];
+const normen = [
+  { label: 'ISO 27001', sub: 'Informatiebeveiliging', href: '/iso-27001', kleur: 'bg-blue-50 border-blue-200 text-blue-700 hover:border-blue-400' },
+  { label: 'ISO 9001', sub: 'Kwaliteit', href: '/iso-9001', kleur: 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:border-indigo-400' },
+  { label: 'ISO 14001', sub: 'Milieu', href: '/iso-14001', kleur: 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:border-emerald-400' },
+  { label: 'ISO 45001', sub: 'Arbo en veiligheid', href: '/iso-45001', kleur: 'bg-amber-50 border-amber-200 text-amber-700 hover:border-amber-400' },
+  { label: 'NEN 7510', sub: 'Zorg', href: '/nen-7510', kleur: 'bg-rose-50 border-rose-200 text-rose-700 hover:border-rose-400' },
+  { label: 'NIS2', sub: 'Cyberbeveiligingswet', href: '/nis2', kleur: 'bg-violet-50 border-violet-200 text-violet-700 hover:border-violet-400' },
+  { label: 'ISO 42001', sub: 'AI-management', href: '/iso-42001', kleur: 'bg-sky-50 border-sky-200 text-sky-700 hover:border-sky-400' },
+];
+---
+
+<section class="relative py-20 sm:py-28 bg-white overflow-hidden">
+  <div class="relative max-w-7xl mx-auto px-6">
+    <slot />
+
+    <!-- kop: links groot, rechts de intro -->
+    <div class="grid lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-16 items-end mb-12 lg:mb-14" data-reveal="0">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-4">Voor wie</p>
+        <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.02em] text-primary-950 leading-[1.05]">ISO voor iedereen, <span class="text-transparent bg-clip-text" style={verloop}>van starten tot doorgroeien.</span></h2>
+      </div>
+      <div class="lg:pb-1.5">
+        <p class="text-lg text-primary-900/65 leading-relaxed">Of je nu je eerste certificaat haalt, al gecertificeerd bent of een tweede norm toevoegt: Control One groeit met je mee.</p>
+      </div>
+    </div>
+
+    <!-- drie situaties -->
+    <div class="swipe-rij flex lg:grid lg:grid-cols-3 gap-4 lg:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-6 px-6 lg:mx-0 lg:px-0 pb-2 lg:pb-0">
+      {[
+        { nr: '01', label: 'Je begint met ISO', kleur: 'text-primary-600', vlak: 'from-primary-50 via-sky-50 to-white', titel: 'Je eerste certificaat, zonder bij nul te beginnen', tekst: 'Een coach die per stap zegt wat je doet, templates die al vooringevuld zijn en een expert in de chat.', link: 'Zo werkt de coach', href: '/coach', beeld: 'start' },
+        { nr: '02', label: 'Je bent al gecertificeerd', kleur: 'text-violet-600', vlak: 'from-violet-50 via-fuchsia-50/40 to-white', titel: 'Je certificaat bijhouden zonder Excel', tekst: 'Interne audits, de directiebeoordeling en terugkerende taken staan op schema, met een eigenaar en een datum.', link: 'Bekijk de functies', href: '/features', beeld: 'over' },
+        { nr: '03', label: 'Je groeit door', kleur: 'text-emerald-600', vlak: 'from-emerald-50 via-teal-50/40 to-white', titel: 'Een tweede norm, zonder dubbel werk', tekst: 'Documenten en risico\'s gebruik je opnieuw. Zo voeg je een norm toe in hetzelfde platform.', link: 'Bekijk alle normen', href: '/frameworks', beeld: 'groei' },
+      ].map((k, i) => (
+        <a href={k.href} class="kaart group shrink-0 w-[84%] sm:w-[46%] lg:w-auto snap-center flex flex-col rounded-[28px] bg-white p-2" data-reveal={i * 100}>
+          <!-- beeld -->
+          <div class:list={['relative h-[220px] rounded-[22px] bg-gradient-to-b overflow-hidden flex items-center justify-center px-6', k.vlak]} aria-hidden="true">
+            <div class="absolute inset-0 opacity-[0.5]" style="background-image: radial-gradient(circle, rgba(14,36,112,0.08) 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+            {k.beeld === 'start' && (
+              <div class="relative w-full max-w-[260px] rounded-2xl bg-white shadow-[0_16px_40px_-12px_rgba(14,36,112,0.3)] ring-1 ring-black/5 p-4 transition-transform duration-500 group-hover:-translate-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold text-primary-950">ISO 27001</span>
+                  <span class="text-primary-900/50">Stap 7 van 33</span>
+                </div>
+                <div class="mt-2 h-1 rounded-full bg-primary-50 overflow-hidden"><div class="h-full w-[21%] rounded-full bg-primary-500"></div></div>
+                <div class="mt-3 rounded-xl bg-primary-50/70 ring-1 ring-primary-100 p-3">
+                  <p class="text-[9px] font-bold uppercase tracking-widest text-primary-500">Nu bezig</p>
+                  <p class="mt-0.5 text-xs font-semibold text-primary-950">Scope bepalen</p>
+                  <div class="mt-2 flex gap-1.5">
+                    <span class="rounded-md bg-white ring-1 ring-primary-100 px-1.5 py-0.5 text-[9px] font-semibold text-primary-700">Uitleg</span>
+                    <span class="rounded-md bg-white ring-1 ring-primary-100 px-1.5 py-0.5 text-[9px] font-semibold text-primary-700">Template</span>
+                    <span class="rounded-md bg-primary-600 px-1.5 py-0.5 text-[9px] font-semibold text-white">Afronden</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {k.beeld === 'over' && (
+              <div class="relative w-full max-w-[260px] rounded-2xl bg-white shadow-[0_16px_40px_-12px_rgba(76,29,149,0.28)] ring-1 ring-black/5 p-4 transition-transform duration-500 group-hover:-translate-y-1">
+                <p class="text-[11px] font-semibold text-primary-950">Komende maanden</p>
+                <ul class="mt-2.5 space-y-2">
+                  {[['Directiebeoordeling', '11 mrt', 'bg-violet-500'], ['Interne audit', '15 apr', 'bg-primary-500'], ['Leveranciers beoordelen', '3 mei', 'bg-amber-400']].map(([t, d, c]) => (
+                    <li class="flex items-center gap-2.5 text-[11px]">
+                      <span class:list={['w-1.5 h-6 rounded-full shrink-0', c]}></span>
+                      <span class="flex-1 min-w-0 truncate font-medium text-primary-950">{t}</span>
+                      <span class="text-primary-900/50 tabular-nums">{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {k.beeld === 'groei' && (
+              <div class="relative w-full max-w-[260px] space-y-2 transition-transform duration-500 group-hover:-translate-y-1">
+                <div class="flex items-center gap-3 rounded-2xl bg-white shadow-[0_16px_40px_-12px_rgba(6,95,70,0.25)] ring-1 ring-black/5 px-4 py-3">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d={vink}/></svg></span>
+                  <span class="flex-1 min-w-0"><span class="block text-xs font-semibold text-primary-950">ISO 27001</span><span class="block text-[10px] text-primary-900/50">Gecertificeerd</span></span>
+                </div>
+                <div class="flex items-center gap-3 rounded-2xl bg-white/80 ring-1 ring-dashed ring-emerald-300 px-4 py-3 ml-6">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-sm font-bold">+</span>
+                  <span class="flex-1 min-w-0"><span class="block text-xs font-semibold text-primary-950">ISO 9001</span><span class="block text-[10px] text-emerald-700">Documenten en risico's hergebruikt</span></span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <!-- tekst -->
+          <div class="flex-1 flex flex-col px-5 pt-6 pb-5">
+            <p class:list={['text-[11px] font-bold uppercase tracking-[0.16em]', k.kleur]}><span class="text-primary-900/30 mr-1.5">{k.nr}</span>{k.label}</p>
+            <h3 class="mt-2.5 text-xl font-bold tracking-tight text-primary-950 leading-snug">{k.titel}</h3>
+            <p class="mt-2 text-[15px] text-primary-900/60 leading-relaxed flex-1">{k.tekst}</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-950">
+              {k.link}
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- alles hangt aan elkaar -->
+    <div class="mt-5 relative overflow-hidden rounded-[28px] px-7 py-9 sm:px-10 sm:py-10 text-white" style="background: linear-gradient(135deg, #0e2470 0%, #163a8f 55%, #196bd7 100%);" data-reveal="0">
+      <div class="absolute -right-20 -top-24 w-80 h-80 rounded-full bg-accent-400/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 mb-9">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-accent-400">Voor iedereen</p>
+          <h3 class="mt-2 text-2xl font-bold tracking-tight leading-snug">Alles hangt aan elkaar</h3>
+        </div>
+        <p class="text-[15px] text-white/70 leading-relaxed lg:max-w-md lg:text-right">Eén keer vastleggen, overal gekoppeld. Zo ziet de auditor in één keer het hele verhaal.</p>
+      </div>
+
+      <!-- keten: desktop horizontaal -->
+      <ol class="keten relative hidden lg:grid grid-cols-6">
+        <span class="absolute left-[8.33%] right-[8.33%] top-[22px] h-px bg-white/25" aria-hidden="true"></span>
+        <span class="keten-puls absolute top-[19px] w-1.5 h-1.5 rounded-full bg-accent-400 shadow-[0_0_12px_#6fd0f0]" aria-hidden="true"></span>
+        {keten.map((k, i) => (
+          <li class="relative flex flex-col items-center text-center">
+            {k.rel && <span class="absolute top-[3px] left-1/2 w-full text-center text-[10px] font-medium text-white/55 pl-11 pr-1 whitespace-nowrap" aria-hidden="true">{k.rel}</span>}
+            <a href={k.href} class="group flex flex-col items-center">
+              <span class:list={['keten-node relative z-10 w-11 h-11 rounded-xl bg-gradient-to-br text-white flex items-center justify-center ring-4 ring-[#163a8f] shadow-lg group-hover:scale-110 transition-transform', k.kleur]} style={`--i:${i}`}>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={k.icoon}/></svg>
+              </span>
+              <span class="mt-3 text-sm font-semibold text-white group-hover:text-accent-400 transition-colors">{k.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <!-- keten: mobiel en tablet verticaal -->
+      <ol class="lg:hidden relative space-y-1">
+        <span class="absolute left-[21px] top-4 bottom-4 w-px bg-white/25" aria-hidden="true"></span>
+        {keten.map((k) => (
+          <li>
+            <a href={k.href} class="relative flex items-center gap-4 py-1.5">
+              <span class:list={['relative z-10 w-11 h-11 rounded-xl bg-gradient-to-br text-white flex items-center justify-center shrink-0 ring-4 ring-[#163a8f]', k.kleur]}>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={k.icoon}/></svg>
+              </span>
+              <span>
+                <span class="block text-sm font-semibold">{k.label}</span>
+                {k.rel && <span class="block text-xs text-white/55">{k.rel} &darr;</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .keten-node { animation: keten-aan 6s ease-in-out infinite; animation-delay: calc(var(--i) * 1.2s - 0.3s); }
+  @keyframes keten-aan { 0%, 14%, 100% { box-shadow: 0 10px 15px -3px rgba(0,0,0,.25); transform: scale(1); } 5% { box-shadow: 0 0 0 6px rgba(111,208,240,.35), 0 0 24px rgba(111,208,240,.7); transform: scale(1.08); } }
+  .keten-puls { left: 8.33%; animation: keten 6s linear infinite; }
+  @keyframes keten { 0% { left: 8.33%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 91.2%; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .keten-puls { display: none; } .keten-node { animation: none; } }
+  .kaart {
+    box-shadow: 0 1px 2px rgba(14,36,112,0.04), 0 0 0 1px rgba(14,36,112,0.06), 0 18px 40px -20px rgba(14,36,112,0.18);
+    transition: box-shadow .35s ease, transform .35s ease;
+  }
+  .kaart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 1px 2px rgba(14,36,112,0.05), 0 0 0 1px rgba(25,107,215,0.18), 0 28px 60px -24px rgba(14,36,112,0.28);
+  }
+  .swipe-rij { scrollbar-width: none; }
+  .swipe-rij::-webkit-scrollbar { display: none; }
+</style>

@@ -138,8 +138,8 @@ import { maat } from '../lib/schermafbeelding';
 
   .bento{display:grid;gap:1rem;margin-top:3rem;grid-template-columns:repeat(12,1fr);
     grid-template-areas:"a a a a a a a b b b b b" "a a a a a a a c c c c c" "d d d d e e e e f f f f";}
-  @media(max-width:880px){.bento{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}.prop-sec h2{font-size:1.85rem}}
-  .tile{border:1px solid var(--line);border-radius:1.15rem;padding:1.4rem;background:#fff;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .18s,border-color .18s}
+  @media(max-width:880px){.bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e" "f"}.prop-sec h2{font-size:1.85rem}}
+  .tile{min-width:0;border:1px solid var(--line);border-radius:1.15rem;padding:1.4rem;background:#fff;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .18s,border-color .18s}
   a.tile:hover{box-shadow:0 16px 40px rgba(2,9,90,.13);border-color:var(--p300)}
   a.tile.a:hover{box-shadow:0 30px 66px rgba(14,36,112,.36)}
   .th{font-size:1.02rem;font-weight:700;color:var(--p950);margin:0 0 .3rem;line-height:1.25}

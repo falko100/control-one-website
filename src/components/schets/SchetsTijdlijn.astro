@@ -1,0 +1,92 @@
+---
+// Het element "Jouw tijdlijn" van de live homepage (onderdeel van InteractiveShowcase),
+// los overgenomen en ongewijzigd, in een eigen sectie.
+const journey = [
+  { label: 'Vandaag', sub: 'Nulmeting' },
+  { label: 'Maand 1 en 2', sub: 'ISMS opzetten' },
+  { label: 'Maand 3 en 4', sub: 'Documenten & audit' },
+  { label: 'Maand 5 en 6', sub: 'Certificaat' },
+];
+---
+
+<section class="relative pb-20 sm:pb-24 bg-white">
+  <div class="relative max-w-7xl mx-auto px-6">
+    <slot />
+    <!-- JOURNEY / OUTCOME TIMELINE -->
+    <div class="relative p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-primary-50 via-white to-emerald-50/60 border border-primary-100 shadow-sm overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-64 h-64 bg-emerald-300/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-primary-300/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-12 items-center">
+        <div class="max-w-sm">
+          <p class="text-[11px] font-bold tracking-[0.25em] uppercase text-emerald-700 mb-3">Jouw tijdlijn</p>
+          <p class="text-2xl sm:text-3xl font-bold text-primary-950 leading-tight">
+            Van nulmeting tot <span class="text-emerald-700">certificaat</span><br>in 3 tot 5 maanden.
+          </p>
+          <p class="mt-3 text-sm text-primary-700/90 leading-relaxed">
+            Geen jarenlang traject, geen doorlopende consultancykosten. Eén platform, één route, één doel.
+          </p>
+        </div>
+
+        <!-- Horizontal timeline -->
+        <div class="relative">
+          <!-- Line -->
+          <div class="absolute top-4 left-4 right-4 h-0.5 bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-500"></div>
+          <div class="grid grid-cols-4 gap-1 sm:gap-3">
+            {journey.map((j, i) => (
+              <div class="relative flex flex-col items-center text-center">
+                <div class={`relative z-10 w-8 h-8 rounded-full border-2 flex items-center justify-center text-[10px] font-bold tabular-nums ${
+                  i === journey.length - 1
+                    ? 'bg-emerald-500 border-emerald-400 text-white shadow-lg shadow-emerald-500/40'
+                    : i === 0
+                    ? 'bg-primary-950 border-primary-950 text-white'
+                    : 'bg-white border-primary-300 text-primary-700'
+                }`}>
+                  {i === journey.length - 1 ? (
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                  ) : (
+                    i + 1
+                  )}
+                </div>
+                <p class="mt-3 text-xs sm:text-sm font-bold text-primary-950 leading-tight">{j.label}</p>
+                <p class="text-[10px] sm:text-xs text-primary-600 mt-0.5 leading-tight">{j.sub}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Outcome stats -->
+      <div class="relative mt-8 pt-8 border-t border-primary-100 grid sm:grid-cols-3 gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-primary-950 font-bold text-sm">3 tot 5 maanden</p>
+            <p class="text-xs text-primary-600">Van nulmeting tot certificaat</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-accent-50 border border-accent-200 flex items-center justify-center text-accent-700 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7H7v6m0 0l6 6 8-8-6-6-8 8z"/></svg>
+          </div>
+          <div>
+            <p class="text-primary-950 font-bold text-sm">Geen consultantkosten</p>
+            <p class="text-xs text-primary-600">Zelf de regie, met directe support</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <div>
+            <p class="text-primary-950 font-bold text-sm">Eén platform</p>
+            <p class="text-xs text-primary-600">Alle ISO-modules verbonden</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,178 @@
+---
+// Portal: product tour met tabbladen. Elk tabblad is één voordeel met één echt
+// portalscherm (uitgesneden op de inhoud, zodat het leesbaar blijft).
+// Gebaseerd op SaaS-praktijk: echte UI, één scherm per voordeel, baat als kop,
+// 3 tot 5 voordelen, en een interactieve demo als vervolgstap.
+const verloop = 'background-image: linear-gradient(90deg, #6fd0f0 0%, #9fdcff 60%, #c7ecff 100%);';
+const vink = 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z';
+
+// Uitsnede: alles rechts van de zijbalk (x 490), 1250 breed en 800 hoog.
+const X = 490, CW = 1250, CH = 800;
+// Op mobiel een smallere uitsnede (linkerdeel van de inhoud), zodat de tekst leesbaar blijft.
+const MW = 640, MH = 720;
+const tabs = [
+  {
+    id: 'overzicht', label: 'Overzicht', url: 'dashboard',
+    kop: 'Zie in één oogopslag waar je staat',
+    tekst: 'Eén dashboard voor al je normen. Open het en je weet direct wat goed gaat en wat aandacht vraagt.',
+    punten: ['Voortgang per norm, ook bij meerdere normen tegelijk', 'Je openstaande taken en hun deadlines', 'Proces-KPI\'s en klachten in één beeld'],
+    link: { label: 'Meer over de portal', href: '/features' },
+    src: '/screenshots/portal-dashboard.png', W: 1920, y: 80,
+    icoon: 'M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z',
+  },
+  {
+    id: 'automatisch', label: 'Automatisch', url: 'taken',
+    kop: 'Taken en herinneringen regelen zichzelf',
+    tekst: 'Wat er moet gebeuren, staat klaar met een eigenaar en een datum. De portal herinnert iedereen op tijd.',
+    punten: ['Taken met eigenaar, prioriteit en deadline', 'Herinneringen die je zelf instelt', 'Achterstallig werk springt er direct uit'],
+    link: { label: 'Meer over taken', href: '/features' },
+    src: '/screenshots/portal-taken.png', W: 1920, y: 80,
+    icoon: 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z',
+  },
+  {
+    id: 'risicos', label: "Risico's", url: 'risicoanalyse',
+    kop: "Risico's beheersen zonder Excel",
+    tekst: "Een heldere risicomatrix, je top-risico's op een rij en een trend die laat zien dat je maatregelen werken.",
+    punten: ['Risicomatrix van 5 bij 5, naar je eigen definitie', 'Risico voor en na behandeling', 'Momentopnames om je voortgang te bewijzen'],
+    link: { label: 'Meer over risicoanalyse', href: '/risicoanalyse' },
+    src: '/screenshots/portal-risks.png', W: 1920, y: 80,
+    icoon: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z',
+  },
+  {
+    id: 'verbeteren', label: 'Verbeteren', url: 'niet-conformiteiten',
+    kop: 'Elke afwijking wordt een verbetering',
+    tekst: 'Klachten, incidenten en bevindingen uit audits worden acties met een eigenaar. Je volgt ze tot ze opgelost zijn.',
+    punten: ['Niet-conformiteiten, CPAR\'s en incidenten', 'Bron, status en verantwoordelijke per item', 'Gekoppeld aan de actie die het oplost'],
+    link: { label: 'Meer over maatregelen', href: '/maatregelen' },
+    src: '/screenshots/portal-nonconformiteiten.png', W: 1920, y: 80,
+    icoon: 'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99',
+  },
+  {
+    id: 'auditklaar', label: 'Auditklaar', url: 'documenten',
+    kop: 'Je dossier is altijd auditklaar',
+    tekst: 'Beleid, procedures en bewijs op één plek, met versies en vaste momenten om ze te herzien.',
+    punten: ['Documenten met versiebeheer en goedkeuring', 'Herzieningsinterval per document', 'Gekoppeld aan de eisen uit de norm'],
+    link: { label: 'Meer over documentbeheer', href: '/documenten' },
+    src: '/screenshots/portal-documents.png', W: 1920, y: 80,
+    icoon: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
+  },
+];
+---
+
+<section id="portal" class="relative py-20 sm:py-24 overflow-hidden text-white" style="background: linear-gradient(180deg, #02095a 0%, #0b1d66 60%, #0e2470 100%);">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="absolute left-1/2 top-[45%] -translate-x-1/2 w-[1000px] h-[500px] rounded-full bg-primary-500/25 blur-[120px]"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+    <slot />
+    <div class="max-w-3xl mx-auto text-center" data-reveal="0">
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent-400 mb-3">De Control One-portal</p>
+      <h2 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]">Alles in één portal. <span class="text-transparent bg-clip-text" style={verloop}>En het werkt voor je.</span></h2>
+      <p class="mt-5 text-lg text-white/70 leading-relaxed">Of je nu net begint of al jaren gecertificeerd bent: de portal neemt werk uit handen, laat zien waar je staat en houdt alles op orde.</p>
+    </div>
+
+    <div class="tour mt-12" data-reveal="80">
+      <!-- tabbalk -->
+      <div class="tour-balk flex md:justify-center gap-1.5 overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0 pb-1" role="tablist" aria-label="Wat de portal voor je doet">
+        <div class="inline-flex gap-1.5 rounded-2xl bg-white/5 ring-1 ring-white/10 p-1.5 shrink-0">
+          {tabs.map((t, i) => (
+            <button type="button" role="tab" class="tour-tab inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer" data-i={i} aria-selected={i === 0 ? 'true' : 'false'}>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={t.icoon}/></svg>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- panelen -->
+      <div class="mt-10">
+        {tabs.map((t, i) => (
+          <div class="tour-paneel grid lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-8 lg:gap-12 items-center" role="tabpanel" data-i={i} style={i === 0 ? '' : 'display:none'}>
+            <div class="min-w-0">
+              <h3 class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight">{t.kop}</h3>
+              <p class="mt-3 text-white/70 leading-relaxed">{t.tekst}</p>
+              <ul class="mt-6 space-y-3">
+                {t.punten.map((p) => (
+                  <li class="flex gap-3 text-sm text-white/90">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-accent-400/15 ring-1 ring-accent-400/40 text-accent-400 flex items-center justify-center shrink-0"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d={vink}/></svg></span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <a href={t.link.href} class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent-400 hover:text-white transition-colors">
+                {t.link.label}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+            </div>
+            <div class="min-w-0">
+              <div class="rounded-2xl overflow-hidden bg-white ring-1 ring-white/20 shadow-[0_40px_100px_rgba(0,0,0,0.5)]">
+                <div class="flex items-center gap-2 px-4 py-2.5 bg-slate-100 border-b border-slate-200">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+                  <span class="ml-3 rounded-md bg-white border border-slate-200 px-3 py-0.5 text-[11px] text-slate-400 truncate">app.control-one.nl/{t.url}</span>
+                </div>
+                <div class="relative overflow-hidden bg-[#fafafa] hidden sm:block" style={`aspect-ratio:${CW}/${CH};`}>
+                  <img src={t.src} alt={`${t.label} in de Control One-portal`} loading={i === 0 ? 'eager' : 'lazy'} class="absolute max-w-none" style={`width:${(t.W / CW) * 100}%; left:-${(X / CW) * 100}%; top:-${(t.y / CH) * 100}%;`} />
+                </div>
+                <div class="relative overflow-hidden bg-[#fafafa] sm:hidden" style={`aspect-ratio:${MW}/${MH};`}>
+                  <img src={t.src} alt="" aria-hidden="true" loading="lazy" class="absolute max-w-none" style={`width:${(t.W / MW) * 100}%; left:-${((X + 10) / MW) * 100}%; top:-${((t.y + 90) / MH) * 100}%;`} />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- vervolgstappen -->
+    <div class="mt-14 grid md:grid-cols-2 gap-4" data-reveal="0">
+      <a href="/demo" class="group flex items-center gap-5 rounded-2xl bg-white text-primary-950 p-6 hover:-translate-y-0.5 transition-transform shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+        <span class="w-12 h-12 rounded-full bg-primary-600 text-white flex items-center justify-center shrink-0"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.34-5.89a1.5 1.5 0 000-2.54L6.3 2.84z"/></svg></span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-bold">Liever zelf rondklikken?</span>
+          <span class="block text-sm text-primary-900/65">Bekijk de interactieve rondleiding, zonder account.</span>
+        </span>
+        <svg class="w-5 h-5 text-primary-400 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+      <a href="/frameworks" class="group flex items-center gap-5 rounded-2xl bg-white/5 ring-1 ring-white/15 p-6 hover:bg-white/10 transition-colors">
+        <span class="w-12 h-12 rounded-full bg-white/10 text-accent-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-bold">Al gecertificeerd?</span>
+          <span class="block text-sm text-white/65">Houd je systeem bij in één portal en voeg een tweede norm toe zonder dubbel werk.</span>
+        </span>
+        <svg class="w-5 h-5 text-white/50 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.querySelector<HTMLElement>('#portal .tour');
+    if (!root) return;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.tour-tab')];
+    const panelen = [...root.querySelectorAll<HTMLElement>('.tour-paneel')];
+    function toon(i: number) {
+      tabs.forEach((t, idx) => {
+        const aan = idx === i;
+        t.setAttribute('aria-selected', String(aan));
+        t.classList.toggle('bg-white', aan);
+        t.classList.toggle('text-primary-950', aan);
+        t.classList.toggle('shadow', aan);
+        t.classList.toggle('text-white/70', !aan);
+        t.classList.toggle('hover:text-white', !aan);
+      });
+      panelen.forEach((p, idx) => {
+        p.style.display = idx === i ? '' : 'none';
+        if (idx === i) p.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'ease-out' });
+      });
+    }
+    tabs.forEach((t, i) => t.addEventListener('click', () => { toon(i); t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }));
+    toon(0);
+  })();
+</script>
+
+<style>
+  .tour-balk { scrollbar-width: none; }
+  .tour-balk::-webkit-scrollbar { display: none; }
+</style>

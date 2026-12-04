@@ -1,0 +1,91 @@
+---
+// Herkenning, gebaseerd op het bestaande element "Onze visie" (InteractiveShowcase):
+// dezelfde kop en dezelfde koppeling van vraag naar oplossing, maar per rij
+// naast elkaar, zodat elke vraag direct zijn antwoord krijgt. De tijdlijn van
+// het origineel vervalt, die vertelt de ISO-route hierna. Cijfers die niet meer
+// kloppen (28 stappen, 120+ sjablonen, € 1.200 per dag) zijn eruit.
+const verloop = 'background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);';
+const paren = [
+  {
+    thema: 'Startpunt', vraag: 'Waar begin ik?',
+    context: 'ISO telt tientallen eisen. Niemand vertelt je welke je eerst oppakt, en zo blijft het liggen.',
+    principe: 'Eén route, geen giswerk.',
+    band: 'linear-gradient(135deg, #196bd7 0%, #01a2e8 100%)', kleur: 'text-primary-600',
+    module: 'Coach', icoon: 'M12 21a9 9 0 100-18 9 9 0 000 18zm0-5.25a3.75 3.75 0 100-7.5 3.75 3.75 0 000 7.5z',
+  },
+  {
+    thema: 'Schrijfwerk', vraag: 'Alles zelf schrijven?',
+    context: 'Beleid, procedures en registers kosten weken werk. Waar haal je de basis vandaan?',
+    principe: 'Je begint nooit bij nul.',
+    band: 'linear-gradient(135deg, #059669 0%, #14b8a6 100%)', kleur: 'text-emerald-600',
+    module: 'Documenten', icoon: 'M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z',
+  },
+  {
+    thema: 'Overzicht', vraag: 'Waar staat wat?',
+    context: 'Risico\'s in Excel, documenten in Drive, audits in Word. Niemand weet welke versie klopt.',
+    principe: 'Eén plek, alles verbonden.',
+    band: 'linear-gradient(135deg, #0284c7 0%, #6366f1 100%)', kleur: 'text-sky-600',
+    module: 'Dashboard', icoon: 'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+  },
+  {
+    thema: 'Kosten', vraag: 'Moet er een consultant bij?',
+    context: 'Externe adviseurs zijn duur, en je blijft van ze afhankelijk. Ook na de audit.',
+    principe: 'Zelf de regie, hulp als het nodig is.',
+    band: 'linear-gradient(135deg, #7c3aed 0%, #196bd7 100%)', kleur: 'text-violet-600',
+    module: 'Expert-chat', icoon: 'M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155',
+  },
+];
+---
+
+<section class="relative py-16 sm:py-20 overflow-hidden" style="background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-primary-100/50 blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+    <slot />
+    <div class="max-w-3xl mx-auto text-center mb-10" data-reveal="0">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Onze aanpak</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-primary-950">ISO helder en overzichtelijk, <span class="text-transparent bg-clip-text" style={verloop}>in één platform.</span></h2>
+      <p class="mt-4 text-lg text-primary-900/70 leading-relaxed">Control One brengt alles wat je voor ISO nodig hebt samen op één plek.</p>
+    </div>
+
+    <ol class="visie-rij flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-6 px-6 lg:mx-0 lg:px-0 pt-1 pb-4 lg:pb-0">
+      {paren.map((p, i) => (
+        <li class="shrink-0 w-[82%] sm:w-[46%] lg:w-auto snap-center" data-reveal={i * 90}>
+          <div class="h-full flex flex-col rounded-3xl bg-white ring-1 ring-primary-100 shadow-[0_12px_34px_rgba(14,36,112,0.07)] overflow-hidden">
+            <!-- het probleem -->
+            <div class="flex-1 p-6">
+              <div class="flex items-center h-6">
+                <p class:list={['text-[11px] font-bold uppercase tracking-[0.18em]', p.kleur]}>{p.thema}</p>
+                
+              </div>
+              <h3 class="mt-4 flex items-start gap-2.5 text-xl font-bold text-primary-950 leading-snug lg:min-h-[3.5rem]">
+                <span class="mt-1 w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0" aria-hidden="true"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></span>
+                {p.vraag}
+              </h3>
+              <p class="mt-2 pl-[30px] text-sm text-primary-900/60 leading-relaxed">{p.context}</p>
+            </div>
+            <!-- het principe van Control One -->
+            <div class="relative px-6 py-5 text-white" style={`background:${p.band}`}>
+              <svg class="absolute -top-3 left-6 w-6 h-6 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22L2 8h20z" style={`fill:currentColor`}/></svg>
+              <p class="pl-[30px] inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/85">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={p.icoon}/></svg>
+                Control One &middot; {p.module}
+              </p>
+              <p class="mt-1 flex items-start gap-2.5 text-lg font-bold leading-snug lg:min-h-[3.25rem]">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-white text-emerald-600 flex items-center justify-center shrink-0" aria-hidden="true"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg></span>
+                {p.principe}
+              </p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .visie-rij { scrollbar-width: none; }
+  .visie-rij::-webkit-scrollbar { display: none; }
+</style>

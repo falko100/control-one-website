@@ -1,20 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
+import SchetsHero from '../components/schets/SchetsHero.astro';
+import SchetsHerkenning from '../components/schets/SchetsHerkenning.astro';
+import SchetsRoute from '../components/schets/SchetsRoute.astro';
 import PropositieBento from '../components/PropositieBento.astro';
-import ProblemSolution from '../components/ProblemSolution.astro';
-import QuickscanBlock from '../components/QuickscanBlock.astro';
-import ConsultancyBlock from '../components/ConsultancyBlock.astro';
-import InteractiveShowcase from '../components/InteractiveShowcase.astro';
-import TemplatesBlock from '../components/TemplatesBlock.astro';
-import Features from '../components/Features.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import Testimonials from '../components/Testimonials.astro';
 import OfficeGallery from '../components/OfficeGallery.astro';
-import WhyControlOne from '../components/WhyControlOne.astro';
-import CompleetPakket from '../components/CompleetPakket.astro';
-import Comparison from '../components/Comparison.astro';
+import SchetsTemplates from '../components/schets/SchetsTemplates.astro';
+import SchetsMcp from '../components/schets/SchetsMcp.astro';
+import ConsultancyBlock from '../components/ConsultancyBlock.astro';
+import SchetsTijdlijn from '../components/schets/SchetsTijdlijn.astro';
+import Testimonials from '../components/Testimonials.astro';
+import SchetsVoorIedereen from '../components/schets/SchetsVoorIedereen.astro';
+import SchetsVergelijkingPrijs from '../components/schets/SchetsVergelijkingPrijs.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
 
@@ -141,20 +139,25 @@ const faqSchema = {
 >
   <Header />
   <main>
-    <Hero />
+    <SchetsHero
+      visual="quickscan"
+      kicker="All-in-one compliance software"
+      kop1="Je ISO systeem"
+      kop2="staat voor je klaar."
+      ondertitel="Jij hoeft alleen te starten. Met coach, templates, risicoanalyse en audits in één platform."
+      intro="Geen kennis van ISO nodig, geen dure adviseurs en geen losse Excel-lijsten meer. Je ISO-systeem werkt gewoon, elke dag."
+    />
+    <SchetsHerkenning />
+    <SchetsRoute />
     <PropositieBento />
-    <QuickscanBlock />
-    <Features />
-    <InteractiveShowcase />
-    <TemplatesBlock />
     <OfficeGallery />
-    <ProblemSolution />
-    <HowItWorks />
+    <SchetsTemplates />
+    <SchetsMcp />
     <ConsultancyBlock />
+    <SchetsTijdlijn />
     <Testimonials />
-    <WhyControlOne />
-    <Comparison />
-    <CompleetPakket />
+    <SchetsVoorIedereen />
+    <SchetsVergelijkingPrijs />
     <CTA />
   </main>
   <Footer />

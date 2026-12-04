@@ -2,57 +2,71 @@
 // De quickscan als hero-visual: dezelfde twaalf vragen als op /quickscan, direct
 // door te klikken. Na de laatste vraag gaan de antwoorden via sessionStorage naar
 // /quickscan, dat meteen het persoonlijke resultaat toont (met het leadformulier).
-import { vragen } from '../../data/quickscanVragen';
+import { vragen as alleVragen } from '../../data/quickscanVragen';
+// In de hero zonder "Weet ik nog niet" bij de normvraag: zo blijven er acht
+// tegels over in een rustig raster van vier rijen.
+const vragen = alleVragen.map((v) => v.id === 'norm'
+  ? { ...v, toelichting: 'Kies de norm waar je mee aan de slag wilt.', opties: v.opties.filter((o) => o.key !== 'onbekend') }
+  : v);
 const totaal = vragen.length;
 ---
 
-<div id="hq" class="relative rounded-2xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 bg-white">
-  <div class="px-5 sm:px-7 pt-5 pb-4 bg-primary-50/70 border-b border-primary-100">
-    <div class="flex items-center justify-between gap-3">
-      <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary-500">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        Gratis quickscan &middot; 2 minuten
+<div class="relative">
+<div id="hq" class="relative rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 bg-white">
+  <!-- Kop: donker, met titel en gesegmenteerde voortgang -->
+  <div class="relative px-5 sm:px-6 pt-4 pb-4 text-white overflow-hidden" style="background: linear-gradient(135deg, #0e2470 0%, #196bd7 100%);">
+    <div class="absolute -right-10 -top-16 w-48 h-48 rounded-full bg-accent-400/25 blur-2xl pointer-events-none" aria-hidden="true"></div>
+    <div class="relative flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-white/15 ring-1 ring-white/25 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+        </span>
+        <span class="min-w-0">
+          <span class="block text-sm font-bold leading-tight">Gratis quickscan</span>
+          <span class="block text-[11px] text-white/65 leading-tight mt-0.5">2 minuten &middot; direct persoonlijk advies</span>
+        </span>
+      </div>
+      <p class="flex items-center gap-2.5 text-[11px] font-semibold text-white/70 whitespace-nowrap">
+        <button type="button" id="hq-vorige" class="invisible inline-flex items-center gap-1 px-2 -mx-2 py-3 -my-3 text-white hover:text-accent-400 cursor-pointer" aria-label="Vorige vraag">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Vorige
+        </button>
+        <span><span id="hq-nr" class="text-white font-bold">1</span>/{totaal}</span>
       </p>
-      <p class="text-[11px] font-semibold text-primary-900/50 whitespace-nowrap">Vraag <span id="hq-nr">1</span> van {totaal}</p>
     </div>
-    <div class="mt-3 h-1.5 rounded-full bg-primary-100 overflow-hidden">
-      <div id="hq-balk" class="h-full rounded-full transition-all duration-500" style="width:4%;background:linear-gradient(90deg,#196bd7,#01a2e8)"></div>
+    <div class="relative mt-3.5 grid gap-1" style={`grid-template-columns: repeat(${totaal}, minmax(0, 1fr));`}>
+      {vragen.map((_, i) => <span class:list={['hq-seg h-1.5 rounded-full transition-colors duration-300', i === 0 ? 'bg-accent-400' : 'bg-white/20']}></span>)}
     </div>
   </div>
 
-  <div class="px-5 sm:px-7 py-5 lg:min-h-[430px]">
+  <div class="px-5 sm:px-6 pt-4 pb-4 lg:min-h-[300px]">
     {vragen.map((v, i) => (
       <div class="hq-panel" data-step={i} data-qid={v.id} style={i === 0 ? '' : 'display:none'}>
-        <p class="text-lg sm:text-xl font-bold text-primary-950 leading-snug">{v.vraag}</p>
-        <p class="mt-1 text-xs text-primary-900/55">{v.toelichting}</p>
-        <div class:list={['mt-4 grid gap-2', v.opties.length > 4 ? 'grid-cols-2' : 'grid-cols-1']}>
-          {v.opties.map((o) => (
-            <button type="button" class="hq-optie group text-left flex items-start gap-2.5 rounded-xl border-2 border-primary-100 px-3.5 py-2.5 hover:border-primary-400 hover:bg-primary-50/60 transition-all cursor-pointer" data-key={o.key} data-label={o.label}>
-              <span class="hq-radio mt-0.5 w-4 h-4 rounded-full border-2 border-primary-300 shrink-0 flex items-center justify-center transition-colors">
-                <span class="hq-dot w-2 h-2 rounded-full bg-primary-600 opacity-0 transition-opacity"></span>
-              </span>
+        <p class="text-base sm:text-lg font-bold text-primary-950 leading-snug tracking-tight">{v.vraag}</p>
+        {i === 0
+          ? <p class="hq-hint mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600"><span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-accent-400 animate-ping opacity-75"></span><span class="relative w-2 h-2 rounded-full bg-accent-500"></span></span>Klik je antwoord aan en ga direct verder</p>
+          : <p class="mt-1 text-xs text-primary-900/55">{v.toelichting}</p>}
+        <div class:list={['mt-3 grid gap-1.5', v.opties.length > 4 ? 'grid-cols-2' : 'grid-cols-1']}>
+          {v.opties.map((o, oi) => (
+            <button type="button" class="hq-optie group text-left flex items-center gap-2.5 rounded-xl bg-white ring-1 ring-primary-200/80 shadow-[0_2px_6px_rgba(14,36,112,0.06)] px-2.5 py-2 hover:bg-white hover:ring-2 hover:ring-primary-400 hover:shadow-[0_8px_20px_rgba(25,107,215,0.15)] hover:-translate-y-px transition-all cursor-pointer" data-key={o.key} data-label={o.label}>
+              <span class="hq-letter w-6 h-6 rounded-md bg-white ring-1 ring-primary-200 text-[11px] font-bold text-primary-600 flex items-center justify-center shrink-0 transition-colors group-hover:bg-primary-600 group-hover:text-white group-hover:ring-primary-600">{String.fromCharCode(65 + oi)}</span>
               <span class="min-w-0">
-                <span class="block text-sm font-semibold text-primary-950 leading-snug">{o.label}</span>
-                {o.sub && <span class:list={['text-[11px] text-primary-900/55 leading-snug mt-0.5', v.opties.length > 4 ? 'hidden sm:block' : 'block']}>{o.sub}</span>}
+                <span class="block text-[13px] font-semibold text-primary-950 leading-snug">{o.label}</span>
+                {o.sub && <span class:list={['text-[10.5px] text-primary-900/55 leading-snug mt-px', v.opties.length > 4 ? 'hidden sm:block' : 'block']}>{o.sub}</span>}
               </span>
+              <svg class="hq-pijl ml-auto w-3.5 h-3.5 shrink-0 text-primary-300 transition-all group-hover:text-primary-600 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
           ))}
         </div>
       </div>
     ))}
-  </div>
-
-  <div class="px-5 sm:px-7 py-3.5 border-t border-primary-100 flex items-center justify-between gap-3">
-    <button type="button" id="hq-vorige" class="invisible inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-primary-600 hover:text-primary-800 cursor-pointer">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-      Vorige
-    </button>
-    <p id="hq-voet" class="text-[11px] text-primary-900/50 text-right">Geen account nodig &middot; direct je persoonlijke advies</p>
-    <button type="button" id="hq-resultaat" class="hidden items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-full shadow-lg shadow-primary-600/25 cursor-pointer">
-      Bekijk mijn resultaat
+    <button type="button" id="hq-resultaat" class="hidden mt-4 w-full items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white rounded-full shadow-lg shadow-primary-600/30 cursor-pointer" style="background: linear-gradient(135deg, #196bd7 0%, #01a2e8 100%);">
+      Bekijk mijn persoonlijke advies
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
     </button>
   </div>
+</div>
+
 </div>
 
 <script>
@@ -63,9 +77,8 @@ const totaal = vragen.length;
     const antwoorden: Record<string, string> = {};
     const labels: Record<string, string> = {};
     const nr = document.getElementById('hq-nr')!;
-    const balk = document.getElementById('hq-balk') as HTMLElement;
+    const segs = [...root.querySelectorAll<HTMLElement>('.hq-seg')];
     const vorige = document.getElementById('hq-vorige')!;
-    const voet = document.getElementById('hq-voet')!;
     const resultaat = document.getElementById('hq-resultaat')!;
     let stap = 0;
 
@@ -73,12 +86,16 @@ const totaal = vragen.length;
       stap = i;
       panels.forEach((p, idx) => { p.style.display = idx === i ? '' : 'none'; });
       nr.textContent = String(i + 1);
-      balk.style.width = Math.max(4, Math.round((Object.keys(antwoorden).length / totaal) * 100)) + '%';
+      segs.forEach((sg, idx) => {
+        const gedaan = !!antwoorden[panels[idx].dataset.qid!];
+        sg.classList.toggle('bg-accent-400', gedaan || idx === i);
+        sg.classList.toggle('bg-white/20', !(gedaan || idx === i));
+        sg.classList.toggle('opacity-60', idx === i && !gedaan);
+      });
       vorige.classList.toggle('invisible', i === 0);
       const klaar = i === totaal - 1 && !!antwoorden[panels[i].dataset.qid!];
       resultaat.classList.toggle('hidden', !klaar);
       resultaat.classList.toggle('inline-flex', klaar);
-      voet.classList.toggle('hidden', klaar);
     }
 
     panels.forEach((panel, i) => {
@@ -86,13 +103,13 @@ const totaal = vragen.length;
       panel.querySelectorAll<HTMLButtonElement>('.hq-optie').forEach((opt) => {
         opt.addEventListener('click', () => {
           panel.querySelectorAll('.hq-optie').forEach((o) => {
-            o.classList.remove('border-primary-600', 'bg-primary-50');
-            o.querySelector('.hq-dot')?.classList.add('opacity-0');
-            o.querySelector('.hq-radio')?.classList.remove('border-primary-600');
+            o.classList.remove('!bg-white', '!ring-2', '!ring-primary-600');
+            const l = o.querySelector<HTMLElement>('.hq-letter')!;
+            l.classList.remove('!bg-primary-600', '!text-white', '!ring-primary-600');
           });
-          opt.classList.add('border-primary-600', 'bg-primary-50');
-          opt.querySelector('.hq-dot')?.classList.remove('opacity-0');
-          opt.querySelector('.hq-radio')?.classList.add('border-primary-600');
+          opt.classList.add('!bg-white', '!ring-2', '!ring-primary-600');
+          const letter = opt.querySelector<HTMLElement>('.hq-letter')!;
+          letter.classList.add('!bg-primary-600', '!text-white', '!ring-primary-600');
           antwoorden[qid] = opt.dataset.key!;
           labels[qid] = opt.dataset.label!;
           // Automatisch door naar de volgende vraag, zodat je echt kunt doorklikken.
@@ -103,6 +120,30 @@ const totaal = vragen.length;
 
     vorige.addEventListener('click', () => { if (stap > 0) toon(stap - 1); });
 
+    // Laat zien dat het blok klikbaar is: zolang er nog niets gekozen is, loopt er
+    // om de paar seconden een golf over de antwoorden. Stopt bij de eerste klik.
+    const golfOpties = [...panels[0].querySelectorAll<HTMLElement>('.hq-optie')];
+    const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let golfTimer: number | undefined;
+    let inBeeld = false;
+    const golf = () => {
+      if (!inBeeld || Object.keys(antwoorden).length) return;
+      golfOpties.forEach((o, idx) => {
+        o.classList.remove('hq-golf');
+        o.style.animationDelay = `${idx * 90}ms`;
+        void o.offsetWidth;
+        o.classList.add('hq-golf');
+      });
+    };
+    const stopGolf = () => { window.clearInterval(golfTimer); golfOpties.forEach((o) => o.classList.remove('hq-golf')); };
+    if (!rustig && golfOpties.length) {
+      new IntersectionObserver(([e]) => { inBeeld = e.isIntersecting; }, { threshold: 0.4 }).observe(root);
+      window.setTimeout(golf, 900);
+      golfTimer = window.setInterval(golf, 4500);
+      root.addEventListener('pointerdown', stopGolf, { once: true });
+      root.addEventListener('keydown', stopGolf, { once: true });
+    }
+
     resultaat.addEventListener('click', () => {
       try {
         sessionStorage.setItem('qs-hero', JSON.stringify({ antwoorden, labels }));
@@ -111,3 +152,11 @@ const totaal = vragen.length;
     });
   }
 </script>
+
+<style>
+  @keyframes hq-golf {
+    40% { transform: translateY(-2px); box-shadow: 0 0 0 2px #5aa9f0, 0 10px 22px rgba(25,107,215,0.18); }
+  }
+  .hq-golf { animation: hq-golf 0.9s ease-in-out; }
+  .hq-golf :global(.hq-pijl) { color: #196bd7; }
+</style>

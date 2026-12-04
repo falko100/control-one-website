@@ -1,0 +1,88 @@
+---
+// Schetsversie van de live vergelijking ("Control One vs. de rest"), met een CTA naar
+// de prijzenpagina. Zelfde drie kolommen, minder jargon, Control One als
+// doorlopende uitgelichte kolom, en een "deels"-status waar dat eerlijker is.
+import Status from './Status.astro';
+const verloop = 'background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);';
+type S = 'ja' | 'deels' | 'nee';
+const rijen: { f: string; us: S; sheets: S; generic: S }[] = [
+  { f: 'Een coach die per stap zegt wat je doet', us: 'ja', sheets: 'nee', generic: 'nee' },
+  { f: 'Templates die al vooringevuld zijn', us: 'ja', sheets: 'nee', generic: 'nee' },
+  { f: 'Risico\'s gekoppeld aan maatregelen', us: 'ja', sheets: 'deels', generic: 'deels' },
+  { f: 'Interne audits en verbeteracties', us: 'ja', sheets: 'nee', generic: 'deels' },
+  { f: 'Meerdere normen in één omgeving', us: 'ja', sheets: 'nee', generic: 'nee' },
+  { f: 'Rapporten klaar voor de auditor', us: 'ja', sheets: 'nee', generic: 'nee' },
+  { f: 'Koppeling met je AI-assistent (MCP)', us: 'ja', sheets: 'nee', generic: 'deels' },
+  { f: 'Een ISO-expert in de chat', us: 'ja', sheets: 'nee', generic: 'nee' },
+];
+const n = rijen.length;
+---
+
+<section class="py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+    <slot />
+    <div class="max-w-2xl mx-auto text-center mb-12" data-reveal="0">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Vergelijking</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-950 leading-tight">Control One <span class="text-transparent bg-clip-text" style={verloop}>vs. de rest</span></h2>
+      <p class="mt-4 text-lg text-primary-900/70 leading-relaxed">Spreadsheets en generieke tools kunnen veel, maar zijn niet gebouwd voor ISO. Dit is het verschil.</p>
+    </div>
+
+    <div class="rounded-3xl border border-primary-100 bg-white p-5 sm:p-10 shadow-lg shadow-primary-100/40" data-reveal="100">
+      <div class="vergelijk relative grid text-sm">
+        <!-- Control One-kolom licht uitgelicht -->
+        <div class="rounded-2xl bg-primary-50/70 ring-1 ring-primary-100" style={`grid-column:2; grid-row:1 / span ${n + 1};`} aria-hidden="true"></div>
+
+        <div class="pb-4" style="grid-row:1; grid-column:1"></div>
+        <div class="relative z-10 py-4 flex justify-center items-center" style="grid-row:1; grid-column:2">
+          <span class="inline-flex items-center bg-white rounded-xl px-2.5 sm:px-3 py-1.5 shadow-md border border-primary-100">
+            <img src="/favicon.svg" alt="Control One" class="sm:hidden h-5 w-5" />
+            <img src="/logo.svg" alt="Control One" class="hidden sm:block h-5 w-auto" />
+          </span>
+        </div>
+        <div class="py-4 px-1 text-center text-[10px] sm:text-xs font-medium uppercase sm:tracking-wide text-primary-400 self-center" style="grid-row:1; grid-column:3"><span class="sm:hidden">Excel</span><span class="hidden sm:inline">Spreadsheets</span></div>
+        <div class="kol4 py-4 text-center text-xs font-medium uppercase tracking-wide text-primary-400 self-center" style="grid-row:1; grid-column:4">Generieke tools</div>
+
+        {rijen.map((r, i) => (
+          <>
+            <div class="py-3 pr-4 border-t border-primary-100 text-primary-800 font-medium text-xs sm:text-sm flex items-center" style={`grid-row:${i + 2}; grid-column:1`}>{r.f}</div>
+            <div class="relative z-10 py-3 border-t border-primary-100 flex justify-center items-center" style={`grid-row:${i + 2}; grid-column:2`}><Status s={r.us} /></div>
+            <div class="py-3 border-t border-primary-100 flex justify-center items-center" style={`grid-row:${i + 2}; grid-column:3`}><Status s={r.sheets} /></div>
+            <div class="kol4 py-3 border-t border-primary-100 flex justify-center items-center" style={`grid-row:${i + 2}; grid-column:4`}><Status s={r.generic} /></div>
+          </>
+        ))}
+      </div>
+      <div class="mt-5 pt-4 border-t border-primary-100 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-primary-900/50">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Volledig</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Deels, met extra werk</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-300"></span>Niet</span>
+      </div>
+    </div>
+
+    <!-- CTA naar de prijzen, in de blauwe sitestijl -->
+    <div class="mt-8 relative overflow-hidden rounded-3xl p-7 sm:p-10 text-white" style="background: linear-gradient(135deg, #2d5fa8 0%, #2554a0 60%, #2d5fa8 100%);" data-reveal="0">
+      <div class="absolute top-0 right-0 w-80 h-80 bg-accent-400/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">Eén vast bedrag, <span class="text-accent-400">alles inbegrepen.</span></h3>
+          <p class="mt-2 text-white/80 leading-relaxed">Coach, templates, de AI-koppeling en een ISO-expert in de chat zitten in elk pakket.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="/pricing" class="inline-flex items-center gap-2 px-7 py-3.5 text-base font-semibold text-primary-950 bg-white hover:bg-primary-50 rounded-full transition-all shadow-xl shadow-black/25">
+            Bekijk de prijzen
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="https://app.control-one.nl/register" class="inline-flex items-center px-6 py-3.5 text-base font-semibold text-white border border-white/50 hover:bg-white/10 rounded-full transition-colors">Gratis starten &middot; 14 dagen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vergelijk { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .vergelijk .kol4 { display: none; }
+  @media (min-width: 640px) {
+    .vergelijk { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .vergelijk .kol4 { display: flex; }
+  }
+</style>
