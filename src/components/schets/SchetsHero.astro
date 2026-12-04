@@ -10,6 +10,7 @@ interface Props {
   kicker?: string;
   kop1?: string;
   kop2?: string;
+  ondertitel?: string;
   intro?: string;
   microcopy?: string;
   normen?: string[];
@@ -47,6 +48,7 @@ const {
   kicker = 'ISO-software voor het mkb',
   kop1 = 'Zelf naar je ISO-certificaat',
   kop2 = 'zonder bij nul te beginnen',
+  ondertitel,
   intro = 'Je managementsysteem staat al klaar. Onze coach vertelt per stap wat je doet, de documenten zijn voorbereid en een ISO-expert denkt mee als je vastloopt.',
   microcopy = 'Vanaf &euro; 134 per maand. 14 dagen gratis proberen.',
   normen = standaardNormen,
@@ -100,6 +102,7 @@ const vertrouwen = [
           {kop1}
           <span class="block text-transparent bg-clip-text bg-gradient-to-r from-accent-400 to-primary-300">{kop2}</span>
         </h1>
+        {ondertitel && <p class="mt-5 text-xl sm:text-2xl font-semibold text-white leading-snug max-w-xl">{ondertitel}</p>}
 
         <p class="mt-6 text-lg text-white/90 leading-relaxed max-w-lg">
           {intro}
