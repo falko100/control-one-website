@@ -13,31 +13,59 @@ import Header from '../components/Header.astro';
 import SchetsHero from '../components/schets/SchetsHero.astro';
 import SchetsHerkenning from '../components/schets/SchetsHerkenning.astro';
 import SchetsRoute from '../components/schets/SchetsRoute.astro';
+import PropositieBento from '../components/PropositieBento.astro';
 import SchetsNormPakket from '../components/schets/SchetsNormPakket.astro';
-import SchetsTemplates from '../components/schets/SchetsTemplates.astro';
 import SchetsNormUitleg from '../components/schets/SchetsNormUitleg.astro';
-import ConsultancyBlock from '../components/ConsultancyBlock.astro';
 import Testimonials from '../components/Testimonials.astro';
 import SchetsVergelijkingPrijs from '../components/schets/SchetsVergelijkingPrijs.astro';
+import SchetsNormInbegrepen from '../components/schets/SchetsNormInbegrepen.astro';
+import SchetsNormHulp from '../components/schets/SchetsNormHulp.astro';
 import SchetsNormFaq from '../components/schets/SchetsNormFaq.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
-import { normpaginas } from '../data/normpaginas';
+import { normpaginas, normVolgorde } from '../data/normpaginas';
+import normTemplates from '../data/normTemplates.json';
 
-const n = normpaginas['9001'];
+// Welke norm: via de prop vanuit [schets].astro (schets-normpagina-<key>), standaard 9001.
+const { norm = '9001', live = false, seo } = Astro.props as { norm?: string; live?: boolean; seo?: { title: string; description: string; jsonLd?: Record<string, unknown>[] } };
+// live: de echte normpagina (src/pages/iso-9001.astro enz.). Zonder schetslabels, balk en
+// waarschuwing, met de SEO-titel en -beschrijving van de pagina en FAQ-gegevens voor Google.
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n_faq() };
+function n_faq() { return (normpaginas[norm].faq as string[][]).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })); }
+const n = normpaginas[norm];
+const pad = (k: string) => (k === '9001' ? '/schets-normpagina/' : `/schets-normpagina-${k}/`);
+
+// "Inbegrepen in je pakket": de echte templates uit de portal (normTemplates.json,
+// gegenereerd uit de admin-MCP), plus de portalfuncties per norm.
+const t = (normTemplates as Record<string, any>)[norm];
+const groepen = [
+  { titel: 'Handboek en beleid', tekst: 'De basis van je systeem.', items: [...t.handboek, ...t.beleid] },
+  { titel: 'Procedures en werkwijzen', tekst: 'Hoe je het werk vastlegt, per onderdeel.', items: t.procedures },
+  { titel: 'Interne audit', tekst: 'Zelf controleren voordat de auditor komt.', items: t.audit },
+  { titel: 'In de portal', tekst: 'Waar je met alles werkt.', items: n.portal, portal: true },
+].filter((g) => g.items.length);
+const inbegrepen = t.totaal > 0 ? {
+  kop1: 'Dit zit er allemaal in.', kop2: 'Inbegrepen in je pakket.',
+  intro: `${t.totaal} vooringevulde documenten voor ${n.naam}, klaar om aan te passen. En de portal waarin je ermee werkt.`,
+  groepen,
+} : null;
 ---
 
 <Layout
-  title="Schets normpagina ISO 9001 | Control One"
-  description="Interne schets van het nieuwe sjabloon voor de normpagina's."
-  noindex={true}
+  title={live && seo ? seo.title : `Schets normpagina ${n.naam} | Control One`}
+  description={live && seo ? seo.description : "Interne schets van het nieuwe sjabloon voor de normpagina's."}
+  noindex={!live}
+  jsonLd={live ? [...(seo?.jsonLd ?? []), faqSchema] : undefined}
 >
-  <div class="schets-balk">
-    <span><strong>Schets normpagina.</strong> Nieuw sjabloon voor alle normpagina's, hier ingevuld voor {n.naam}.<span class="hidden sm:inline"> De oranje labels leggen per blok uit waarom het er staat.</span></span>
+  {!live && (<div class="schets-balk">
+    <span><strong>Schets normpagina {n.naam}.</strong></span>
+    <span class="flex flex-wrap justify-center gap-1">{normVolgorde.map((k) => <a href={pad(k)} class:list={['rounded px-1.5 py-0.5 no-underline', k === norm ? 'bg-amber-600 text-white' : 'bg-white/70 hover:bg-white']}>{normpaginas[k].naam}</a>)}</span>
     <button type="button" id="schets-toggle" aria-pressed="true">Toelichting verbergen</button>
-  </div>
+  </div>)}
   <Header />
   <main>
+
+    {!live && n.waarschuwing && <div class="schets-tussen" style="padding-top:5.5rem"><p class="nog-aanleveren">{n.waarschuwing}</p></div>}
 
     <!-- 1. HERO -->
     <SchetsHero
@@ -49,52 +77,61 @@ const n = normpaginas['9001'];
       ondertitel={n.hero.ondertitel}
       intro={n.hero.intro}
     />
-    <div class="schets-tussen"><p class="schets-label">1 · Hero · zelfde opbouw als de homepage, met de norm in kop en kicker · de quickscan slaat de normvraag over, die is al beantwoord · vraag van de bezoeker: zit ik hier goed?</p></div>
+    {!live && <div class="schets-tussen"><p class="schets-label">1 · Hero · zelfde opbouw als de homepage, met de norm in kop en kicker · de quickscan slaat de normvraag over, die is al beantwoord · vraag van de bezoeker: zit ik hier goed?</p></div>}
 
     <!-- 2. HERKENNING -->
     <SchetsHerkenning kicker={n.herkenning.kicker} kop1={n.herkenning.kop1} kop2={n.herkenning.kop2} intro={n.herkenning.intro} paren={n.herkenning.paren}>
-      <p class="schets-label">2 · Herkenning · de vier vragen waarmee bedrijven aan {n.naam} beginnen, elk met het antwoord van Control One · vraag: wat lost het voor mij op?</p>
+      {!live && <p class="schets-label">2 · Herkenning · de vier vragen waarmee bedrijven aan {n.naam} beginnen, elk met het antwoord van Control One · vraag: wat lost het voor mij op?</p>}
     </SchetsHerkenning>
 
-    <!-- 3. ROUTE -->
-    <SchetsRoute kicker={n.route.kicker} kop1={n.route.kop1} kop2={n.route.kop2} stappen={n.route.stappen} norm={n.route.mini}>
-      <p class="schets-label">3 · Route · dezelfde vijf stappen als de homepage, met echte {n.naam}-coachstappen, een {n.naam}-document en {n.naam}-auditcijfers · vraag: hoe gaat het in zijn werk?</p>
-    </SchetsRoute>
-
-    <!-- 4. WAT JE KRIJGT -->
-    <SchetsNormPakket naam={n.naam} kop1={n.pakket.kop1} kop2={n.pakket.kop2} intro={n.pakket.intro} items={n.pakket.items}>
-      <p class="schets-label">4 · Wat je krijgt · nieuw · alles wat er voor {n.naam} in het abonnement zit, per onderdeel één zin en één feit · vraag: wat krijg ik precies?</p>
-    </SchetsNormPakket>
-
-    <!-- 5. TEMPLATES -->
-    <SchetsTemplates intro={n.templates.intro} docs={n.templates.docs} voorbeeld={n.templates.voorbeeld}>
-      <p class="schets-label">5 · Templates · het homepageblok met {n.naam}-documenten en een {n.naam}-voorbeeld · grootste tijdwinst, dus apart uitgelicht</p>
-    </SchetsTemplates>
-
-    <!-- 6. DE NORM IN GEWONE TAAL -->
-    <SchetsNormUitleg {...n.uitleg}>
-      <p class="schets-label">6 · {n.naam} in het kort · vervangt de lange uitleg met clausules · wat het certificaat oplevert, en wat de auditor wil zien met waar dat in Control One zit · versieband onderaan</p>
+    <!-- 3. WAT HET OPLEVERT (kort) -->
+    <SchetsNormUitleg {...n.uitleg} kort>
+      {!live && <p class="schets-label">3 · Wat {n.naam} oplevert · kort, vroeg op de pagina, voor wie de norm nog niet kent · drie voordelen in gewone taal</p>}
     </SchetsNormUitleg>
 
-    <!-- 7. ONZE MENSEN -->
-    <div class="schets-tussen"><p class="schets-label">7 · Onze mensen · bestaand blok van de homepage · voor wie twijfelt of het zelf lukt</p></div>
-    <ConsultancyBlock />
+    <!-- 4. ROUTE MET CTA -->
+    <SchetsRoute kicker={n.route.kicker} kop1={n.route.kop1} kop2={n.route.kop2} stappen={n.route.stappen} norm={n.route.mini}>
+      {!live && <p class="schets-label">4 · Route · vijf stappen met echte {n.naam}-coachstappen, een {n.naam}-document en eigen cijfers · CTA eronder · vraag: hoe gaat het in zijn werk?</p>}
+    </SchetsRoute>
+    <div class="cta-strook">
+      <a href="https://app.control-one.nl/register" class="cta-knop">Start gratis met {n.naam}<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      <a href="/demo" class="cta-tekst">Bekijk de demo</a>
+    </div>
 
-    <!-- 8. ERVARINGEN -->
-    <div class="schets-tussen"><p class="schets-label">8 · Ervaringen · bestaand blok · later bij voorkeur gefilterd op klanten met {n.naam}</p></div>
+    <!-- 5. DE PORTAL, per norm -->
+    {!live && <div class="schets-tussen"><p class="schets-label">5 · De portal · het homepageblok, nu per norm: eigen aantallen, documenten, risico's en coachstappen</p></div>}
+    <PropositieBento norm={n.bento} />
+
+    <!-- 6. WAT JE KRIJGT, met templatevoorbeeld en versieband -->
+    <SchetsNormPakket naam={n.naam} kop1={n.pakket.kop1} kop2={n.pakket.kop2} intro={n.pakket.intro} items={n.pakket.items} docs={n.templates.docs} voorbeeld={n.templates.voorbeeld} versie={n.uitleg.versie}>
+      {!live && <p class="schets-label">6 · Wat je krijgt · pakket en templatevoorbeeld in één blok, met de versieband · vraag: wat krijg ik precies?</p>}
+    </SchetsNormPakket>
+
+    <!-- 7. ERVARINGEN -->
+    {!live && <div class="schets-tussen"><p class="schets-label">7 · Ervaringen · bestaand blok · let op: de testimonials zijn nog niet bevestigd, liefst vervangen door echte klanten met {n.naam}</p></div>}
     <Testimonials />
 
-    <!-- 9. VERGELIJKING EN PRIJS -->
+    <!-- 8. ZELF DOEN, HULP ALS JE WILT -->
+    <SchetsNormHulp naam={n.naam}>
+      {!live && <p class="schets-label">8 · Zelf doen, hulp als je wilt · vervangt consultancyblok, tijdlijn en kantoorgalerij · één boodschap, met de foto's van team en kantoor</p>}
+    </SchetsNormHulp>
+
+    <!-- 9. PRIJS EN VERGELIJKING -->
     <SchetsVergelijkingPrijs>
-      <p class="schets-label">9 · Vergelijking en prijs · bestaand homepageblok · vraag: wat kost het en waarom niet een adviseur of Excel?</p>
+      {!live && <p class="schets-label">9 · Prijs en vergelijking · bestaand homepageblok met CTA naar de prijzen · vraag: wat kost het, en waarom niet Excel of een losse tool?</p>}
     </SchetsVergelijkingPrijs>
 
-    <!-- 10. TWEEDE NORM EN FAQ -->
-    <SchetsNormFaq naam={n.naam} faq={n.faq} tweedeNorm={n.tweedeNorm}>
-      <p class="schets-label">10 · Tweede norm en FAQ · korte doorverwijzing naar verwante normen · vragen over {n.naam} in gewone taal, ook als FAQ-gegevens voor Google · diepere SEO-tekst kan hier onder een uitklapper of naar de kennisbank</p>
+    <!-- 10. FAQ -->
+    <SchetsNormFaq naam={n.naam} faq={n.faq}>
+      {!live && <p class="schets-label">10 · FAQ · vragen over {n.naam} in gewone taal</p>}
     </SchetsNormFaq>
 
-    <CTA />
+    <!-- 11. VOLLEDIGE LIJST, ingeklapt -->
+    {inbegrepen && <SchetsNormInbegrepen {...inbegrepen} ingeklapt>
+      {!live && <p class="schets-label">11 · Inbegrepen · de echte {n.naam}-templates uit de portal plus de portalfuncties · standaard ingeklapt, voor wie het precies wil weten</p>}
+    </SchetsNormInbegrepen>}
+
+    <CTA kop={`Begin vandaag<br />met ${n.naam}`} tekst={n.slotTekst ?? `Een helder platform dat je stap voor stap begeleidt, van de eerste stap tot je ${n.naam}-certificaat.`} eerstePunt="Je weet direct waar je staat" />
   </main>
   <Footer />
 </Layout>
@@ -113,6 +150,16 @@ const n = normpaginas['9001'];
     font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4;
     color: #92400e; background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 0.5rem;
   }
+  .nog-aanleveren {
+    padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 600; line-height: 1.45;
+    color: #92400e; background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 0.75rem;
+  }
+  :global(body.zonder-toelichting) .nog-aanleveren { display: none; }
+  .cta-strook { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; padding: 0 1.5rem 4rem; background: #f8fbff; }
+  .cta-knop { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 9999px; font-size: 0.9375rem; font-weight: 600; color: #fff; background: linear-gradient(135deg, #2d5fa8, #2554a0); box-shadow: 0 10px 24px -8px rgba(37, 84, 160, 0.5); }
+  .cta-knop:hover { transform: translateY(-1px); }
+  .cta-tekst { padding: 0.75rem 0.25rem; font-size: 0.9375rem; font-weight: 600; color: #196bd7; }
+  .cta-tekst:hover { color: #1237a1; }
   .schets-tussen { max-width: 80rem; margin: 0 auto; padding: 0.75rem 1.5rem 0; }
   .schets-tussen .schets-label { margin-bottom: 0; }
   :global(body.zonder-toelichting) :global(.schets-label),

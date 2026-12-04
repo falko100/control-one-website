@@ -1,9 +1,11 @@
 ---
 // Het element "Jouw tijdlijn" van de live homepage (onderdeel van InteractiveShowcase),
 // los overgenomen en ongewijzigd, in een eigen sectie.
+// `systeem`: wat je in maand 1 en 2 opzet; per norm anders (ISMS, kwaliteitssysteem).
+const { systeem = 'ISMS opzetten' } = Astro.props as { systeem?: string };
 const journey = [
   { label: 'Vandaag', sub: 'Nulmeting' },
-  { label: 'Maand 1 en 2', sub: 'ISMS opzetten' },
+  { label: 'Maand 1 en 2', sub: systeem },
   { label: 'Maand 3 en 4', sub: 'Documenten & audit' },
   { label: 'Maand 5 en 6', sub: 'Certificaat' },
 ];

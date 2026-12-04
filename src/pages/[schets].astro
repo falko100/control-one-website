@@ -8,12 +8,14 @@ import SchetsIso9001 from '../schetsen/SchetsIso9001.astro';
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
   return [
-    { params: { schets: 'schets-normpagina' } },
+    { params: { schets: 'schets-normpagina' }, props: { norm: '9001' } },
+    ...['27001', '14001', '45001', '7510', 'nis2', '42001'].map((k) => ({ params: { schets: `schets-normpagina-${k}` }, props: { norm: k } })),
     { params: { schets: 'schets-iso-9001' } },
   ];
 }
 const { schets } = Astro.params;
+const { norm } = Astro.props as { norm?: string };
 ---
 
-{schets === 'schets-normpagina' && <SchetsNormpagina />}
+{schets?.startsWith('schets-normpagina') && <SchetsNormpagina norm={norm} />}
 {schets === 'schets-iso-9001' && <SchetsIso9001 />}

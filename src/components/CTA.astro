@@ -1,5 +1,11 @@
 ---
-
+// Zonder props: de tekst van de homepage. Een normpagina geeft eigen kop, tekst en punten mee.
+interface Props { kop?: string; tekst?: string; eerstePunt?: string }
+const {
+  kop = 'Begin vandaag met<br />je ISO Project',
+  tekst = 'Geen consultant nodig. Geen eindeloze spreadsheets. Gewoon een helder platform dat je stap voor stap begeleidt van gap analyse tot certificering.',
+  eerstePunt = '3 tot 5 maanden naar certificering',
+} = Astro.props;
 ---
 
 <section class="py-24 bg-white">
@@ -16,18 +22,16 @@
 
           <!-- Trust badge -->
           <p class="text-sm font-semibold uppercase tracking-widest text-accent-400 mb-3">14 dagen gratis uitproberen</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-            Begin vandaag met<br />je ISO Project
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight" set:html={kop}></h2>
           <p class="mt-4 text-lg text-primary-100/90 max-w-md leading-relaxed">
-            Geen consultant nodig. Geen eindeloze spreadsheets. Gewoon een helder platform dat je stap voor stap begeleidt van gap analyse tot certificering.
+            {tekst}
           </p>
 
           <!-- Stat row -->
           <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/80">
             <div class="flex items-center gap-2">
               <svg class="w-4 h-4 text-blue-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              3 tot 5 maanden naar certificering
+              {eerstePunt}
             </div>
             <div class="flex items-center gap-2">
               <svg class="w-4 h-4 text-blue-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
