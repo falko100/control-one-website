@@ -20,7 +20,6 @@ interface Props {
   signalen?: Signaal[];
 }
 
-const standaardNormen = ['ISO 27001', 'ISO 9001', 'ISO 14001', 'ISO 45001', 'NEN 7510', 'NIS2', 'ISO 42001'];
 
 // Drie signalen naast het dashboard. Het volledige scherm is op heroformaat
 // niet te lezen; deze kaartjes wel, en ze dragen de kern van het verhaal.
@@ -50,8 +49,8 @@ const {
   kop2 = 'zonder bij nul te beginnen',
   ondertitel,
   intro = 'Je managementsysteem staat al klaar. Onze coach vertelt per stap wat je doet, de documenten zijn voorbereid en een ISO-expert denkt mee als je vastloopt.',
-  microcopy = 'Vanaf &euro; 134 per maand. 14 dagen gratis proberen.',
-  normen = standaardNormen,
+  microcopy = '',
+  normen = [],
   coachKop = 'Implementatiecoach &middot; ISO 27001',
   coachStappen = standaardStappen as CoachStap[],
   voortgang = { procent: 18, tekst: '6 van 33 stappen afgerond' },
@@ -116,13 +115,15 @@ const vertrouwen = [
             Doe de gratis quickscan
           </a>
         </div>
-        <p class="mt-4 text-sm text-white/80" set:html={microcopy}></p>
+        {microcopy && <p class="mt-4 text-sm text-white/80" set:html={microcopy}></p>}
 
-        <div class="mt-7 flex flex-wrap gap-1.5">
-          {normen.map((n) => (
-            <a href={'/' + n.toLowerCase().replace(/\s+/g, '-')} class="px-2.5 py-1 text-[10px] font-bold tracking-widest rounded-full border border-white/50 bg-white/15 text-white hover:bg-white/30 hover:border-white transition-colors">{n}</a>
-          ))}
-        </div>
+        {normen.length > 0 && (
+          <div class="mt-7 flex flex-wrap gap-1.5">
+            {normen.map((n) => (
+              <a href={'/' + n.toLowerCase().replace(/\s+/g, '-')} class="px-2.5 py-1 text-[10px] font-bold tracking-widest rounded-full border border-white/50 bg-white/15 text-white hover:bg-white/30 hover:border-white transition-colors">{n}</a>
+            ))}
+          </div>
+        )}
       </div>
 
       <!-- De coach in plaats van het dashboard: leesbaar op heroformaat, en hij laat
