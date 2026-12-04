@@ -1,0 +1,152 @@
+---
+// SCHETS van het nieuwe sjabloon voor de normpagina's, uitgewerkt voor ISO 9001.
+// Niet gelinkt, noindex en buiten de sitemap.
+//
+// Uitgangspunt: dezelfde klantreis als de nieuwe homepage, want een normpagina is
+// de landingspagina uit Google Ads. De bezoeker moet in volgorde kunnen beantwoorden:
+// wat krijg ik, wat lost het op, hoe werkt het, wat maakt het anders, wat kost het.
+// Alle normspecifieke inhoud staat in src/data/normpaginas.ts; een andere norm is
+// alleen een nieuw blok daar. De homepagecomponenten zijn instelbaar gemaakt en
+// tonen zonder instellingen gewoon de homepage.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import SchetsHero from '../components/schets/SchetsHero.astro';
+import SchetsHerkenning from '../components/schets/SchetsHerkenning.astro';
+import SchetsRoute from '../components/schets/SchetsRoute.astro';
+import SchetsNormPakket from '../components/schets/SchetsNormPakket.astro';
+import SchetsTemplates from '../components/schets/SchetsTemplates.astro';
+import SchetsNormUitleg from '../components/schets/SchetsNormUitleg.astro';
+import ConsultancyBlock from '../components/ConsultancyBlock.astro';
+import Testimonials from '../components/Testimonials.astro';
+import SchetsVergelijkingPrijs from '../components/schets/SchetsVergelijkingPrijs.astro';
+import SchetsNormFaq from '../components/schets/SchetsNormFaq.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+import { normpaginas } from '../data/normpaginas';
+
+const n = normpaginas['9001'];
+---
+
+<Layout
+  title="Schets normpagina ISO 9001 | Control One"
+  description="Interne schets van het nieuwe sjabloon voor de normpagina's."
+  noindex={true}
+>
+  <div class="schets-balk">
+    <span><strong>Schets normpagina.</strong> Nieuw sjabloon voor alle normpagina's, hier ingevuld voor {n.naam}.<span class="hidden sm:inline"> De oranje labels leggen per blok uit waarom het er staat.</span></span>
+    <button type="button" id="schets-toggle" aria-pressed="true">Toelichting verbergen</button>
+  </div>
+  <Header />
+  <main>
+
+    <!-- 1. HERO -->
+    <SchetsHero
+      visual="quickscan"
+      quickscanNorm={n.quickscanKey}
+      kicker={n.hero.kicker}
+      kop1={n.hero.kop1}
+      kop2={n.hero.kop2}
+      ondertitel={n.hero.ondertitel}
+      intro={n.hero.intro}
+    />
+    <div class="schets-tussen"><p class="schets-label">1 · Hero · zelfde opbouw als de homepage, met de norm in kop en kicker · de quickscan slaat de normvraag over, die is al beantwoord · vraag van de bezoeker: zit ik hier goed?</p></div>
+
+    <!-- 2. HERKENNING -->
+    <SchetsHerkenning kicker={n.herkenning.kicker} kop1={n.herkenning.kop1} kop2={n.herkenning.kop2} intro={n.herkenning.intro} paren={n.herkenning.paren}>
+      <p class="schets-label">2 · Herkenning · de vier vragen waarmee bedrijven aan {n.naam} beginnen, elk met het antwoord van Control One · vraag: wat lost het voor mij op?</p>
+    </SchetsHerkenning>
+
+    <!-- 3. ROUTE -->
+    <SchetsRoute kicker={n.route.kicker} kop1={n.route.kop1} kop2={n.route.kop2} stappen={n.route.stappen} norm={n.route.mini}>
+      <p class="schets-label">3 · Route · dezelfde vijf stappen als de homepage, met echte {n.naam}-coachstappen, een {n.naam}-document en {n.naam}-auditcijfers · vraag: hoe gaat het in zijn werk?</p>
+    </SchetsRoute>
+
+    <!-- 4. WAT JE KRIJGT -->
+    <SchetsNormPakket naam={n.naam} kop1={n.pakket.kop1} kop2={n.pakket.kop2} intro={n.pakket.intro} items={n.pakket.items}>
+      <p class="schets-label">4 · Wat je krijgt · nieuw · alles wat er voor {n.naam} in het abonnement zit, per onderdeel één zin en één feit · vraag: wat krijg ik precies?</p>
+    </SchetsNormPakket>
+
+    <!-- 5. TEMPLATES -->
+    <SchetsTemplates intro={n.templates.intro} docs={n.templates.docs} voorbeeld={n.templates.voorbeeld}>
+      <p class="schets-label">5 · Templates · het homepageblok met {n.naam}-documenten en een {n.naam}-voorbeeld · grootste tijdwinst, dus apart uitgelicht</p>
+    </SchetsTemplates>
+
+    <!-- 6. DE NORM IN GEWONE TAAL -->
+    <SchetsNormUitleg {...n.uitleg}>
+      <p class="schets-label">6 · {n.naam} in het kort · vervangt de lange uitleg met clausules · wat het certificaat oplevert, en wat de auditor wil zien met waar dat in Control One zit · versieband onderaan</p>
+    </SchetsNormUitleg>
+
+    <!-- 7. ONZE MENSEN -->
+    <div class="schets-tussen"><p class="schets-label">7 · Onze mensen · bestaand blok van de homepage · voor wie twijfelt of het zelf lukt</p></div>
+    <ConsultancyBlock />
+
+    <!-- 8. ERVARINGEN -->
+    <div class="schets-tussen"><p class="schets-label">8 · Ervaringen · bestaand blok · later bij voorkeur gefilterd op klanten met {n.naam}</p></div>
+    <Testimonials />
+
+    <!-- 9. VERGELIJKING EN PRIJS -->
+    <SchetsVergelijkingPrijs>
+      <p class="schets-label">9 · Vergelijking en prijs · bestaand homepageblok · vraag: wat kost het en waarom niet een adviseur of Excel?</p>
+    </SchetsVergelijkingPrijs>
+
+    <!-- 10. TWEEDE NORM EN FAQ -->
+    <SchetsNormFaq naam={n.naam} faq={n.faq} tweedeNorm={n.tweedeNorm}>
+      <p class="schets-label">10 · Tweede norm en FAQ · korte doorverwijzing naar verwante normen · vragen over {n.naam} in gewone taal, ook als FAQ-gegevens voor Google · diepere SEO-tekst kan hier onder een uitklapper of naar de kennisbank</p>
+    </SchetsNormFaq>
+
+    <CTA />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* Schetshulpmiddelen. Onderaan vastgezet, zodat de balk de vaste header niet afdekt. */
+  .schets-balk {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem;
+    padding: 0.5rem 1rem; font-size: 0.8125rem; line-height: 1.4; text-align: center;
+    background: #fef3c7; color: #78350f; border-top: 1px solid #f59e0b;
+  }
+  .schets-balk button { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
+  :global(.schets-label) {
+    display: inline-block; margin-bottom: 1.25rem; padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4;
+    color: #92400e; background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 0.5rem;
+  }
+  .schets-tussen { max-width: 80rem; margin: 0 auto; padding: 0.75rem 1.5rem 0; }
+  .schets-tussen .schets-label { margin-bottom: 0; }
+  :global(body.zonder-toelichting) :global(.schets-label),
+  :global(body.zonder-toelichting) .schets-tussen { display: none; }
+</style>
+
+<script>
+  const knop = document.getElementById('schets-toggle');
+  knop?.addEventListener('click', () => {
+    const uit = document.body.classList.toggle('zonder-toelichting');
+    knop.textContent = uit ? 'Toelichting tonen' : 'Toelichting verbergen';
+    knop.setAttribute('aria-pressed', String(!uit));
+  });
+
+  // Zelfde scroll-reveal als op de homepage.
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    els.forEach(el => {
+      const delay = parseInt(el.dataset.reveal || '0', 10) || 0;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(14px)';
+      el.style.transition = `opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
+    });
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement;
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => obs.observe(el));
+  })();
+</script>

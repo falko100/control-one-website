@@ -6,7 +6,7 @@ import Mini from './SchetsRouteMini.astro';
 const verloop = 'background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);';
 const vink = 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z';
 
-const stappen = [
+const standaardStappen = [
   {
     nr: 1, kort: 'Starten', moment: 'Dag 1', titel: 'Je stappenplan staat klaar',
     tekst: 'Zodra je inlogt, zie je je persoonlijke stappenplan. Je weet meteen wat je als eerste doet en wat daarna komt.',
@@ -49,6 +49,18 @@ const stappen = [
   },
 ];
 
+interface Stap { titel: string; tekst: string; usp: string; moment: string; kort: string }
+interface Props { kicker?: string; kop1?: string; kop2?: string; stappen?: Partial<Stap>[]; norm?: Record<string, any> }
+// Normpagina: eigen kop en per stap eventueel eigen tekst; `norm` gaat door naar de schermpjes.
+const {
+  kicker = 'De ISO-route',
+  kop1 = 'Jouw route naar ISO.',
+  kop2 = 'Stap voor stap.',
+  stappen: eigen = [],
+  norm,
+} = Astro.props;
+const stappen = standaardStappen.map((s, i) => ({ ...s, ...(eigen[i] ?? {}) }));
+
 ---
 
 <section id="iso-route" class="relative py-16 sm:py-20 overflow-hidden" style="background: linear-gradient(180deg, #eff8ff 0%, #f8fbff 100%);">
@@ -59,8 +71,8 @@ const stappen = [
   <div class="relative max-w-6xl mx-auto px-6">
     <slot />
     <div class="text-center mb-10" data-reveal="0">
-      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">De ISO-route</p>
-      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-950 leading-tight">Jouw route naar ISO. <span class="text-transparent bg-clip-text" style={verloop}>Stap voor stap.</span></h2>
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">{kicker}</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-950 leading-tight">{kop1} <span class="text-transparent bg-clip-text" style={verloop}>{kop2}</span></h2>
     </div>
 
     <!-- Stappenlijn -->
@@ -96,7 +108,7 @@ const stappen = [
             </div>
             <div class="relative min-w-0 px-6 sm:px-10 py-12 md:py-14 flex items-center justify-center overflow-hidden" style={`background:${s.kleur.vlak}`}>
               <div class="absolute inset-0 pointer-events-none opacity-30" style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.5) 0, transparent 40%), radial-gradient(circle at 90% 90%, rgba(255,255,255,.35) 0, transparent 45%);" aria-hidden="true"></div>
-              <div class="relative w-full max-w-sm route-zweef"><Mini mini={s.mini} /></div>
+              <div class="relative w-full max-w-sm route-zweef"><Mini mini={s.mini} norm={norm} /></div>
             </div>
           </div>
         ))}

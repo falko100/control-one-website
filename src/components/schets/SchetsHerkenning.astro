@@ -5,7 +5,7 @@
 // het origineel vervalt, die vertelt de ISO-route hierna. Cijfers die niet meer
 // kloppen (28 stappen, 120+ sjablonen, € 1.200 per dag) zijn eruit.
 const verloop = 'background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);';
-const paren = [
+const standaardParen = [
   {
     thema: 'Startpunt', vraag: 'Waar begin ik?',
     context: 'ISO telt tientallen eisen. Niemand vertelt je welke je eerst oppakt, en zo blijft het liggen.',
@@ -35,6 +35,17 @@ const paren = [
     module: 'Expert-chat', icoon: 'M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155',
   },
 ];
+interface Paar { thema: string; vraag: string; context: string; principe: string; band: string; kleur: string; module: string; icoon: string }
+interface Props { kicker?: string; kop1?: string; kop2?: string; intro?: string; paren?: Partial<Paar>[] }
+// Een normpagina geeft per thema eigen teksten mee; kleur, band en icoon komen van de standaard.
+const {
+  kicker = 'Onze aanpak',
+  kop1 = 'ISO helder en overzichtelijk,',
+  kop2 = 'in één platform.',
+  intro = 'Control One brengt alles wat je voor ISO nodig hebt samen op één plek.',
+  paren: eigen = [],
+} = Astro.props;
+const paren = standaardParen.map((p, i) => ({ ...p, ...(eigen[i] ?? {}) }));
 ---
 
 <section class="relative py-16 sm:py-20 overflow-hidden" style="background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);">
@@ -45,9 +56,9 @@ const paren = [
   <div class="relative max-w-7xl mx-auto px-6">
     <slot />
     <div class="max-w-3xl mx-auto text-center mb-10" data-reveal="0">
-      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Onze aanpak</p>
-      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-primary-950">ISO helder en overzichtelijk, <span class="text-transparent bg-clip-text" style={verloop}>in één platform.</span></h2>
-      <p class="mt-4 text-lg text-primary-900/70 leading-relaxed">Control One brengt alles wat je voor ISO nodig hebt samen op één plek.</p>
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">{kicker}</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-primary-950">{kop1} <span class="text-transparent bg-clip-text" style={verloop}>{kop2}</span></h2>
+      <p class="mt-4 text-lg text-primary-900/70 leading-relaxed">{intro}</p>
     </div>
 
     <ol class="visie-rij flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-6 px-6 lg:mx-0 lg:px-0 pt-1 pb-4 lg:pb-0">

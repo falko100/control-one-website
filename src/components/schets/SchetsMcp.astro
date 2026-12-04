@@ -185,8 +185,9 @@ const usps = [
       const max = rij.scrollWidth - rij.clientWidth;
       if (max <= 0) return;
       const top = rij.getBoundingClientRect().top;
-      // van onderin beeld (85%) tot bovenin beeld (20%) loopt de rij van begin tot eind
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - top) / (vh * 0.65)));
+      // Eerst staat Claude rustig in beeld; pas als de rij boven het midden van het
+      // scherm komt (50%) begint hij te schuiven, en bovenin (10%) is hij bij de laatste.
+      const p = Math.min(1, Math.max(0, (vh * 0.5 - top) / (vh * 0.4)));
       rij.style.scrollSnapType = 'none';
       rij.scrollLeft = p * max;
     });

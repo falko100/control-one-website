@@ -5,14 +5,18 @@
 import { vragen as alleVragen } from '../../data/quickscanVragen';
 // In de hero zonder "Weet ik nog niet" bij de normvraag: zo blijven er acht
 // tegels over in een rustig raster van vier rijen.
-const vragen = alleVragen.map((v) => v.id === 'norm'
+// Op een normpagina (prop `norm`, bijvoorbeeld '9001') is de normvraag al beantwoord:
+// die slaan we over en het antwoord gaat mee naar /quickscan.
+const { norm } = Astro.props as { norm?: string };
+const normOptie = norm ? alleVragen.find((v) => v.id === 'norm')?.opties.find((o) => o.key === norm) : undefined;
+const vragen = alleVragen.filter((v) => !(normOptie && v.id === 'norm')).map((v) => v.id === 'norm'
   ? { ...v, toelichting: 'Kies de norm waar je mee aan de slag wilt.', opties: v.opties.filter((o) => o.key !== 'onbekend') }
   : v);
 const totaal = vragen.length;
 ---
 
 <div class="relative">
-<div id="hq" class="relative rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 bg-white">
+<div id="hq" data-norm={normOptie?.key} data-norm-label={normOptie?.label} class="relative rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20 bg-white">
   <!-- Kop: donker, met titel en gesegmenteerde voortgang -->
   <div class="relative px-5 sm:px-6 pt-4 pb-4 text-white overflow-hidden" style="background: linear-gradient(135deg, #0e2470 0%, #196bd7 100%);">
     <div class="absolute -right-10 -top-16 w-48 h-48 rounded-full bg-accent-400/25 blur-2xl pointer-events-none" aria-hidden="true"></div>
@@ -22,7 +26,7 @@ const totaal = vragen.length;
           <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
         </span>
         <span class="min-w-0">
-          <span class="block text-sm font-bold leading-tight">Gratis quickscan</span>
+          <span class="block text-sm font-bold leading-tight">Gratis {normOptie ? `${normOptie.label}-quickscan` : 'quickscan'}</span>
           <span class="block text-[11px] text-white/65 leading-tight mt-0.5">2 minuten &middot; direct persoonlijk advies</span>
         </span>
       </div>
@@ -76,6 +80,7 @@ const totaal = vragen.length;
     const totaal = panels.length;
     const antwoorden: Record<string, string> = {};
     const labels: Record<string, string> = {};
+    if (root.dataset.norm) { antwoorden.norm = root.dataset.norm; labels.norm = root.dataset.normLabel || ''; }
     const nr = document.getElementById('hq-nr')!;
     const segs = [...root.querySelectorAll<HTMLElement>('.hq-seg')];
     const vorige = document.getElementById('hq-vorige')!;
@@ -127,7 +132,7 @@ const totaal = vragen.length;
     let golfTimer: number | undefined;
     let inBeeld = false;
     const golf = () => {
-      if (!inBeeld || Object.keys(antwoorden).length) return;
+      if (!inBeeld || Object.keys(antwoorden).length > (root.dataset.norm ? 1 : 0)) return;
       golfOpties.forEach((o, idx) => {
         o.classList.remove('hq-golf');
         o.style.animationDelay = `${idx * 90}ms`;
