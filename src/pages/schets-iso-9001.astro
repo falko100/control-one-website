@@ -35,31 +35,6 @@ const heroSignalen = [
   { label: 'Voortgang', labelKleur: 'text-primary-500', titel: 'Stap 16 van 38', balk: 39 },
 ];
 
-// ── Waarom ISO 9001: de aanleiding, met een link voor wie zich nog oriënteert ──
-const aanleidingen = [
-  {
-    kop: 'Je klant vraagt erom',
-    tekst: 'Opdrachtgevers willen zien dat je afspraken nakomt en fouten voorkomt. Een certificaat maakt dat in één keer duidelijk.',
-    link: 'Is ISO 9001 verplicht?', href: '/kennis/iso-9001/is-iso-9001-verplicht/',
-    chip: 'bg-primary-50 border-primary-200 text-primary-600',
-    icoon: 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z',
-  },
-  {
-    kop: 'Je wilt aanbestedingen winnen',
-    tekst: 'Bij steeds meer aanbestedingen en inkoopprocessen is ISO 9001 een eis, of levert het je de punten op die het verschil maken.',
-    link: 'Aanbestedingen winnen met ISO 9001', href: '/blog/iso-9001-aanbestedingen/',
-    chip: 'bg-violet-50 border-violet-200 text-violet-600',
-    icoon: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z',
-  },
-  {
-    kop: 'Je wilt grip op kwaliteit',
-    tekst: 'Minder fouten en klachten, en werkafspraken die iedereen kent. Ook zonder klant die erom vraagt levert dat direct iets op.',
-    link: 'Wat is ISO 9001 precies?', href: '/kennis/iso-9001/wat-is-iso-9001/',
-    chip: 'bg-emerald-50 border-emerald-200 text-emerald-600',
-    icoon: 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z',
-  },
-];
-
 // ── Herkenning en onze aanpak, in de opmaak van "Vragen die we vaak horen" ──
 const vragen = [
   { quote: 'Waar begin ik met de norm?', context: 'ISO 9001 telt tien hoofdstukken. Niemand vertelt je welke eis je eerst oppakt en wat je ervoor moet doen.' },
@@ -182,36 +157,10 @@ const faqSchema = {
       signalen={heroSignalen}
     />
 
-    <!-- 2. WAAROM ISO 9001 -->
-    <section class="py-20 border-b border-primary-100/60" style="background: linear-gradient(180deg, #eff8ff 0%, #f8fbff 100%);">
-      <div class="max-w-7xl mx-auto px-6">
-        <p class="schets-label">2 · Waarom ISO 9001 · de aanleiding in één oogopslag, met een link voor wie zich nog oriënteert · vervangt "Wat is ISO 9001?" en de vier voordelen</p>
-        <div class="max-w-2xl mx-auto text-center mb-12" data-reveal="0">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Waarom ISO 9001</p>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-950 leading-tight">Herken je <span class="text-transparent bg-clip-text" style={verloop}>jouw aanleiding?</span></h2>
-        </div>
-        <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {aanleidingen.map((a, i) => (
-            <div data-reveal={i * 110} class="flex flex-col rounded-2xl bg-white border border-primary-100 p-7 shadow-sm">
-              <span class:list={['w-12 h-12 rounded-2xl border flex items-center justify-center mb-5', a.chip]}>
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={a.icoon}/></svg>
-              </span>
-              <h3 class="text-lg font-bold text-primary-950 leading-snug">{a.kop}</h3>
-              <p class="mt-2 text-sm text-primary-900/65 leading-relaxed flex-1">{a.tekst}</p>
-              <a href={a.href} class="group mt-6 pt-5 border-t border-primary-100 inline-flex items-center gap-2 text-sm font-semibold text-primary-600 hover:text-primary-700">
-                {a.link}
-                <svg class="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={pijl}/></svg>
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. HERKENNING EN ONZE AANPAK -->
+    <!-- 2. HERKENNING EN ONZE AANPAK -->
     <section class="relative py-24 overflow-hidden bg-white">
       <div class="relative max-w-7xl mx-auto px-6">
-        <p class="schets-label">3 · Herkenning en onze aanpak · opmaak van "Vragen die we vaak horen", nu specifiek voor ISO 9001 · elke oplossing linkt door</p>
+        <p class="schets-label">2 · Herkenning en onze aanpak · opmaak van "Vragen die we vaak horen", nu specifiek voor ISO 9001 · elke oplossing linkt door</p>
         <div class="max-w-4xl mx-auto text-center mb-16 sm:mb-20" data-reveal="0">
           <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Herken je dit?</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-primary-950">
@@ -277,8 +226,8 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 4. ONS STAPPENPLAN -->
-    <div class="schets-tussen"><p class="schets-label">4 · Ons stappenplan voor ISO 9001 · de vijf fasen van de echte coach (38 stappen) · Control One centraal, elke stap linkt door</p></div>
+    <!-- 3. ONS STAPPENPLAN -->
+    <div class="schets-tussen"><p class="schets-label">3 · Ons stappenplan voor ISO 9001 · de vijf fasen van de echte coach (38 stappen) · Control One centraal, elke stap linkt door</p></div>
     <SchetsStappenplan
       stappen={stappen}
       kicker="Ons stappenplan"
@@ -288,10 +237,10 @@ const faqSchema = {
       strip={['Je doet het werk, wij bepalen de volgorde', 'Een ISO-expert denkt mee als je vastloopt']}
     />
 
-    <!-- 5. WAT ER KLAARSTAAT -->
+    <!-- 4. WAT ER KLAARSTAAT -->
     <section class="py-24 overflow-hidden border-t border-primary-100/60" style="background: linear-gradient(180deg, #eff8ff 0%, #f8fbff 100%);">
       <div class="max-w-7xl mx-auto px-6">
-        <p class="schets-label">5 · Wat er klaarstaat · opmaak van het sjablonenblok, met echte ISO 9001-documenten uit de portal</p>
+        <p class="schets-label">4 · Wat er klaarstaat · opmaak van het sjablonenblok, met echte ISO 9001-documenten uit de portal</p>
         <div class="grid lg:grid-cols-2 gap-16 items-center">
           <div class="min-w-0" data-reveal="0">
             <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Kant-en-klaar</p>
@@ -376,10 +325,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 6. ALLES OP ÉÉN PLEK -->
+    <!-- 5. ALLES OP ÉÉN PLEK -->
     <section class="py-24 bg-white">
       <div class="max-w-7xl mx-auto px-6">
-        <p class="schets-label">6 · Alles op één plek · vervangt de zes modules met clausulenummers, nu in uitkomsttaal · zes interne links</p>
+        <p class="schets-label">5 · Alles op één plek · vervangt de zes modules met clausulenummers, nu in uitkomsttaal · zes interne links</p>
         <div class="max-w-2xl mx-auto text-center mb-14" data-reveal="0">
           <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">In één systeem</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-950 leading-tight">Alles wat ISO 9001 vraagt, <span class="text-transparent bg-clip-text" style={verloop}>op één plek</span></h2>
@@ -404,10 +353,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 7. BEWIJS -->
+    <!-- 6. BEWIJS -->
     <section class="py-24 border-t border-primary-100/60" style="background: linear-gradient(180deg, #eff8ff 0%, #f8fbff 100%);">
       <div class="max-w-7xl mx-auto px-6">
-        <p class="schets-label">7 · Bewijs · alleen het klantverhaal dat te verifiëren is, naast de klantlogo's</p>
+        <p class="schets-label">6 · Bewijs · alleen het klantverhaal dat te verifiëren is, naast de klantlogo's</p>
         <div class="max-w-2xl mx-auto text-center mb-14" data-reveal="0">
           <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Ervaringen</p>
           <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Organisaties die <span class="text-transparent bg-clip-text" style={verloop}>zelf de regie pakken</span></h2>
@@ -448,14 +397,14 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 8. VERGELIJKING -->
-    <div class="schets-tussen"><p class="schets-label">8 · Alternatieven · dezelfde tabel als op de homepageschets</p></div>
+    <!-- 7. VERGELIJKING -->
+    <div class="schets-tussen"><p class="schets-label">7 · Alternatieven · dezelfde tabel als op de homepageschets</p></div>
     <SchetsVergelijking />
 
-    <!-- 9. MEER NORMEN EN NA HET CERTIFICAAT -->
+    <!-- 8. MEER NORMEN EN NA HET CERTIFICAAT -->
     <section class="py-24 border-t border-primary-100/60" style="background: linear-gradient(180deg, #eff8ff 0%, #f8fbff 100%);">
       <div class="max-w-7xl mx-auto px-6">
-        <p class="schets-label">9 · Verder kijken · combineren met andere normen, en de versie 2026 als geruststelling in plaats van als hoofdonderwerp</p>
+        <p class="schets-label">8 · Verder kijken · combineren met andere normen, en de versie 2026 als geruststelling in plaats van als hoofdonderwerp</p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="rounded-3xl bg-white border border-primary-100 shadow-sm p-7 sm:p-9 min-w-0" data-reveal="0">
             <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Meer normen, één systeem</p>
@@ -486,10 +435,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 10. PRIJS -->
+    <!-- 9. PRIJS -->
     <section class="py-24 bg-white">
       <div class="max-w-5xl mx-auto px-6">
-        <p class="schets-label">10 · Prijs · advertentiebezoekers zoeken dit als eerste · eerlijke proefvoorwaarden bij de knop</p>
+        <p class="schets-label">9 · Prijs · advertentiebezoekers zoeken dit als eerste · eerlijke proefvoorwaarden bij de knop</p>
         <div class="max-w-2xl mx-auto text-center mb-12" data-reveal="0">
           <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Prijzen</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-950 leading-tight">Eén vast bedrag, <span class="text-transparent bg-clip-text" style={verloop}>alles inbegrepen</span></h2>
@@ -527,10 +476,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 11. FAQ -->
+    <!-- 10. FAQ -->
     <section class="py-24 border-t border-primary-100/60" style="background: linear-gradient(180deg, #eff8ff 0%, #f8fbff 100%);">
       <div class="max-w-3xl mx-auto px-6">
-        <p class="schets-label">11 · Veelgestelde vragen over ISO 9001 · zichtbaar, en elk antwoord linkt door naar de kennisbank</p>
+        <p class="schets-label">10 · Veelgestelde vragen over ISO 9001 · zichtbaar, en elk antwoord linkt door naar de kennisbank</p>
         <div class="text-center mb-10" data-reveal="0">
           <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">Veelgestelde vragen</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-950 leading-tight">Vragen over <span class="text-transparent bg-clip-text" style={verloop}>ISO 9001</span></h2>
@@ -556,8 +505,8 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 12. VERDIEPING: KENNISBANK EN BLOG -->
-    <div class="schets-tussen"><p class="schets-label">12 · Verdieping · bestaande kennisbank- en blogblokken, voor wie zich verder oriënteert en voor de interne linkstructuur</p></div>
+    <!-- 11. VERDIEPING: KENNISBANK EN BLOG -->
+    <div class="schets-tussen"><p class="schets-label">11 · Verdieping · bestaande kennisbank- en blogblokken, voor wie zich verder oriënteert en voor de interne linkstructuur</p></div>
     <KennisClusterSection norm="iso-9001" normLabel="ISO 9001" uitgelicht={['wat-is-iso-9001', 'iso-9001-checklist', 'wat-kost-iso-9001-certificering', 'kwaliteitshandboek-schrijven', 'klanttevredenheid-meten', 'is-iso-9001-verplicht']} bgClass="bg-white" />
     <BlogClusterSection category="ISO 9001" normLabel="ISO 9001" limit={3} />
 
