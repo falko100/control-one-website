@@ -4,6 +4,10 @@
 // van een teamlid uitvoeren en via MCP samenkomen in één Control One. Iconen komen uit
 // @lobehub/icons (MIT), via jsDelivr. USP's naar het patroon van vergelijkbare platformen
 // (live inzicht, binnen je rechten, menselijke controle, standaard koppelen), maar ISO-specifiek.
+interface Props { pagina?: boolean }
+// pagina: als hero van /mcp (h1, ruimte onder de vaste header, knoppen). Anders het homepageblok met een link naar /mcp.
+const { pagina = false } = Astro.props;
+const Kop = pagina ? 'h1' : 'h2';
 const verloop = 'background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);';
 const vink = 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z';
 const ICON = 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.40.0/icons/';
@@ -21,7 +25,7 @@ const usps = [
 ];
 ---
 
-<section class="relative py-20 sm:py-28 overflow-hidden" style="background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);">
+<section class:list={['relative overflow-hidden', pagina ? 'pt-32 sm:pt-36 pb-20 sm:pb-28' : 'py-20 sm:py-28']} style="background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);">
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <div class="absolute left-1/2 top-[45%] -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-accent-400/15 blur-3xl"></div>
   </div>
@@ -35,9 +39,23 @@ const usps = [
         <span class="rounded-full bg-primary-600 text-white text-[10px] font-bold px-1.5 py-0.5">Nieuw</span>
         Control One MCP
       </p>
-      <h2 class="mt-5 text-4xl sm:text-5xl font-bold tracking-[-0.02em] text-primary-950 leading-[1.05]">Vraag het je AI. <span class="text-transparent bg-clip-text" style={verloop}>Het antwoord komt uit Control One.</span></h2>
+      <Kop class="mt-5 text-4xl sm:text-5xl font-bold tracking-[-0.02em] text-primary-950 leading-[1.05]">Vraag het je AI. <span class="text-transparent bg-clip-text" style={verloop}>Het antwoord komt uit Control One.</span></Kop>
       <p class="mt-5 text-lg text-primary-900/65 leading-relaxed">Met de Control One MCP koppel je Claude, ChatGPT, Gemini of Copilot aan je eigen ISO-systeem. Je assistent kijkt mee in Control One en werkt er samen met je in.</p>
       <p class="mt-3 text-sm text-primary-900/50">MCP (Model Context Protocol) is de open standaard waarmee AI-assistenten veilig met software samenwerken.</p>
+      {pagina ? (
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="https://app.control-one.nl/register" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white rounded-xl shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-px" style="background: linear-gradient(135deg, #2d5fa8, #2554a0);">
+            Gratis starten &middot; 14 dagen
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#koppelen" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-800 bg-white ring-1 ring-primary-200 hover:ring-primary-400 rounded-xl shadow-sm transition-all">Zo koppel je het</a>
+        </div>
+      ) : (
+        <a href="/mcp" class="mt-6 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-primary-600 hover:text-primary-800">
+          Meer over de Control One MCP
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      )}
     </div>
 
     <!-- visual: vier assistenten, één Control One -->
