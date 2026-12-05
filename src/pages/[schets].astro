@@ -4,6 +4,8 @@
 // Nieuwe schets: component in src/schetsen/ en hieronder een regel erbij.
 import SchetsNormpagina from '../schetsen/SchetsNormpagina.astro';
 import SchetsIso9001 from '../schetsen/SchetsIso9001.astro';
+import SchetsKantoor from '../schetsen/SchetsKantoor.astro';
+import SchetsOverOns from '../schetsen/SchetsOverOns.astro';
 
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
@@ -11,6 +13,8 @@ export function getStaticPaths() {
     { params: { schets: 'schets-normpagina' }, props: { norm: '9001' } },
     ...['27001', '14001', '45001', '7510', 'nis2', '42001'].map((k) => ({ params: { schets: `schets-normpagina-${k}` }, props: { norm: k } })),
     { params: { schets: 'schets-iso-9001' } },
+    { params: { schets: 'schets-kantoor' } },
+    { params: { schets: 'schets-over-ons' } },
   ];
 }
 const { schets } = Astro.params;
@@ -19,3 +23,5 @@ const { norm } = Astro.props as { norm?: string };
 
 {schets?.startsWith('schets-normpagina') && <SchetsNormpagina norm={norm} />}
 {schets === 'schets-iso-9001' && <SchetsIso9001 />}
+{schets === 'schets-kantoor' && <SchetsKantoor />}
+{schets === 'schets-over-ons' && <SchetsOverOns />}
