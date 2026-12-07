@@ -6,6 +6,12 @@ import SchetsNormpagina from '../schetsen/SchetsNormpagina.astro';
 import SchetsIso9001 from '../schetsen/SchetsIso9001.astro';
 import SchetsKantoor from '../schetsen/SchetsKantoor.astro';
 import SchetsOverOns from '../schetsen/SchetsOverOns.astro';
+// Oude test- en previewpagina's, vroeger live op hun eigen URL; nu alleen nog lokaal.
+import Test_hero1 from '../schetsen/Test_hero1.astro';
+import Test_ads_preview from '../schetsen/Test_ads_preview.astro';
+import Test_test_fotos from '../schetsen/Test_test_fotos.astro';
+import Test_test_propositie from '../schetsen/Test_test_propositie.astro';
+import Test_test_features_concepts from '../schetsen/Test_test_features_concepts.astro';
 
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
@@ -15,6 +21,11 @@ export function getStaticPaths() {
     { params: { schets: 'schets-iso-9001' } },
     { params: { schets: 'schets-kantoor' } },
     { params: { schets: 'schets-over-ons' } },
+    { params: { schets: 'hero1' } },
+    { params: { schets: 'ads-preview' } },
+    { params: { schets: 'test-fotos' } },
+    { params: { schets: 'test-propositie' } },
+    { params: { schets: 'test-features-concepts' } },
   ];
 }
 const { schets } = Astro.params;
@@ -25,3 +36,8 @@ const { norm } = Astro.props as { norm?: string };
 {schets === 'schets-iso-9001' && <SchetsIso9001 />}
 {schets === 'schets-kantoor' && <SchetsKantoor />}
 {schets === 'schets-over-ons' && <SchetsOverOns />}
+{schets === 'hero1' && <Test_hero1 />}
+{schets === 'ads-preview' && <Test_ads_preview />}
+{schets === 'test-fotos' && <Test_test_fotos />}
+{schets === 'test-propositie' && <Test_test_propositie />}
+{schets === 'test-features-concepts' && <Test_test_features_concepts />}

@@ -19,7 +19,7 @@ Control One richt zich op het Nederlandse MKB dat:
 ## Belangrijkste functies
 
 ### Implementatiecoach
-28 concrete stappen die een organisatie door het volledige ISO 27001-implementatietraject leiden. Elke stap bevat:
+Per norm een vaste reeks concrete stappen (voor ISO 27001 zijn dat er 33) die een organisatie door het volledige implementatietraject leiden. Elke stap bevat:
 - uitleg in duidelijke taal,
 - kant-en-klare sjablonen,
 - checkvragen om voortgang te bewaken,
@@ -137,7 +137,7 @@ Actuele prijzen: https://control-one.nl/pricing
 - Naam: Control One
 - Hoofdkantoor: Twekkeler Es 42, 7547 SM Enschede, Nederland
 - Email: info@control-one.nl
-- LinkedIn: https://www.linkedin.com/company/control-one
+- LinkedIn: https://www.linkedin.com/company/control-one-nl
 - Taal: Nederlands
 - Regio: Nederland (MKB)
 
@@ -161,7 +161,7 @@ Actuele prijzen: https://control-one.nl/pricing
 ## Veelgestelde vragen
 
 **Hoe lang duurt een ISO 27001-implementatie?**
-Een realistisch traject voor het MKB is 3 tot 6 maanden tot de externe certificeringsaudit. Met Control One's 28-stappen coach is dat traject gestructureerd en beheersbaar zonder externe consultant.
+Hoe lang een traject duurt, hangt af van de organisatie en van wat er al ligt; de gratis quickscan geeft een inschatting. Met de coach van Control One is dat traject gestructureerd en beheersbaar zonder externe consultant.
 
 **Kan ik ISO 27001 behalen zonder consultant?**
 Ja. Control One is specifiek ontworpen om organisaties zelfstandig door de implementatie te leiden met sjablonen, uitleg en checkvragen per stap. Veel klanten behalen certificering zonder externe consultant.

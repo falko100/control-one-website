@@ -14,14 +14,15 @@ const phases = [
     dot: 'bg-blue-500',
     text: 'text-blue-700',
     steps: [
-      { num: '01', title: 'Kennis opdoen over ISO 27001', desc: 'Begrijp de norm en wat er van je verwacht wordt.' },
-      { num: '02', title: 'Management betrokkenheid & steun', desc: 'Zorg dat de directie volledig achter het project staat.' },
-      { num: '03', title: 'Implementatieteam opstellen', desc: 'Stel een team samen en verdeel de rollen.' },
-      { num: '04', title: 'Toepassingsgebied (scope) bepalen', desc: 'Definieer welke delen van je organisatie onder het ISMS vallen.' },
-      { num: '05', title: 'ISO checklist uitvoeren (gap analyse)', desc: 'Breng in kaart waar je staat ten opzichte van de norm.' },
-      { num: '06', title: 'Projectplanning opstellen', desc: 'Maak een realistisch implementatieplan met mijlpalen.' },
-      { num: '07', title: 'Plan van aanpak uitwerken', desc: 'Werk het actieplan uit volgens de PDCA-cyclus.' },
-      { num: '08', title: 'Personeel informeren en trainen', desc: 'Zorg dat iedereen de basis van informatiebeveiliging begrijpt.' },
+      { num: '01', title: 'Welkom bij de coach', desc: 'Zo werkt de coach, en zo haal je er het meeste uit.' },
+      { num: '02', title: 'Kennis opdoen over ISO 27001', desc: 'Begrijp de norm en wat er van je verwacht wordt.' },
+      { num: '03', title: 'Betrokkenheid van de directie', desc: 'Zorg dat de directie volledig achter het project staat.' },
+      { num: '04', title: 'Implementatieteam opstellen', desc: 'Stel een team samen en verdeel de rollen.' },
+      { num: '05', title: 'Toepassingsgebied (scope) bepalen', desc: 'Bepaal welke delen van je organisatie onder het ISMS vallen.' },
+      { num: '06', title: 'ISO checklist uitvoeren (gap analyse)', desc: 'Breng in kaart waar je staat ten opzichte van de norm.' },
+      { num: '07', title: 'Projectplanning opstellen', desc: 'Maak een realistische planning met mijlpalen.' },
+      { num: '08', title: 'Plan van aanpak uitwerken', desc: 'Leg vast waarom, hoe en wanneer je ISO 27001 invoert.' },
+      { num: '09', title: 'Personeel informeren en trainen', desc: 'Zorg dat iedereen de basis van informatiebeveiliging kent.' },
     ],
   },
   {
@@ -31,30 +32,35 @@ const phases = [
     dot: 'bg-emerald-500',
     text: 'text-emerald-700',
     steps: [
-      { num: '09', title: 'Context van de organisatie (H4)', desc: 'Beschrijf je organisatie, stakeholders en eisen.' },
-      { num: '10', title: 'Leiderschap en beleid (H5)', desc: 'Stel het beleid op en definieer rollen.' },
-      { num: '11', title: 'Planning (H6)', desc: 'Definieer doelstellingen en plan de risicobehandeling.' },
-      { num: '12', title: 'Ondersteuning (H7)', desc: 'Regel middelen, competenties en documentbeheer.' },
-      { num: '13', title: 'Risicoanalyse uitvoeren', desc: 'Identificeer, analyseer en evalueer informatiebeveiligingsrisico\'s.' },
-      { num: '14', title: 'Verklaring van toepasselijkheid', desc: 'Bepaal welke Annex A maatregelen van toepassing zijn.' },
-      { num: '15', title: 'Maatregelen implementeren (H8)', desc: 'Implementeer alle geselecteerde maatregelen (Annex A).' },
-      { num: '16', title: 'Het handboek schrijven', desc: 'Stel het centrale ISMS-handboek op.' },
-      { num: '17', title: 'Leveranciersbeoordeling uitvoeren', desc: 'Beoordeel en beheers de risico\'s van je leveranciers.' },
-      { num: '18', title: 'Beveiligingsincidenten beheren', desc: 'Richt het proces voor incidentmanagement in.' },
+      { num: '10', title: 'Context van de organisatie (H4)', desc: 'Beschrijf je organisatie, de omgeving en de scope.' },
+      { num: '11', title: 'Belanghebbenden en hun eisen', desc: 'Bepaal wie er belang heeft bij je ISMS en wat zij eisen.' },
+      { num: '12', title: 'Leiderschap en beleid (H5)', desc: 'Stel het beleid op en leg rollen en taken vast.' },
+      { num: '13', title: 'Planning (H6)', desc: 'Kies je risicomethode en plan de risicobehandeling.' },
+      { num: '14', title: 'Doelstellingen vaststellen', desc: 'Stel meetbare doelen voor informatiebeveiliging vast.' },
+      { num: '15', title: 'Ondersteuning (H7)', desc: 'Regel middelen, competenties, communicatie en documentbeheer.' },
+      { num: '16', title: 'Risicoanalyse uitvoeren', desc: "Breng risico's in kaart en beoordeel kans en impact." },
+      { num: '17', title: 'Kansenregister', desc: "Leg ook de kansen vast, naast de risico's." },
+      { num: '18', title: 'Verklaring van toepasselijkheid', desc: 'Bepaal welke van de 93 Annex A-maatregelen gelden.' },
+      { num: '19', title: 'Maatregelen invoeren (H8)', desc: 'Voer de gekozen maatregelen in en beschrijf hoe.' },
+      { num: '20', title: 'Het handboek samenstellen', desc: 'Maak het ISMS-handboek compleet en laat het vaststellen.' },
+      { num: '21', title: 'Leveranciers beoordelen', desc: 'Beoordeel leveranciers die bij je data of systemen kunnen.' },
+      { num: '22', title: 'Incidenten beheren', desc: 'Richt in hoe je incidenten meldt, onderzoekt en oplost.' },
+      { num: '23', title: 'Evaluatie van de prestaties (H9)', desc: 'Bepaal hoe je meet of je ISMS werkt.' },
     ],
   },
   {
-    name: 'Check & Verbeter',
+    name: 'Check',
     subtitle: 'Evalueren en bijsturen',
     color: 'from-amber-50 to-amber-100/40 border-amber-100',
     dot: 'bg-amber-500',
     text: 'text-amber-700',
     steps: [
-      { num: '19', title: 'Evaluatie van prestaties (H9)', desc: 'Monitor, meet en evalueer je ISMS.' },
-      { num: '20', title: 'Interne audit uitvoeren', desc: 'Laat een onafhankelijke interne audit uitvoeren.' },
-      { num: '21', title: 'Directiebeoordeling', desc: 'Laat de directie het ISMS formeel beoordelen.' },
-      { num: '22', title: 'CPAR\'s: corrigerende maatregelen', desc: 'Pak afwijkingen aan met gestructureerde verbeteracties.' },
-      { num: '23', title: 'Verbetering (H10)', desc: 'Implementeer continue verbetering in je ISMS.' },
+      { num: '24', title: 'Interne audit uitvoeren', desc: 'Toets je ISMS en leg de bevindingen vast.' },
+      { num: '25', title: 'Directiebeoordeling', desc: 'Laat de directie het ISMS formeel beoordelen.' },
+      { num: '26', title: 'Afwijkingen registreren', desc: 'Leg afwijkingen vast met correctie en oorzaak.' },
+      { num: '27', title: 'Corrigerende maatregelen (CPAR)', desc: 'Pak de oorzaak van afwijkingen structureel aan.' },
+      { num: '28', title: 'Verbetering (H10)', desc: 'Beschrijf hoe je organisatie blijft verbeteren.' },
+      { num: '29', title: 'Herhaal de ISO checklist', desc: 'Meet je voortgang ten opzichte van de nulmeting.' },
     ],
   },
   {
@@ -64,20 +70,19 @@ const phases = [
     dot: 'bg-violet-500',
     text: 'text-violet-700',
     steps: [
-      { num: '24', title: 'Herhaal de ISO checklist', desc: 'Controleer of alles compleet en correct is.' },
-      { num: '25', title: 'Kies een certificeerder', desc: 'Selecteer een geaccrediteerde certificatie-instelling.' },
-      { num: '26', title: 'Externe audit', desc: 'Bereid je voor op en doorloop de certificeringsaudit.' },
+      { num: '30', title: 'Kies een certificeerder', desc: 'Selecteer een geaccrediteerde certificerende instelling.' },
+      { num: '31', title: 'Externe audit', desc: 'Bereid je voor en doorloop de certificeringsaudit.' },
     ],
   },
   {
-    name: 'Onderhouden',
+    name: 'Verbeter',
     subtitle: 'Blijvend compliant',
     color: 'from-primary-50 to-primary-100/40 border-primary-100',
     dot: 'bg-primary-500',
     text: 'text-primary-700',
     steps: [
-      { num: '27', title: 'Continu verbeteren', desc: 'Onderhoud en verbeter je ISMS structureel na certificering.' },
-      { num: '28', title: 'Voorbereiden hercertificering', desc: 'Plan en onderhoud het ISMS richting hercertificering.' },
+      { num: '32', title: 'Periodieke taken vastleggen', desc: 'Leg terugkerende verplichtingen vast met eigenaar en deadline.' },
+      { num: '33', title: 'Continu verbeteren', desc: 'Houd je ISMS na het certificaat actueel en sterk.' },
     ],
   },
 ];
@@ -94,8 +99,8 @@ const breadcrumbSchema = {
 ---
 
 <Layout
-  title="Implementatiecoach — 28-stappen ISO 27001 | Control One"
-  description="Stapsgewijze ISO-implementatiegids met 28 concrete stappen. Per stap uitleg, sjablonen, checkvragen en directe koppeling naar documenten, risico's en maatregelen."
+  title="Implementatiecoach voor ISO 27001 en meer | Control One"
+  description="Stapsgewijze ISO-implementatiegids, voor ISO 27001 in 33 concrete stappen. Per stap uitleg, sjablonen, checkvragen en directe koppeling naar documenten, risico's en maatregelen."
   jsonLd={breadcrumbSchema}
 >
   <Header />
@@ -114,7 +119,7 @@ const breadcrumbSchema = {
               Je persoonlijke<br/><span class="text-amber-400">ISO-implementatiegids</span>
             </h1>
             <p class="mt-6 text-lg text-primary-300/80 leading-relaxed">
-              De Coach leidt je langs 28 stappen in een vaste, logische volgorde. Elke stap legt uit wat je moet doen, waarom, en welke documenten, risico's of maatregelen je in de portal bijwerkt — zodat je nooit hoeft te raden waar je bent.
+              De Coach leidt je stap voor stap in een vaste, logische volgorde, voor ISO 27001 in 33 stappen. Elke stap legt uit wat je moet doen, waarom, en welke documenten, risico's of maatregelen je in de portal bijwerkt — zodat je nooit hoeft te raden waar je bent.
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-medium text-white/80">
               <div class="flex items-center gap-2">
@@ -123,7 +128,7 @@ const breadcrumbSchema = {
               </div>
               <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-amber-300/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                28 concrete stappen
+                33 stappen voor ISO 27001
               </div>
               <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-amber-300/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -170,7 +175,7 @@ const breadcrumbSchema = {
         <div class="rounded-2xl border border-primary-100 bg-gradient-to-b from-primary-50/40 to-white p-6 sm:p-8">
           <div class="flex items-center justify-between mb-3 text-xs font-semibold text-primary-500">
             <span>ISO 27001 voortgang</span>
-            <span class="text-primary-950">18 / 28 stappen</span>
+            <span class="text-primary-950">18 / 33 stappen</span>
           </div>
           <div class="h-2 rounded-full bg-primary-100 overflow-hidden mb-6">
             <div class="h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full" style="width: 64%"></div>
@@ -188,12 +193,12 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <!-- All 28 steps grouped by phase -->
+    <!-- Alle stappen voor ISO 27001, per fase -->
     <section class="py-24 bg-primary-50/30">
       <div class="max-w-7xl mx-auto px-6">
         <div class="max-w-2xl mx-auto text-center mb-14">
           <p class="text-sm font-semibold tracking-wide uppercase text-primary-600 mb-3">Van start tot hercertificering</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Alle 28 stappen, <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);">in vijf fases</span></h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-primary-950 tracking-tight">Alle 33 stappen voor ISO 27001, <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, #0e2470 0%, #196bd7 50%, #01a2e8 100%);">in vijf fases</span></h2>
           <p class="mt-4 text-lg text-primary-900/75">Elke stap bevat uitleg, sjablonen, checkvragen en een directe koppeling naar de documenten, risico's en maatregelen in de portal.</p>
         </div>
         <div class="space-y-8 max-w-6xl mx-auto">
@@ -228,7 +233,7 @@ const breadcrumbSchema = {
     <DemoCta
       module="Coach"
       title="Benieuwd hoe de Coach je begeleidt?"
-      description="Stap door een interactieve rondleiding en zie precies hoe de coach je per fase door de 28 stappen leidt — met checkvragen, sjablonen en directe portal-koppelingen."
+      description="Stap door een interactieve rondleiding en zie precies hoe de coach je per fase door de stappen leidt — met checkvragen, sjablonen en directe portal-koppelingen."
       ctaText="Bekijk de live demo"
       urlPath="coach / fase-2"
       accentBg="bg-amber-500"
@@ -253,7 +258,7 @@ const breadcrumbSchema = {
                 03
               </div>
               <div>
-                <p class="text-[10px] font-bold uppercase tracking-widest text-amber-700 mb-1">Voorbereiding · Stap 3 van 28</p>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-amber-700 mb-1">Voorbereiding · Stap 3 van 33</p>
                 <h3 class="text-xl font-bold text-primary-950">Het Implementatieteam Opstellen</h3>
                 <p class="text-xs text-primary-500 mt-0.5">Geschatte doorlooptijd: 1–2 weken</p>
               </div>

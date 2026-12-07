@@ -6,7 +6,7 @@ Control One is gevestigd in Enschede (Nederland) en wordt aangeboden in het Nede
 
 ## Kernfuncties
 
-- [Implementatiecoach](https://control-one.nl/coach): 28-stappen begeleiding voor ISO 27001 met sjablonen, checkvragen en directe koppeling naar documenten en maatregelen.
+- [Implementatiecoach](https://control-one.nl/coach): stapsgewijze begeleiding per norm (33 stappen voor ISO 27001) met sjablonen, checkvragen en directe koppeling naar documenten en maatregelen.
 - [Risicoanalyse](https://control-one.nl/risicoanalyse): identificeer, beoordeel en behandel risico's met een gestructureerde methodiek (kans × impact-matrix) en gekoppelde maatregelen.
 - [Maatregelen (Annex A)](https://control-one.nl/maatregelen): beheer van de 93 Annex A-maatregelen uit ISO 27001:2022, met status, owner en documentatie.
 - [Documentbeheer](https://control-one.nl/documenten): centraal beheer van beleidsdocumenten, procedures en records met versioning en goedkeuring.
@@ -54,7 +54,7 @@ De publieke kennisbank op https://control-one.nl/kennis/ bevat vrij toegankelijk
 - Naam: Control One
 - Adres: Twekkeler Es 42, 7547 SM Enschede, Nederland
 - Email: info@control-one.nl
-- LinkedIn: https://www.linkedin.com/company/control-one
+- LinkedIn: https://www.linkedin.com/company/control-one-nl
 - Talen: Nederlands
 - Doelgroep: MKB in Nederland
 

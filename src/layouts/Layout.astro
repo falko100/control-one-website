@@ -83,7 +83,7 @@ const organizationSchema = {
     areaServed: 'NL',
   },
   sameAs: [
-    'https://www.linkedin.com/company/control-one',
+    'https://www.linkedin.com/company/control-one-nl',
   ],
 };
 
@@ -135,12 +135,6 @@ const allSchemas: Record<string, unknown>[] = [
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Control One" />
     <meta property="og:locale" content="nl_NL" />
-
-    <!-- Twitter / X Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Google Search Console verificatie -->
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
