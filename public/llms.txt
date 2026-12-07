@@ -27,7 +27,7 @@ De publieke kennisbank op https://control-one.nl/kennis/ bevat vrij toegankelijk
 
 - [ISO 27001](https://control-one.nl/iso-27001) — Informatiebeveiliging (ISO/IEC 27001:2022, inclusief 93 Annex A-maatregelen)
 - [ISO 9001](https://control-one.nl/iso-9001) — Kwaliteitsmanagement (ISO 9001:2026, de zesde editie; clausule 6.1 gesplitst in 6.1.2 en 6.1.3, clausule 10.3 opgegaan in 10.1)
-- [ISO 14001](https://control-one.nl/iso-14001) — Milieumanagement (ISO 14001:2015)
+- [ISO 14001](https://control-one.nl/iso-14001) — Milieumanagement (ISO 14001:2026)
 - [ISO 45001](https://control-one.nl/iso-45001) — Arbo & Veiligheid (ISO 45001:2018)
 - [NEN 7510](https://control-one.nl/nen-7510) — Informatiebeveiliging in de zorg (NEN 7510-1:2024, uitgelijnd op ISO 27001:2022, met 12 zorgspecifieke A9-maatregelen)
 - [NIS2](https://control-one.nl/nis2) — Cyberbeveiligingswet (EU-richtlijn 2022/2555; wetgeving, geen certificering: registratie, zorgplicht en meldplicht 24 uur / 72 uur / 1 maand)

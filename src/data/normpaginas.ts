@@ -210,7 +210,7 @@ export const normpaginas: Record<string, any> = {
       ],
       auditorKop: 'Wat de auditor wil zien', auditorIntro: 'Kort gezegd: dat je je milieu-impact kent, en laat zien wat je eraan doet.',
       auditor: [['Een milieubeleid met doelen', 'Vooringevuld in de templates'], ['Je milieuaspecten in kaart', 'In het register milieuaspecten'], ['Je wettelijke verplichtingen', 'Met bewijs per verplichting'], ['Interne audit en directiebeoordeling', 'Met procedure en agenda']],
-      versie: { titel: 'Gebaseerd op ISO 14001:2015', tekst: 'Control One volgt de huidige versie van de norm, met de twee registers die de kern ervan vormen: je milieuaspecten en je wettelijke verplichtingen.' },
+      versie: { titel: 'Al klaar voor ISO 14001:2026', tekst: 'Control One volgt de nieuwe versie van de norm, met de twee registers die de kern ervan vormen: je milieuaspecten en je wettelijke verplichtingen. Heb je een certificaat op de versie van 2015? Dat blijft geldig tot 30 april 2029.' },
     },
     portal: ['Coach met 32 stappen', 'Register milieuaspecten', 'Register wettelijke verplichtingen', "Risico's en kansen", ...portalBasis],
     faq: [

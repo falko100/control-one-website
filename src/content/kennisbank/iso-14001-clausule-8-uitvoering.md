@@ -21,11 +21,11 @@ Clausule 8 van ISO 14001, "Uitvoering", is waar de plannen uit clausule 6 het ec
 
 Stel de processen vast die nodig zijn om aan de eisen van het systeem te voldoen en de acties uit 6.1 en 6.2 uit te voeren, en beheers ze: criteria per proces, beheersing volgens die criteria, en documentatie voor zover nodig om vertrouwen te geven dat processen zijn uitgevoerd zoals gepland. Beheers ook geplande veranderingen, beoordeel onbedoelde veranderingen en neem waar nodig actie.
 
-Kenmerkend voor 14001 is het **levenscyclusperspectief** in de uitvoering: milieueisen meenemen in ontwerp en ontwikkeling, milieueisen stellen bij inkoop (sluit aan op de leveranciersbeheersing), uitbestede processen beheersen of beïnvloeden, en waar relevant informatie meegeven over transport, gebruik, verwerking en afdanking van producten.
+Kenmerkend voor 14001 is het **levenscyclusperspectief** in de uitvoering: milieueisen meenemen in ontwerp en ontwikkeling, milieueisen stellen bij inkoop (sluit aan op de leveranciersbeheersing), extern geleverde processen, producten en diensten beheersen of beïnvloeden, met een vastgelegde mate van beheersing, en waar relevant informatie meegeven over transport, gebruik, verwerking en afdanking van producten.
 
 ## 8.2: Voorbereiding en reactie op noodsituaties
 
-Richt processen in voor de noodsituaties uit 6.1.1: bereid reactiemaatregelen voor om milieuschade te voorkomen of te beperken, reageer op werkelijke noodsituaties, neem maatregelen passend bij de omvang, test de plannen periodiek waar uitvoerbaar (oefeningen), evalueer en herzie na tests en incidenten, en informeer en train de relevante medewerkers en waar nodig externe partijen zoals de brandweer en omwonenden.
+Richt processen in voor de noodsituaties uit 6.1: bereid reactiemaatregelen voor om milieuschade te voorkomen of te beperken, reageer op werkelijke noodsituaties, neem maatregelen passend bij de omvang, test de plannen periodiek waar uitvoerbaar (oefeningen), evalueer en herzie na tests en incidenten, en informeer en train de relevante medewerkers en waar nodig externe partijen zoals de brandweer en omwonenden.
 
 ## Waar let de auditor op?
 

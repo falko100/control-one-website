@@ -19,7 +19,7 @@ Steeds meer MKB-bedrijven kiezen voor ISO 14001 — niet alleen vanwege klantver
 
 ## Fase 1: Context en scope vaststellen
 
-Elke implementatie begint bij clausule 4 van ISO 14001:2015: het begrijpen van de context van je organisatie. Dit betekent dat je in kaart brengt welke interne en externe factoren van invloed zijn op je milieuprestaties en welke eisen je belanghebbenden stellen.
+Elke implementatie begint bij clausule 4 van ISO 14001:2026: het begrijpen van de context van je organisatie. Dit betekent dat je in kaart brengt welke interne en externe factoren van invloed zijn op je milieuprestaties en welke eisen je belanghebbenden stellen.
 
 Stel jezelf de volgende vragen:
 - In welke sector opereert je en welke milieuwetgeving is van toepassing?

@@ -126,7 +126,6 @@ const stappen = standaardStappen.map((s, i) => ({ ...s, ...(eigen[i] ?? {}) }));
     const panelen = [...root.querySelectorAll<HTMLElement>('.route-paneel')];
     const voortgang = root.querySelector<HTMLElement>('.route-voortgang')!;
     let actief = 0;
-    let timer: number | undefined;
 
     function toon(i: number) {
       actief = i;
@@ -156,19 +155,19 @@ const stappen = standaardStappen.map((s, i) => ({ ...s, ...(eigen[i] ?? {}) }));
       voortgang.style.width = (i / (tabs.length - 1)) * 80 + '%';
     }
 
+    // De blauwe balk loopt in 3,8 seconde vol; is hij vol, dan volgt de volgende stap.
+    // Pauzeren zet de balk stil op zijn plek, hervatten laat hem verder lopen.
     const timerBalk = root.querySelector<HTMLElement>('.route-timer > div')!;
-    function loopBalk() {
+    let anim: Animation | undefined;
+    function cyclus() {
       timerBalk.getAnimations().forEach((a) => a.cancel());
-      if (!timer) { timerBalk.style.width = '0'; return; }
-      timerBalk.animate([{ width: '0%' }, { width: '100%' }], { duration: 3800, easing: 'linear' });
+      anim = timerBalk.animate([{ width: '0%' }, { width: '100%' }], { duration: 3800, easing: 'linear', fill: 'forwards' });
+      anim.onfinish = () => { toon((actief + 1) % tabs.length); cyclus(); };
     }
-
-    function start() {
-      stop();
-      timer = window.setInterval(() => { toon((actief + 1) % tabs.length); loopBalk(); }, 3800);
-      loopBalk();
-    }
-    function stop() { if (timer) window.clearInterval(timer); timer = undefined; loopBalk(); }
+    function start() { cyclus(); }
+    function stop() { timerBalk.getAnimations().forEach((a) => a.cancel()); anim = undefined; timerBalk.style.width = '0'; }
+    function pauzeer() { if (anim && anim.playState === 'running') anim.pause(); }
+    function hervat() { if (anim && anim.playState === 'paused') anim.play(); }
 
     // Klikt de bezoeker zelf op een stap, dan stopt het automatisch wisselen.
     let inBeeld = false;
@@ -186,9 +185,14 @@ const stappen = standaardStappen.map((s, i) => ({ ...s, ...(eigen[i] ?? {}) }));
     zetHoogte();
     window.addEventListener('resize', zetHoogte);
 
+    // Met de muis boven het blok pauzeert het wisselen, zodat je rustig kunt lezen.
+    let hover = false;
+    root.addEventListener('mouseenter', () => { hover = true; pauzeer(); });
+    root.addEventListener('mouseleave', () => { hover = false; if (anim) hervat(); else if (inBeeld && !zelfGekozen) start(); });
+
     toon(0);
     // Pas automatisch doorlopen als het blok in beeld is.
-    const obs = new IntersectionObserver((e) => { e.forEach((x) => { inBeeld = x.isIntersecting; inBeeld && !zelfGekozen ? start() : stop(); }); }, { threshold: 0.3 });
+    const obs = new IntersectionObserver((e) => { e.forEach((x) => { inBeeld = x.isIntersecting; if (inBeeld && !zelfGekozen) { start(); if (hover) pauzeer(); } else stop(); }); }, { threshold: 0.3 });
     obs.observe(root);
   })();
 </script>

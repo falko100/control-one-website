@@ -33,6 +33,8 @@ Voer interne audits uit volgens een programma dat het milieubelang van processen
 
 De directie beoordeelt het systeem periodiek met de voorgeschreven input: status eerdere acties, veranderingen in context, verplichtingen en aspecten, de milieuprestaties en nalevingsstatus, doelrealisatie, auditresultaten, middelen, communicatie van belanghebbenden en verbeterkansen. De output bevat conclusies over de blijvende geschiktheid en besluiten over verbetering, systeemwijzigingen en middelen.
 
+In ISO 14001:2026 is deze clausule opgedeeld in drie delen: 9.3.1 (algemeen), 9.3.2 (de input) en 9.3.3 (de resultaten). De norm gebruikt daarbij de term managementreview. Inhoudelijk verandert er weinig: wie de directiebeoordeling al volgens de vaste agenda deed, hoeft vooral de verwijzingen bij te werken.
+
 ## Waar let de auditor op?
 
 De compliance-evaluatie is het scherprechter-moment: is hij uitgevoerd, dekt hij het hele register, en is er bewijs per verplichting? Een organisatie die haar nalevingsstatus niet kent, heeft een fundamenteel probleem, want daar draait milieucertificering om. Verder: meetreeksen met gaten en een directiebeoordeling zonder de nalevingsconclusie.
