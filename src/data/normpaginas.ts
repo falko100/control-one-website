@@ -225,8 +225,7 @@ export const normpaginas: Record<string, any> = {
   '45001': {
     slug: 'iso-45001', naam: 'ISO 45001', quickscanKey: '45001',
     tijdlijnSysteem: 'Arbosysteem opzetten',
-    waarschuwing: 'Let op: in de portal heeft ISO 45001 nu 4 voorlopige coachstappen en nog geen templates. Deze pagina beschrijft wat ISO 45001 vraagt en hoe Control One werkt, maar noemt geen aantallen. Niet live zetten voordat het framework gevuld is.',
-    bento: {"stappen": 0, "doel": "certificaat", "tplKop": "Templates in opbouw", "tplSub": "Handboek, beleid en procedures, klaar om aan te passen.", "tplHead": "Templates", "docs": [["Arbobeleid", "Beleid", "Wordt voor je klaargezet.", "In opbouw"], ["Procedure incidenten", "Procedure", "Wordt voor je klaargezet.", "In opbouw"], ["Arborisico's", "Register", "Sluit aan op de risicomodule.", "In opbouw"]], "val2": ["Vooringevuld", "Jij vult alleen aan wat uniek is voor jouw organisatie.", "Het handboek, het beleid en de procedures zijn al geschreven. Jij past alleen je eigen situatie aan."], "val4": ["Je weet waar je staat", "Met een nulmeting aan het begin.", "Met de checklist meet je aan het begin waar je staat, en vlak voor de audit nog een keer."], "valfoot": "Ook te combineren met andere normen", "risicoKop": "Risicomatrix &middot; 13 risico's", "risicos": ["Val van hoogte", "Ongeval met een machine &middot; Blootstelling aan stoffen", "Hoge werkdruk", "Tillen zonder hulpmiddel &middot; Geen toolbox &middot; Onveilige situatie niet gemeld", "Keuring arbeidsmiddel verlopen", "Onderaannemer zonder instructie", "Verouderde RI&amp;E", "Struikelgevaar &middot; Slechte verlichting", "Wijziging niet beoordeeld op risico", "Late keuring", "Onvolledig incidentlogboek", "Kleine afwijking op de werkplek", "BHV-oefening niet gedaan"], "coach": [["Wat valt onder je ISO 45001", "Bepaal welke locaties en werkzaamheden eronder vallen."], ["De nulmeting uitvoeren", "Meet met de checklist waar je nu staat."], ["Je arborisico's in kaart brengen", "Breng de gevaren in het werk in kaart."], ["Je arbobeleid opstellen", "Schrijf een beleid dat past bij je organisatie."], ["Incidenten opvolgen", "Leg ongevallen vast en voorkom herhaling."], ["Interne audit uitvoeren", "Toets zelf of alles werkt, vóór de externe audit."]]},
+    bento: {"stappen": 36, "doel": "certificaat", "tplKop": "29 templates, vooringevuld", "tplSub": "Handboek, beleid en procedures, klaar om aan te passen.", "tplHead": "Templates &middot; 29 documenten", "docs": [["G&VW-handboek", "Handboek", "Het handboek voor gezond en veilig werken.", "Vooringevuld"], ["Arbobeleid", "Beleid", "Met plekken om je eigen situatie in te vullen.", "Vooringevuld"], ["Meldprocedure ongevallen en incidenten", "Procedure", "Inclusief de meldplicht bij de Arbeidsinspectie.", "Vooringevuld"]], "val2": ["Vooringevuld", "Jij vult alleen aan wat uniek is voor jouw organisatie.", "Het handboek, het beleid en de procedures zijn al geschreven. Jij past alleen je eigen situatie aan."], "val4": ["Je weet waar je staat", "Met een nulmeting aan het begin.", "Met de checklist meet je aan het begin waar je staat, en vlak voor de audit nog een keer."], "valfoot": "Ook te combineren met andere normen", "risicoKop": "Risicomatrix &middot; 13 risico's", "risicos": ["Val van hoogte", "Ongeval met een machine &middot; Blootstelling aan stoffen", "Hoge werkdruk", "Tillen zonder hulpmiddel &middot; Geen toolbox &middot; Onveilige situatie niet gemeld", "Keuring arbeidsmiddel verlopen", "Onderaannemer zonder instructie", "Verouderde RI&amp;E", "Struikelgevaar &middot; Slechte verlichting", "Wijziging niet beoordeeld op risico", "Late keuring", "Onvolledig incidentlogboek", "Kleine afwijking op de werkplek", "BHV-oefening niet gedaan"], "coach": [["Het toepassingsgebied bepalen", "Bepaal welke locaties, werkzaamheden en mensen eronder vallen."], ["De nulmeting uitvoeren", "Meet met de checklist waar je nu staat."], ["De gevaren in de RI&E zetten", "Breng de gevaren in het werk in kaart."], ["Het plan van aanpak opstellen", "Leg vast wat je aan elk risico doet, en wanneer."], ["De BHV en noodsituaties regelen", "Zorg dat iedereen weet wat te doen als het misgaat."], ["Interne audit uitvoeren", "Toets zelf of alles werkt, vóór de externe audit."]]},
     hero: {
       kicker: 'ISO 45001 · arbo en veiligheid', kop1: 'Je ISO 45001', kop2: 'staat voor je klaar.',
       ondertitel: 'Jij hoeft alleen te starten. Met coach, documenten en audits voor ISO 45001 in één platform.',
@@ -243,29 +242,30 @@ export const normpaginas: Record<string, any> = {
     },
     route: {
       kicker: 'Jouw route naar ISO 45001', kop1: 'Van de eerste stap', kop2: 'tot je certificaat.',
-      stappen: [{}, { tekst: 'Arbobeleid en procedures worden voor je klaargezet. Jij past alleen aan wat bij jouw bedrijf anders gaat.' }, {}, {}, jaarlijks],
+      stappen: [{}, { tekst: 'Het handboek, het arbobeleid en de procedures zijn al geschreven. Jij past alleen aan wat bij jouw bedrijf anders gaat.' }, {}, {}, jaarlijks],
       mini: {
-        naam: 'ISO 45001', aantalStappen: 0,
-        stappen: [['1', 'Wat valt onder je ISO 45001?', 'Met uitleg', 'Uitleg per stap'], ['2', "Je arborisico's in kaart brengen", 'Met uitleg', 'Register'], ['3', 'Je arbobeleid opstellen', 'Met uitleg', 'Template']],
+        naam: 'ISO 45001', aantalStappen: 36,
+        stappen: [['10', 'Je arbobeleid opstellen', 'Met uitleg', 'Vooringevuld'], ['14', 'De gevaren in de RI&E zetten', 'Met uitleg', 'Register'], ['18', 'Het plan van aanpak opstellen', 'Met uitleg', 'Register']],
         doc: { titel: 'Arbobeleid', sub: 'ISO 45001 &middot; versie 1.0', doel: 'Dit beleid beschrijft hoe [organisatie] zorgt voor veilig en gezond werk voor iedereen die voor haar werkt.', scope: 'Het beleid geldt voor alle locaties en medewerkers binnen [scope].' },
-        coach: { nr: 2, titel: "Welke risico's lopen je medewerkers?", tijd: 'Met uitleg', vraag: 'Telt thuiswerken ook mee?', antwoord: "Ja, ook werk op afstand hoort bij je arborisico's. Neem het mee in je inventarisatie." },
-        audit: { regels: [['Interne audit', 'Afgerond'], ['Directiebeoordeling', 'Vastgesteld'], ['Incidenten', 'Opgevolgd'], ['Verbeteracties', '4 van 4']], stats: [['0', 'Open bevindingen'], ['0', 'Open incidenten'], ['1', 'Dossier']] },
+        coach: { nr: 14, titel: "Welke risico's lopen je medewerkers?", tijd: 'Met uitleg', vraag: 'Telt thuiswerken ook mee?', antwoord: "Ja, ook werk op afstand hoort bij je arborisico's. Neem het mee in je inventarisatie." },
+        audit: { regels: [['Interne audit', 'Afgerond'], ['Directiebeoordeling', 'Vastgesteld'], ['Incidenten', 'Opgevolgd'], ['Verbeteracties', '4 van 4']], stats: [['0', 'Open bevindingen'], ['36', 'Stappen afgerond'], ['1', 'Dossier']] },
         taak: 'Interne audit plannen',
       },
     },
     pakket: {
       ...pakketKop('ISO 45001'),
       items: [
-        { titel: 'Coach', tekst: 'Stap voor stap van eerste kennismaking tot certificaat, met uitleg bij elke stap.', chip: 'Stappenplan' },
-        { titel: "Risico's", tekst: 'Breng in kaart welke gevaren er in het werk zitten, en wat je eraan doet.', chip: 'Kans en impact' },
-        { titel: 'Incidenten', tekst: 'Meld en volg ongevallen en bijna-ongevallen op één plek.', chip: 'Met opvolging' },
+        { titel: 'Coach', tekst: 'Stap voor stap van eerste kennismaking tot certificaat, met uitleg bij elke stap.', chip: '36 stappen' },
+        { titel: 'Templates', tekst: 'Handboek, arbobeleid en procedures. Vooringevuld, jij vult aan.', chip: '29 documenten' },
+        { titel: 'RI&E', tekst: 'Breng in kaart welke gevaren er in het werk zitten, met een plan van aanpak voor wat je eraan doet.', chip: 'Met plan van aanpak' },
+        { titel: 'Incidenten', tekst: 'Meld en volg ongevallen en bijna-ongevallen op één plek, met een ongevallenregister.', chip: 'Met opvolging' },
         { titel: 'Interne audit', tekst: 'Plan je interne audit en leg bevindingen vast.', chip: 'Gepland' },
         verbeterItem, takenItem, expert,
       ],
     },
     templates: {
-      intro: 'Arbobeleid en procedures worden voor je klaargezet. Jij past alleen aan wat bij jouw organisatie hoort.',
-      docs: [['Arbobeleid', 'Beleid', 'bg-emerald-50 text-emerald-700'], ['Procedure incidenten', 'Procedure', 'bg-amber-50 text-amber-700'], ["Arborisico's", 'Register', 'bg-primary-100 text-primary-700']],
+      intro: 'Het handboek, het arbobeleid en de procedures zijn al geschreven door ISO-experts. Jij past alleen aan wat bij jouw organisatie hoort.',
+      docs: [['Arbobeleid', 'Beleid', 'bg-emerald-50 text-emerald-700'], ['Meldprocedure ongevallen en incidenten', 'Procedure', 'bg-amber-50 text-amber-700'], ['Bedrijfsnoodplan en BHV-plan', 'Plan', 'bg-primary-100 text-primary-700']],
       voorbeeld: { titel: 'Arbobeleid', tekst: 'Wij zorgen voor veilig en gezond werk voor iedereen die voor [naam organisatie] werkt. De directie stelt dit beleid jaarlijks vast en wijst [functie] aan als verantwoordelijke.', plekken: 2 },
     },
     uitleg: {
@@ -277,9 +277,10 @@ export const normpaginas: Record<string, any> = {
         { titel: 'Betrokken medewerkers', tekst: 'Medewerkers praten mee over veiligheid, en weten wat er van ze verwacht wordt.' },
       ],
       auditorKop: 'Wat de auditor wil zien', auditorIntro: "Kort gezegd: dat je de risico's in het werk kent, en laat zien wat je eraan doet.",
-      auditor: [['Een arbobeleid met doelen', 'In de templates'], ["Je arborisico's in kaart", 'Met kans en impact per risico'], ['Incidenten en opvolging', 'Bijgehouden op één plek'], ['Interne audit en directiebeoordeling', 'Met agenda']],
+      auditor: [['Een arbobeleid met doelen', 'Vooringevuld in de templates'], ['Een actuele RI&E', 'Met plan van aanpak'], ['Incidenten en opvolging', 'In het ongevallenregister'], ['Interne audit en directiebeoordeling', 'Met procedure en agenda']],
+      versie: { titel: 'Gebaseerd op NEN-EN-ISO 45001:2023', tekst: 'Control One volgt de Nederlandse uitgave van de norm, en sluit aan op de Arbowet: je RI&E met plan van aanpak, de preventiemedewerker, de BHV en de meldplicht bij ernstige ongevallen.' },
     },
-    portal: ["Risico's met kans en impact", 'Incidenten melden en opvolgen', ...portalBasis],
+    portal: ['Coach met 36 stappen', 'RI&E met plan van aanpak', 'Incidenten en ongevallenregister', 'Keuringen van arbeidsmiddelen', 'Wettelijke eisen met bewijs', ...portalBasis],
     faq: [
       faqKosten('ISO 45001'),
       faqAdviseur,
